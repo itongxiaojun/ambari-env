@@ -104,4 +104,8 @@ RUN set -eux; \
 ENV BOOST_ROOT=/usr/local/boost \
     BOOST_LIBRARYDIR=/usr/local/boost/lib
 
+
+# createrepo_c：发布到 Nexus 时在容器内生成 repodata（避免运行时再装包）
+RUN dnf -y --setopt=install_weak_deps=False install createrepo_c && dnf clean all && rm -rf /var/cache/dnf
+
 CMD ["/bin/bash"]

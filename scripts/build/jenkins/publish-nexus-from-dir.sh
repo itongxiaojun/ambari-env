@@ -30,7 +30,7 @@ if [ -z "${NEXUS_PASS:-}" ]; then
 fi
 NEXUS_RAW_REPO="${NEXUS_RAW_REPO:-raw}"
 NEXUS_ROOT_PATH="${NEXUS_ROOT_PATH:-ambari-env/3.1.0-bigtop-3.6.0/bigtop360}"
-CREATEREPO_IMAGE="${CREATEREPO_IMAGE:-rockylinux/rockylinux:8.10}"
+CREATEREPO_IMAGE="${CREATEREPO_IMAGE:-bigtop360-rpm-builder:el8}"
 
 [ -d "$DROP_DIR" ] || { echo "投放目录不存在：$DROP_DIR" >&2; exit 1; }
 if ! ls "$DROP_DIR"/*.rpm >/dev/null 2>&1; then
@@ -41,7 +41,7 @@ fi
 echo "== 1/3 生成 repodata（$DROP_DIR）"
 docker run --rm -v "$DROP_DIR":/repo "$CREATEREPO_IMAGE" /bin/bash -lc '
   set -e
-  dnf -q -y install createrepo_c >/dev/null 2>&1 || dnf -q -y install createrepo >/dev/null 2>&1
+  command -v createrepo_c >/dev/null 2>&1 || dnf -q -y install createrepo_c >/dev/null 2>&1 || dnf -q -y install createrepo >/dev/null 2>&1
   createrepo_c --update /repo >/dev/null 2>&1 || createrepo --update /repo >/dev/null 2>&1
   test -f /repo/repodata/repomd.xml && echo "repodata ok"
 '
