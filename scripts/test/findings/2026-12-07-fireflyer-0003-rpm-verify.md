@@ -130,3 +130,27 @@ PYTHONPATH=. python3 -m ambari_test verify-rpms --repo "$R" --base-image ambari3
 # 3) 保留容器排查
 PYTHONPATH=. python3 -m ambari_test verify-rpms --repo "$R" --base-image ambari310-rpm-builder:el8 --keep
 ```
+
+## 追加：离线 payload 已就位（2026-12-07 01:10）
+
+`/opt/ci-cache/redoop-test/base-rpms/` 已放入 4 个 el8 包（从 Rocky 8 镜像抓取，1.6MB）：
+
+```text
+initscripts-10.00.19-1.el8_10.x86_64.rpm      # /sbin/service
+iproute-6.2.0-6.el8_10.x86_64.rpm             # ip
+nmap-ncat-7.92-2.el8_10.x86_64.rpm            # nc
+psmisc-23.1-5.el8.x86_64.rpm                  # killall/pstree
+```
+
+工具链已支持 `--offline --base-rpms`（提交 `0f3fab2`），但这轮**没有继续跑 `up`**，原因是有两个
+新发现的硬阻塞：
+
+1. **Ambari 的 Python 依赖不能绕过**：直接用 `rpm -ivh --nodeps` 装 `ambari-server` 后，
+   `ambari-server setup --help` 直接抛
+   `ModuleNotFoundError: No module named 'ambari_pyaes'`。
+   说明 `--nodeps` 只能验证包落盘，不能证明服务端可运行；集群测试必须让 dnf 正常解析
+   Ambari 的 Python 依赖（也就需要可用的 yum 源）。
+2. **launcher 缺陷会先挡住 HDFS**：即使集群建起来，`hadoop version` 仍然失败（缺陷 1），
+   Ambari 启动 HDFS 时同样会踩到。必须先修打包布局，否则 `up` 不可能通过。
+
+结论：`up` 的前提不是磁盘、也不只是 4 个系统包，而是「可解析依赖的 yum 源」+「修复 launcher 布局」。
