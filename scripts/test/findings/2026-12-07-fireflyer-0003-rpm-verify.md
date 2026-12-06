@@ -154,3 +154,44 @@ psmisc-23.1-5.el8.x86_64.rpm                  # killall/pstree
    Ambari 启动 HDFS 时同样会踩到。必须先修打包布局，否则 `up` 不可能通过。
 
 结论：`up` 的前提不是磁盘、也不只是 4 个系统包，而是「可解析依赖的 yum 源」+「修复 launcher 布局」。
+
+## 修复进展（2026-12-07 01:30）
+
+### C：已提交到 fork
+
+| 项 | 值 |
+| --- | --- |
+| 仓库 | `itongxiaojun/bigtop` |
+| 分支 | `bigtop-3.6.0` |
+| 提交 | `3d18357` `hadoop: honour parent_dir in hadoop-layout.sh and wrapper LIBEXEC_DIR` |
+| 改动 | `bigtop-packages/src/common/hadoop/install_hadoop.sh`（+17 / −4） |
+
+改动内容：
+
+1. 安装 `hadoop-layout.sh` 后，按构建时的 `--hadoop-dir/--hdfs-dir/--mapreduce-dir/--yarn-dir`
+   重写 `HADOOP_*_HOME` 默认值；`parent_dir` 为空时取值不变，行为向后兼容。
+2. 生成 wrapper 时去掉多余的前导斜杠：`HADOOP_LIBEXEC_DIR=/$HADOOP_DIR/libexec`
+   → `${HADOOP_DIR}/libexec`（4 处）。
+
+验证方式（在已安装 rpm 的容器里应用同样的 sed，不设任何环境变量）：
+
+```text
+修前: Error: Could not find or load main class org.apache.hadoop.util.VersionInfo
+修后: Hadoop 3.4.3
+      Source code repository https://github.com/itongxiaojun/bigtop.git -r 37f11d4
+      hdfs version → Hadoop 3.4.3
+```
+
+### A：重编进行中
+
+| 项 | 值 |
+| --- | --- |
+| 源码 | `/opt/ci-cache/src/bigtop`（已 `git apply` 同一补丁） |
+| 容器 | `redoop-hadoop-rebuild` |
+| 日志 | `/opt/ci-cache/hadoop-rebuild-20261207-0130.log` |
+| 参数 | `gradle --no-daemon -PparentDir=/usr/bigtop -PpkgSuffix -Dbuildwithdeps=false hadoop-rpm` |
+| 依赖 | 源码包来自本地 Nexus `apache-archive`；m2 用 `/opt/ci-cache/m2/repository`（5.0G 缓存） |
+| 当前进度 | `hadoop-hdfs` 编译中，`Tests are skipped`，无网络错误 |
+
+构建完成后待办：产物投放到 `/opt/ci-cache/artifacts/bigtop360`，再用
+`verify-rpms --hdfs-smoke` 回归，确认「不设环境变量也能 `hadoop version` / `hdfs version`」。
