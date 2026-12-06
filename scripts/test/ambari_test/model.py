@@ -178,6 +178,8 @@ class DeploymentSpec:
     ambari_user: str = "admin"
     ambari_password: str = "admin"
     deployment_id: str = ""
+    offline: bool = False
+    base_rpms: Path | None = None
     extra: dict = field(default_factory=dict, compare=False)
 
     # ------------------------------------------------------------------ 校验
@@ -200,6 +202,8 @@ class DeploymentSpec:
             raise SpecError(f"RPM 仓库目录不存在：{self.repo_dir}")
         if not any(self.repo_dir.rglob("*.rpm")):
             raise SpecError(f"RPM 仓库目录里没有 rpm：{self.repo_dir}")
+        if self.base_rpms is not None and not Path(self.base_rpms).is_dir():
+            raise SpecError(f"--base-rpms 目录不存在：{self.base_rpms}")
         if self.image and "@sha256:" not in self.image:
             raise SpecError("给定 --image 时必须带 @sha256 摘要，避免跑错镜像")
 
@@ -254,5 +258,7 @@ class DeploymentSpec:
             "base_image": self.base_image,
             "stack": {"name": self.stack_name, "version": self.stack_version},
             "install_prefix": self.install_prefix,
+            "offline": self.offline,
+            "base_rpms": str(self.base_rpms) if self.base_rpms else "",
             "fingerprint": self.fingerprint(),
         }

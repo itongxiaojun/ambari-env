@@ -181,7 +181,11 @@ class Cluster:
         if self.image:
             return f"复用镜像 {self.image}"
         tag, info = imagebuild.build_runtime_image(
-            self.runner, self.spec, self.spec.work_dir / "runtime"
+            self.runner,
+            self.spec,
+            self.spec.work_dir / "runtime",
+            offline=self.spec.offline,
+            base_rpms=self.spec.base_rpms,
         )
         self.image = tag
         self.artifacts["image"] = info
@@ -210,7 +214,7 @@ class Cluster:
             ]
             if index == 1:
                 argv += ["-p", f"{self.spec.port}:8080"]
-            argv += [self.image, "/sbin/init"]
+            argv += [self.image]
             self._docker(argv)
             started.append(node)
         return f"{len(started)} 节点: {' '.join(started)}"

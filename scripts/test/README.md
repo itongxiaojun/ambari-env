@@ -102,6 +102,33 @@ HDFS 的 format / put / cat / ls **全部通过**，证明 jar 与依赖本身�
 集群级 `up` 在同机**未能执行**：无外网导致 `postgresql-server`/`initscripts`/`nc`/`psmisc`
 装不上，且磁盘仅剩 21G。需要一台可联网（或自带离线 payload）且磁盘 ≥50G 的 x86_64 主机。
 
+
+## 离线基线模式（`--offline`）
+
+目标机无外网时，用 `--base-rpms` 提供系统依赖，组件包在镜像构建期就装好，
+运行期不访问任何远端仓库：
+
+```bash
+./ambari-test up \
+  --repo /opt/ci-cache/redoop-test/rpms \\
+  --base-image ambari310-rpm-builder:el8 \\
+  --offline --base-rpms /opt/ci-cache/redoop-test/base-rpms \\
+  --services zookeeper,hdfs,yarn --nodes 3 --port 18082 --echo
+```
+
+需要放进 `--base-rpms` 的 el8 包：
+
+| 包 | 用途 |
+| --- | --- |
+| `initscripts` | `/sbin/service`（Ambari/Bigtop 服务脚本） |
+| `iproute` | `ip`（agent / stack 脚本） |
+| `nc` | Hadoop 端口探测 |
+| `psmisc` | `killall` / `pstree`（停止脚本） |
+| `postgresql-server`、`postgresql` | Ambari 服务端数据库（`setup -s` 默认本地 PG） |
+
+镜像构建期会预装选中服务对应的组件包（`bigtop-utils`、`bigtop-select`、`zookeeper_3_6_0`、
+`hadoop_3_6_0` 等），因此 Ambari 后续的 `yum install` 变成 no-op，不会被不可达的远端仓库拖失败。
+
 ## 当前验证状态（重要）
 
 | 项 | 状态 | 证据 |

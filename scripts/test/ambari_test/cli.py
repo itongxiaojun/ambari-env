@@ -31,6 +31,16 @@ def _common(parser: argparse.ArgumentParser, name: str) -> None:
     parser.add_argument("--prefix", default="/usr/bigtop/3.6.0", help="组件安装前缀")
     parser.add_argument("--deployment-id", default="")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="离线基线：不装系统依赖，改用 --base-rpms 提供的 rpm",
+    )
+    parser.add_argument(
+        "--base-rpms",
+        default="",
+        help="离线系统依赖 rpm 目录（initscripts/iproute/nc/psmisc/postgresql 等）",
+    )
     if name == "verify-rpms":
         parser.add_argument("--keep", action="store_true", help="保留下容器便于排查")
         parser.add_argument("--timeout", type=int, default=1800)
@@ -82,6 +92,12 @@ def build_spec(args: argparse.Namespace) -> DeploymentSpec:
         base_image=args.base_image,
         install_prefix=args.prefix,
         deployment_id=args.deployment_id,
+        offline=getattr(args, "offline", False),
+        base_rpms=(
+            Path(args.base_rpms).expanduser().resolve()
+            if getattr(args, "base_rpms", "")
+            else None
+        ),
     )
     return spec
 

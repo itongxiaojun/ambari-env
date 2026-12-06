@@ -185,7 +185,7 @@ class ImageTests(unittest.TestCase):
             dockerfile = (context / "Dockerfile").read_text(encoding="utf-8")
             repo_file = (context / "redoop-test.repo").read_text(encoding="utf-8")
             self.assertIn(f"FROM {spec.base_image}", dockerfile)
-            self.assertIn("createrepo_c", dockerfile)
+            self.assertIn("skip_if_unavailable", dockerfile)
             self.assertIn("file:///opt/ambari/packages/ambari", repo_file)
             self.assertIn("file:///opt/ambari/packages/bigtop", repo_file)
             self.assertIn(spec.fingerprint(), dockerfile)
