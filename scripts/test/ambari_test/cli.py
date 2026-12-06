@@ -31,6 +31,10 @@ def _common(parser: argparse.ArgumentParser, name: str) -> None:
     parser.add_argument("--prefix", default="/usr/bigtop/3.6.0", help="组件安装前缀")
     parser.add_argument("--deployment-id", default="")
     parser.add_argument("--json", action="store_true")
+    if name == "verify-rpms":
+        parser.add_argument("--keep", action="store_true", help="保留下容器便于排查")
+        parser.add_argument("--timeout", type=int, default=1800)
+        return
     if name == "up":
         parser.add_argument("--echo", action="store_true", help="打印每条 docker 命令")
         parser.add_argument("--dry-run", action="store_true", help="只走编排，不真正执行")
@@ -51,6 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
         ("checks", "列出将要执行的检查项"),
         ("destroy", "删除本部署的容器和网络"),
         ("report", "打印上次运行的报告"),
+        ("verify-rpms", "离线验证 rpm 能否安装并运行（不建集群）"),
     ):
         child = sub.add_parser(name, help=help_text)
         _common(child, name)
@@ -138,6 +143,28 @@ def main(argv: list[str] | None = None) -> int:
             if unknown:
                 print("无检查的服务: " + ", ".join(unknown))
         return 0
+
+    if args.command == "verify-rpms":
+        from ambari_test.rpmverify import verify_packages
+
+        payload = verify_packages(
+            runner if not dry_run else RecordingRunner(),
+            spec.repo_dir,
+            spec.base_image,
+            keep=getattr(args, "keep", False),
+            timeout=getattr(args, "timeout", 1800),
+        )
+        if args.json:
+            _print(payload, True)
+        else:
+            print(f"镜像: {payload['base_image']}")
+            print(f"rpm: {payload['rpm_count']} 个，累计 {payload['duration_seconds']}s")
+            print(f"已装: {len(payload.get('installed', []))} 个包")
+            for item in payload["checks"]:
+                print(f"[{'PASS' if item['ok'] else 'FAIL'}] {item['name']}")
+                for line in item["output_tail"]:
+                    print(f"       {line[:160]}")
+        return 0 if payload["ok"] else 1
 
     if args.command == "status":
         _print(cluster.status(), args.json)

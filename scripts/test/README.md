@@ -77,6 +77,29 @@ cd scripts/test
 - **干跑不假装通过**：`--dry-run` 下所有检查显式标记 `skipped`，不会伪造 PASS。
 - **失败即证据**：任一阶段异常都会写 `phase.failed` 并停在原地，`state.json` 直接指出失败阶段。
 
+
+## 离线包验证（`verify-rpms`）
+
+目标机没有外网、或磁盘不足以跑三节点集群时，用这条命令验证「rpm 本身能不能装上、能不能跑」：
+
+```bash
+cd scripts/test
+PYTHONPATH=. python3 -m ambari_test verify-rpms \
+  --repo /path/to/rpms/{ambari,bigtop} \
+  --base-image ambari310-rpm-builder:el8
+```
+
+- 容器内先 `dnf install`，离线缺系统包时自动降级为 `rpm -ivh --nodeps`，报告里标 `degraded_deps`；
+- 检查项：`ambari-server --version`、`stacks/BIGTOP/3.6.0`、`hadoop/hdfs/yarn version`、`zkServer.sh version`；
+- 失败时保留输出尾部，`--keep` 可留容器排查。
+
+**2026-12-07 在 `fireflyer-0003` 的实测结果：4 通过 / 3 失败**，Hadoop 启动脚本因 jar 布局
+（平铺 vs `share/hadoop/**`）找不到主类。完整证据与根因见
+[findings/2026-12-07-fireflyer-0003-rpm-verify.md](findings/2026-12-07-fireflyer-0003-rpm-verify.md)。
+
+集群级 `up` 在同机**未能执行**：无外网导致 `postgresql-server`/`initscripts`/`nc`/`psmisc`
+装不上，且磁盘仅剩 21G。需要一台可联网（或自带离线 payload）且磁盘 ≥50G 的 x86_64 主机。
+
 ## 当前验证状态（重要）
 
 | 项 | 状态 | 证据 |
