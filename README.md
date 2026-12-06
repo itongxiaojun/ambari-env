@@ -406,6 +406,7 @@ scripts/
   master_*.sh         # 各发行版容器初始化入口（3.0.1 历史线）
 
 jenkins/              # Jenkins 编排（根 Jenkinsfile、compose 矩阵线、部署脚本）
+scripts/test/         # 测试工具链（ambari-test：装包 → 建集群 → 组件功能检查）
 docs/                 # 编译生产说明
 analysis/             # 版本升级、CI 排障与任务关系分析
 no_docker_scripts/    # 裸机部署脚本
@@ -422,6 +423,7 @@ common/               # Maven、Gradle、YUM repo 等公共配置
 | [analysis/new-version-3.1.0-3.6.0.md](analysis/new-version-3.1.0-3.6.0.md) | 3.1.0 + 3.6.0 版本升级全过程、组件构建与踩坑记录 |
 | [analysis/2026-12-06-ci-fix.md](analysis/2026-12-06-ci-fix.md) | CI 故障根因与修复：外网出口、Maven blocker、Ivy resolver、airflow Python 版本 |
 | [jenkins/README.md](jenkins/README.md) | Jenkins 编排：任务映射、部署方式、参数、排错 |
+| [scripts/test/README.md](scripts/test/README.md) | 测试工具链：用编译产物拉起测试集群，跑组件功能检查并留证据 |
 | [analysis/ambari-env-tasks.md](analysis/ambari-env-tasks.md) | 仓库任务分层与依赖关系分析 |
 
 - 官方文档站：<https://doc.janettr.com>

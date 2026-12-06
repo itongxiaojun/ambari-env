@@ -1,0 +1,6 @@
+#!/bin/bash
+# 包装脚本：让仓库内直接 `./scripts/test/ambari-test plan` 可用（不需要 pip install）。
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONPATH="${here}${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m ambari_test "$@"
