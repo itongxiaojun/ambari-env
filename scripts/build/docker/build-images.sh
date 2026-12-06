@@ -2,7 +2,7 @@
 # 构建 ambari-env 用到的本地 docker 工具链镜像
 #
 #   ambari310-rpm-builder:el8   Ambari 3.1.0 / Ambari Plus 3.1.0 的 rpm 构建
-#   bigtop360-rpm-builder:el8   Bigtop 3.6.0 的 rpm 构建（/usr/hdp 前缀）
+#   bigtop360-rpm-builder:el8   Bigtop 3.6.0 的 rpm 构建（默认 /usr/bigtop 前缀）
 #
 # 用法：
 #   ./build-images.sh                 # 全部

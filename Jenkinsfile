@@ -33,7 +33,7 @@
  *   - sources  同步 itongxiaojun/ambari（Plus 分支）与 itongxiaojun/bigtop（bigtop-3.6.0）
  *   - ambari   mvn clean install package rpm:rpm（排除 contrib/views/ambari-views-package）
  *   - metrics  mvn -Pmetrics-rpm -pl ambari-metrics 打包 ambari-metrics rpm
- *   - bigtop   gradle -PparentDir=/usr/hdp -PpkgSuffix <component>-rpm
+ *   - bigtop   gradle -PparentDir=/usr/bigtop -PpkgSuffix <component>-rpm
  *   - repo     createrepo_c 生成 repodata（repo/{ambari310,bigtop360}）
  *   - publish  上传 Nexus raw 仓库（需要 Jenkins 用户名/口令凭据）
  *   - verify   干净 el8 容器从 Nexus 仓库 dnf install 验证
@@ -130,7 +130,7 @@ pipeline {
     string(name: 'BIGTOP_GIT_URL', defaultValue: 'https://github.com/itongxiaojun/bigtop.git', description: 'Bigtop 源码地址（团队 fork）')
     string(name: 'BIGTOP_GIT_REF', defaultValue: 'bigtop-3.6.0', description: 'Bigtop 分支/标签')
     string(name: 'BIGTOP_COMPONENTS', defaultValue: 'bigtop-utils bigtop-select zookeeper', description: 'Bigtop 组件清单（空格分隔）；hadoop/hive 等重组件请单独排期')
-    string(name: 'BIGTOP_PARENT_DIR', defaultValue: '/usr/hdp', description: 'Bigtop 安装前缀（-PparentDir），最终落盘 ${parentDir}/3.6.0/...')
+    string(name: 'BIGTOP_PARENT_DIR', defaultValue: '/usr/bigtop', description: 'Bigtop 安装前缀（-PparentDir），最终落盘 ${parentDir}/3.6.0/...')
     choice(name: 'AMBARI_METRICS_ARCH', choices: ['x86_64', 'aarch64'], description: 'ambari-metrics rpm 架构')
     booleanParam(name: 'PUBLISH_TO_NEXUS', defaultValue: true, description: '是否把仓库发布到 Nexus raw 仓库')
     string(name: 'NEXUS_URL', defaultValue: 'http://192.168.100.103:8081', description: 'Nexus 地址（从容器内访问请用宿主 IP，不要用 127.0.0.1）')

@@ -32,7 +32,7 @@
 set -uo pipefail
 
 WORK_ROOT="${WORK_ROOT:-$HOME/work/ambari-env-build}"
-BIGTOP_SRC="${BIGTOP_SRC:-$WORK_ROOT/fork-bigtop}"
+BIGTOP_SRC="${BIGTOP_SRC:-$WORK_ROOT/bigtop}"
 IMAGE="${BIGTOP_RPM_BUILDER_IMAGE:-bigtop360-rpm-builder:el8}"
 PARENT_DIR="${BIGTOP_PARENT_DIR:-/usr/bigtop}"
 OUT_DIR="${OUT_DIR:-$WORK_ROOT/out360rpm-bigtop}"

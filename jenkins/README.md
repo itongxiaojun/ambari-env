@@ -27,7 +27,7 @@ jenkins/
 | S2 同步源码 | `build-all.sh --only sources` → `git clone/fetch` 两个 fork | `$WORK_ROOT/{ambari,bigtop}`（首次 1~3 min） |
 | S3a-1 Ambari rpm | `mvn -B clean install package rpm:rpm -pl '!contrib/views/ambari-views-package'` | `out310/*.rpm`（15 个，约 20~30 min） |
 | S3a-2 Metrics rpm | `mvn -B -Pmetrics-rpm -pl ambari-metrics ...` | `out310/ambari-metrics-*.rpm`（约 1~5 min） |
-| S3b Bigtop rpm | `gradle --no-daemon -PparentDir=/usr/hdp -PpkgSuffix <comp>-rpm` | `out360rpm/*.rpm`（默认组件集约 1~20 min） |
+| S3b Bigtop rpm | `gradle --no-daemon -PparentDir=/usr/bigtop -PpkgSuffix <comp>-rpm` | `out360rpm/*.rpm`（默认组件集约 1~20 min） |
 | S4 本地仓库 | `build-all.sh --only repo`（createrepo_c） | `repo/{ambari310,bigtop360}` |
 | S5 发布 Nexus | `build-all.sh --only publish` → `publish-to-nexus.sh` | Nexus raw 仓库 `<rootPath>/{ambari310,bigtop360}` |
 | S6 安装验证 | `build-all.sh --only verify` → `verify-repo-install.sh` | 干净 el8 容器 `dnf install` 通过 |
@@ -139,7 +139,7 @@ curl -s -b /tmp/cj -u admin:$PW -H "Jenkins-Crumb: $CRUMB" -X POST \
 | `AMBARI_GIT_REF` | `ambari-plus-3.1.0-bigtop-3.6.0` | Ambari fork 分支（纯上游基线用 `trunk`） |
 | `BIGTOP_GIT_REF` | `bigtop-3.6.0` | Bigtop fork 分支 |
 | `BIGTOP_COMPONENTS` | `bigtop-utils bigtop-select zookeeper` | Bigtop 组件；`kafka`/`hadoop`/`hive` 属重组件，单独排期 |
-| `BIGTOP_PARENT_DIR` | `/usr/hdp` | 安装前缀，落盘 `/usr/hdp/3.6.0/...` |
+| `BIGTOP_PARENT_DIR` | `/usr/bigtop` | 安装前缀，落盘 `/usr/bigtop/3.6.0/...` |
 | `AMBARI_METRICS_ARCH` | `x86_64` | metrics rpm 架构（`aarch64` 用于 ARM 环境） |
 | `PUBLISH_TO_NEXUS` | `true` | 是否发布到 Nexus |
 | `NEXUS_URL` | `http://192.168.100.103:8081` | Nexus 地址（容器内勿用 127.0.0.1） |

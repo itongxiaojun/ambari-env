@@ -303,8 +303,8 @@ CLEAN_BUILD=0 ./scripts/build/host/build-components.sh   # 保留 build/<c> 便�
 每次构建前会清理 `build/<c>` 与 `output/<c>`，否则 Gradle 看到既有 rpm 会直接 `Nothing to do`，
 切换前缀或改补丁后会收集到旧包。
 
-> 注意：`build-components.sh` 默认源码目录是 `$WORK_ROOT/fork-bigtop`，而 `build-all.sh` 是
-> `$WORK_ROOT/bigtop`；复用同一份源码时显式传 `BIGTOP_SRC=...`。
+> 注意：`build-components.sh` 与 `build-all.sh` 默认源码目录都是 `$WORK_ROOT/bigtop`；
+> 如需复用其他源码树，显式传 `BIGTOP_SRC=...`。
 
 ## 产物、发布与验证
 
@@ -376,7 +376,7 @@ NEXUS_HOST=<nexus>:8081 ./scripts/build/docker/verify-repo-install.sh
 | # | 限制 | 处理方式 |
 | --- | --- | --- |
 | 1 | 外网出口是单点：Nexus 无外网，未缓存内容 404 | 保证 LAN 代理可用；长期把关键 artifact 导入 Nexus |
-| 2 | 安装前缀默认值不统一：组件 Job 与主机脚本默认 `/usr/bigtop`，根 `Jenkinsfile` 的 `BIGTOP_PARENT_DIR` 仍默认 `/usr/hdp` | 构建时显式设置 `PARENT_DIR`/`BIGTOP_PARENT_DIR`，并隔离 Nexus 发布路径 |
+| 2 | 历史 `/usr/hdp` 包与 `/usr/bigtop` 包不能混用 | 构建时显式设置 `PARENT_DIR`/`BIGTOP_PARENT_DIR`，并隔离 Nexus 发布路径 |
 | 3 | `-Pstatic-web` 与 `rpm:rpm` 不能同时用 | Ambari 打包时去掉 `ambari-views-package` 模块 |
 | 4 | Bigtop spec 的 `%{parent_dir}/usr/lib/<x>` 会多一层 `usr/lib` | 与 HDP 原生 `/usr/hdp/<ver>/<x>` 不完全一致，验收时按实际落盘路径检查 |
 | 5 | Ivy 不会为单个 artifact 回退到下一个 resolver | 缺 classifier 的件放进 `m2-seed`；不要把 `~/.m2` 当 local-m2 塞进链里 |
