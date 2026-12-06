@@ -59,7 +59,7 @@ pipeline {
                  bigtop360-rpm-builder:el8 /bin/bash -lc \
                  "gradle --no-daemon -PparentDir=${PARENT_DIR} -PpkgSuffix -Dbuildwithdeps=${WITH_DEPS} ${c}-rpm"; then
               ok="$ok $c"
-              find "output/$c" -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' -exec cp -f {} rpm-out/ + 2>/dev/null || true
+              find "output/$c" -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' -print0 2>/dev/null | xargs -0 -r -I{} cp -f {} rpm-out/ || true
               rm -rf "build/$c" || true
             else
               fail="$fail $c"

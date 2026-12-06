@@ -69,7 +69,7 @@ pipeline {
           mkdir -p "${DROP_DIR}"
           n=$(find output -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' 2>/dev/null | wc -l || true)
           if [ "${n:-0}" -gt 0 ]; then
-            find output -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' -exec cp -f {} "${DROP_DIR}"/ + 2>/dev/null || true
+            find output -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' -print0 2>/dev/null | xargs -0 -r -I{} cp -f {} "${DROP_DIR}"/ || true
             echo "已投放 $n 个 rpm 到 ${DROP_DIR}"
           else
             echo "没有可投放的 rpm（output 为空）"

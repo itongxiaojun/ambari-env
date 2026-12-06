@@ -95,7 +95,7 @@ docker run --rm \
      bigtop-utils-rpm bigtop-select-rpm kafka-rpm zookeeper-rpm'
 ```
 
-`-PparentDir=/usr/hdp` 会经 `getParentDir()` 拼成 `/usr/hdp/3.6.0` 后作为 `%{parent_dir}` 注入 spec，
+`-PparentDir=/usr/hdp`（旧布局） 会经 `getParentDir()` 拼成 `/usr/hdp/3.6.0` 后作为 `%{parent_dir}` 注入 spec，
 因此组件实际落盘为 `/usr/hdp/3.6.0/usr/lib/<component>`、`/usr/hdp/3.6.0/etc/<component>`。
 
 ## 6. 产物清单（已校验）
@@ -406,6 +406,30 @@ BIGTOP_PARENT_DIR=/usr/hdp ./scripts/build/host/build-components.sh hadoop
 BIGTOP_PARENT_DIR=/usr/bigtop ./scripts/build/host/build-components.sh hadoop
 # Jenkins：构建时把 PARENT_DIR 设为 /usr/bigtop
 ```
+
+
+## 13. 全组件重编（parentDir=/usr/bigtop）
+
+按 Bigtop 依赖顺序逐个编译，安装前缀改为 **/usr/bigtop**（包内路径 `/usr/bigtop/3.6.0/...`）：
+
+```bash
+COMPONENTS="bigtop-utils bigtop-groovy bigtop-jsvc zookeeper hadoop hbase hive phoenix tez spark ranger" \
+BIGTOP_PARENT_DIR=/usr/bigtop ./scripts/build/host/build-components.sh
+```
+
+依赖顺序依据 `bigtop.bom` 的 `dependencies`：
+
+```
+bigtop-utils → bigtop-groovy / bigtop-jsvc → zookeeper → hadoop
+            → hbase → hive → phoenix → tez → spark → ranger
+```
+
+**关键坑（已固化到脚本）**：切换 `parentDir`（或新增 patch/spec）后，`xxx-rpm` 任务看到既有产物会直接
+`Nothing to do. Exiting...`，导致收集到旧前缀的包。`build-components.sh` 因此在每个组件构建前先执行
+`rm -rf build/<c> output/<c>` 强制重编；否则会出现"编译成功但 rpm 里还是 /usr/hdp 路径"的假象。
+
+产物：`$WORK_ROOT/out360rpm-bigtop/`（默认 `/usr/bigtop` 布局）。
+Nexus 统一发布路径：`http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.6.0-usr-bigtop/{ambari310,bigtop360}/`
 
 ## 11. 后续 TODO
 
