@@ -431,6 +431,39 @@ bigtop-utils → bigtop-groovy / bigtop-jsvc → zookeeper → hadoop
 产物：`$WORK_ROOT/out360rpm-bigtop/`（默认 `/usr/bigtop` 布局）。
 Nexus 统一发布路径：`http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.6.0-usr-bigtop/{ambari310,bigtop360}/`
 
+
+### Nexus 作为统一来源（依赖下载 + 产物发布）
+
+**依赖下载**（Jenkins 里所有 Bigtop rpm 构建）：
+
+| 依赖类型 | 来源 | 验证 |
+| --- | --- | --- |
+| Maven 依赖/插件 | `http://192.168.100.103:8081/repository/maven-public/`（镜像内置 settings.xml） | zookeeper 构建日志 `Downloading from nexus` 共 1436 次 |
+| Apache 源码包（hadoop/hive/zookeeper…） | `http://192.168.100.103:8081/repository/apache-archive/`（Nexus raw 代理 archive.apache.org/dist） | 日志 `Download ... repository/apache-archive//zookeeper/...`，`archive.apache.org` 命中 0 |
+| RPM 运行时依赖 | Nexus 上的 `ambari310-el8` / `bigtop360-el8` yum 仓库，或 raw 仓库 repodata | `dnf install` 验证通过 |
+
+实现方式：
+- `bigtop.bom` 支持环境变量覆盖（fork 提交 `6fc173a`）：
+  `BIGTOP_APACHE_MIRROR` / `BIGTOP_APACHE_ARCHIVE` → 指向 Nexus `apache-archive`。
+- Jenkins 流水线在 `docker run` 时注入上述两个环境变量，构建镜像里预置指向 Nexus 的 `settings.xml`。
+
+**产物发布**：
+
+```
+组件 Job → 投放 /opt/ci-cache/artifacts/bigtop360 → 触发 Bigtop-3.6.0-publish-nexus
+        → createrepo（镜像内置 createrepo_c）→ 上传 Nexus raw → 校验 repomd
+```
+
+- 发布 Job：`Bigtop-3.6.0-publish-nexus`（参数 DROP_DIR / NEXUS_URL / NEXUS_ROOT_PATH）
+- 仓库地址：`http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.6.0/bigtop360/`
+- 实测：zookeeper 构建后投放 4 个 rpm，发布 Job #9 **SUCCESS**（上传 13 个文件，repomd 200，仓库内 rpm 6 个）
+
+**期间修掉的问题**：
+1. 流水线里 `find ... -exec cp {} DIR/ \;` 在 Groovy 字符串中是非法转义 → 改为 `-print0 | xargs -0 -I{} cp`。
+2. `find -exec ... {} DIR/ +` 语法非法（`{}` 必须是 `+` 前最后一个参数）→ 同上改 xargs。
+3. 发布时容器内临时 `dnf install createrepo_c` 太慢/依赖外网 → 内置进 `bigtop360-rpm-builder:el8`。
+4. 源码缓存 Job 的 fetch refspec 没更新到最新提交 → 改为 `git fetch --depth=1 && git reset --hard FETCH_HEAD`。
+
 ## 11. 后续 TODO
 
 1. **Plus 功能迁移（已完成 stack 侧）**：自研组件已迁到 `BIGTOP/3.6.0`（见第 10 节）；剩余是 Java/pom 侧改动与 6 个 `solr_cloud_util_v2.py` 相关补丁，需按 3.1.0 的重构后代码重写。
