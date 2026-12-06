@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ant / Ivy 依赖解析设置（solr 等用 ant + ivy 组装的组件）
+
+  解析顺序：
+    1) ci-nexus    http://192.168.100.103:8081/repository/maven-public/（缓存命中）
+    2) central     https://repo.maven.apache.org/maven2/（经 LAN HTTP 代理回退）
+
+  为什么没有 local-m2：Ivy 只从"提供模块描述符的 resolver"取 artifact，不会按 artifact 回退；
+  Maven 的持久 m2 缓存里常有"只有 pom 没有 jar"的条目，一旦命中就会直接 NOT FOUND。
+
+  Ivy 走 java.net，代理由 JAVA_TOOL_OPTIONS 里的 -Dhttps.proxyHost/-Dhttp.proxyHost 等传入
+  （见 scripts/build/docker/assets/ci/docker-ci.sh），本文件不重复配置。
+-->
+<ivysettings>
+  <settings defaultResolver="ci-chain"/>
+  <resolvers>
+    <!--
+      注意：不要把 ~/.m2/repository（local-m2 filesystem resolver）放进链里。
+      Ivy 只会从"提供模块描述符的那个 resolver"取 artifact，不会为单个 artifact 回退：
+      Maven 侧持久化的 m2 缓存里常有"只有 pom、没有 jar"的条目（例如只为解析 parent POM 下的 pom），
+      Ivy 命中 local-m2 的 pom 后找不到 jar 就直接 NOT FOUND，不再去 Nexus/Central：
+        [NOT FOUND ] com.google.guava#failureaccess;1.0.1!failureaccess.jar(bundle)
+        ==== local-m2: tried
+      因此 Ivy 统一走 Nexus，缺件回退 Central。
+    -->
+    <!--
+      受控 seed 目录（由 deploy-ci-config.sh 预置）必须放在最前：
+      spatial4j-0.7-tests.jar 这类"Nexus 有模块描述符、但缺 classifier artifact"的件，
+      Ivy 不会为 artifact 回退，只有让描述符也来自 seed 才能连 artifact 一起命中。
+      seed 内容受控（每个模块 pom+jar 齐全），不会有"只有 pom 没有 jar"的问题。
+    -->
+    <filesystem name="ci-seed" m2compatible="true">
+      <ivy pattern="/ci-config/m2-seed/[organisation]/[module]/[revision]/[module]-[revision].pom"/>
+      <artifact pattern="/ci-config/m2-seed/[organisation]/[module]/[revision]/[module]-[revision](-[classifier]).[ext]"/>
+    </filesystem>
+    <ibiblio name="ci-nexus" root="http://192.168.100.103:8081/repository/maven-public/" m2compatible="true"/>
+    <ibiblio name="central" root="https://repo.maven.apache.org/maven2/" m2compatible="true"/>
+    <chain name="ci-chain" returnFirst="true">
+      <resolver ref="ci-seed"/>
+      <resolver ref="ci-nexus"/>
+      <resolver ref="central"/>
+    </chain>
+  </resolvers>
+</ivysettings>

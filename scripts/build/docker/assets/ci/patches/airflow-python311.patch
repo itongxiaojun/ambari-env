@@ -1,0 +1,32 @@
+--- a/bigtop-packages/src/common/airflow/do-component-build
++++ b/bigtop-packages/src/common/airflow/do-component-build
+@@ -15,9 +15,16 @@
+ # limitations under the License.
+ set -ex
+ 
+-python3 -m venv --copies --upgrade-deps build
++# airflow 2.11 要求 Python >= 3.8；基础镜像的 python3 是 3.6.8，故用 python3.11
++python3.11 -m venv --copies --upgrade-deps build
+ source build/bin/activate
+-python3 -m pip install .
++
++# 钉 cryptography：未 pin 时 pip 会装 cryptography>=45（Rust 实现），airflow 2.11 的 crypto.py
++# 会给 MultiFernet 赋属性，导致 %post 的 `airflow db init` 报
++#   AttributeError: 'MultiFernet' object has no attribute 'is_encrypted'
++# 官方 constraints 不能用：bigtop 自带的 patch1 把 airflow 的 google-re2 约束改成 <1.1，
++# 与 constraints 里 google-re2==1.1.20240702 冲突（pip ResolutionImpossible）。
++python3.11 -m pip install "cryptography<45" .
+ deactivate
+ 
+ find build/lib -name '*.pyc' -type f -delete
+--- a/bigtop-packages/src/rpm/airflow/SPECS/airflow.spec
++++ b/bigtop-packages/src/rpm/airflow/SPECS/airflow.spec
+@@ -34,6 +34,8 @@
+ Source2:   install_airflow.sh
+ #BIGTOP_PATCH_FILES
+ Requires:  bash
++# venv 的 pyvenv.cfg home 指向系统 python3.11，运行时需要系统 stdlib
++Requires:  python3.11
+ # "which" command is needed for a lot of projects.
+ # It is part of the package "util-linux" on suse and "which" everywhere else
+ %if  %{?suse_version:1}0

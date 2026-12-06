@@ -1,0 +1,194 @@
+#!/usr/bin/env groovy
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements. See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License. You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * ambari-env 编译工作流（容器矩阵线）—— Ambari Plus 3.0.1 / Bigtop 3.2.0
+ *
+ * 与仓库根 Jenkinsfile 的区别：
+ *   - 根 Jenkinsfile   走 scripts/build/host/build-all.sh，在宿主 docker 里编 3.1.0 + 3.6.0（推荐）；
+ *   - 本文件           走 docker-compose.yaml 起的各发行版构建节点，在节点容器内编 3.0.1 线，
+ *                      适合“同一份补丁集 × 多发行版”的矩阵验证，代价高（每节点初始化数十分钟）。
+ *
+ * 节点（docker-compose.yaml）→ 构建入口映射：
+ *   rocky8        el8       /scripts/build/ambari3/el8/build_ambari_all.sh
+ *                           /scripts/build/bigtop3/el8/build_bigtop_all.sh
+ *   ubuntu22      ub2204    /scripts/build/ambari3/ub2204/build_ambari_all.sh
+ *                           /scripts/build/bigtop3/ub2204/build_bigtop_all.sh
+ *   kylinv10      ky10-x86  /scripts/build/ambari3/kylinv10/build_ambari_all.sh
+ *   kylinv10-arm  ky10-x86  /scripts/build/ambari3/kylinv10arm/build_ambari_all.sh
+ *
+ * 前置：宿主机 8081 端口留给 Nexus（compose 里的 nexus 服务），每个节点容器初始化时
+ * 会换源到 Nexus、装 JDK/Maven/Gradle、克隆 5 个上游仓库，因此首次很慢；
+ * 节点就绪判据是容器内出现 `sshd -D` 进程（master_*.sh 的最后一步）。
+ */
+
+def BUILD_TASKS = ['ambari3', 'bigtop3', 'ambari-infra', 'ambari-metrics']
+
+pipeline {
+  agent any
+
+  options {
+    timestamps()
+    timeout(time: 12, unit: 'HOURS')
+    buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '10'))
+    disableConcurrentBuilds()
+    skipDefaultCheckout(true)
+  }
+
+  parameters {
+    string(name: 'AMBARI_ENV_HOME', defaultValue: '/opt/ci-cache/ambari-env', description: 'ambari-env 仓库目录（容器内须与宿主同路径）')
+    string(name: 'NODES', defaultValue: 'rocky8', description: '参与构建的 compose 节点（逗号分隔）：rocky8 / ubuntu22 / kylinv10 / kylinv10-arm')
+    string(name: 'TASKS', defaultValue: 'ambari3,bigtop3', description: '构建任务（逗号分隔）：ambari3 / bigtop3 / ambari-infra / ambari-metrics')
+    string(name: 'INIT_TIMEOUT_MIN', defaultValue: '180', description: '等待节点初始化（sshd 就绪）的超时分钟数')
+    booleanParam(name: 'KEEP_ENV', defaultValue: true, description: '构建结束后保留节点容器（便于复用工具链与源码）')
+    string(name: 'COMPOSE_FILE', defaultValue: '', description: 'docker-compose.yaml 路径，留空使用 $AMBARI_ENV_HOME/docker-compose.yaml')
+  }
+
+  environment {
+    AMBARI_ENV_HOME  = "${params.AMBARI_ENV_HOME}"
+    NODES            = "${params.NODES}"
+    TASKS            = "${params.TASKS}"
+    INIT_TIMEOUT_MIN = "${params.INIT_TIMEOUT_MIN}"
+    KEEP_ENV         = "${params.KEEP_ENV ? '1' : '0'}"
+    COMPOSE_FILE     = "${params.COMPOSE_FILE}"
+    LANG             = 'C.UTF-8'
+  }
+
+  stages {
+    stage('C0 · 准备') {
+      steps {
+        sh '''
+          set -eu
+          [ -f "$AMBARI_ENV_HOME/docker-compose.yaml" ] || { echo "缺少 docker-compose.yaml" >&2; exit 2; }
+          command -v docker >/dev/null 2>&1 || { echo "缺少 docker CLI" >&2; exit 2; }
+          docker info >/dev/null 2>&1 || { echo "无法访问 docker daemon" >&2; exit 2; }
+          docker compose version >/dev/null 2>&1 || { echo "缺少 docker compose v2" >&2; exit 2; }
+          bash -n "$AMBARI_ENV_HOME/jenkins/scripts/compose-env.sh"
+          bash -n "$AMBARI_ENV_HOME/jenkins/scripts/compose-build.sh"
+          echo "节点: $NODES"
+          echo "任务: $TASKS"
+          echo "compose: ${COMPOSE_FILE:-$AMBARI_ENV_HOME/docker-compose.yaml}"
+        '''
+      }
+    }
+
+    stage('C1 · 启动构建环境') {
+      steps {
+        sh 'bash "$AMBARI_ENV_HOME/jenkins/scripts/compose-env.sh" up'
+      }
+    }
+
+    stage('C2 · 等待节点就绪') {
+      options { timeout(time: 8, unit: 'HOURS') }
+      steps {
+        sh 'bash "$AMBARI_ENV_HOME/jenkins/scripts/compose-env.sh" wait'
+      }
+    }
+
+    stage('C3 · 并行编译') {
+      steps {
+        script {
+          def nodes = params.NODES.tokenize(',').collect { it.trim() }.findAll { it }
+          def tasks = params.TASKS.tokenize(',').collect { it.trim() }.findAll { it }
+          def unknownTasks = tasks.findAll { !BUILD_TASKS.contains(it) }
+          if (!unknownTasks.isEmpty()) {
+            error("TASKS 含未知任务 ${unknownTasks.join(',')}；可用值：${BUILD_TASKS.join(',')}")
+          }
+
+          def branches = [:]
+          nodes.each { node ->
+            tasks.each { task ->
+              if (task == 'bigtop3' && node == 'kylinv10-arm') {
+                echo "跳过 ${node}: bigtop3 未提供该架构的 distro 目录"
+                return
+              }
+              def key = "${node}/${task}"
+              branches[key] = {
+                stage("C3 · ${key}") {
+                  withEnv(["MATRIX_NODE=${node}", "MATRIX_TASK=${task}"]) {
+                    sh '''
+                      set -u
+                      mkdir -p logs
+                      log="logs/build-${MATRIX_NODE}-${MATRIX_TASK}.log"
+                      echo "====> ${MATRIX_NODE} / ${MATRIX_TASK} 开始"
+                      if bash "$AMBARI_ENV_HOME/jenkins/scripts/compose-build.sh" "$MATRIX_NODE" "$MATRIX_TASK" > "$log" 2>&1
+                      then
+                        tail -n 40 "$log"
+                        echo "<==== ${MATRIX_NODE} / ${MATRIX_TASK} 完成"
+                      else
+                        rc=$?
+                        tail -n 150 "$log"
+                        echo "<==== ${MATRIX_NODE} / ${MATRIX_TASK} 失败 rc=$rc"
+                        exit $rc
+                      fi
+                    '''
+                  }
+                }
+              }
+            }
+          }
+
+          if (branches.isEmpty()) {
+            echo '没有需要执行的节点/任务组合'
+            return
+          }
+          branches.failFast = true
+          parallel branches
+        }
+      }
+    }
+
+    stage('C4 · 产物汇总') {
+      steps {
+        sh '''
+          set -u
+          mkdir -p logs
+          bash "$AMBARI_ENV_HOME/jenkins/scripts/manifest.sh" artifacts-manifest.txt \
+            "$AMBARI_ENV_HOME/common/data/rpm-package" \
+            "$AMBARI_ENV_HOME/common/data/rpm-package-kylin" \
+            "$AMBARI_ENV_HOME/common/data/rpm-package-kylin-arm" \
+            "$AMBARI_ENV_HOME/common/data/deb-package" || true
+          for d in "$AMBARI_ENV_HOME"/common/data/*-package*; do
+            [ -d "$d" ] || continue
+            printf "产物 %-70s %s 个\n" "$d" "$(find "$d" -maxdepth 2 -name '*.rpm' -o -maxdepth 2 -name '*.deb' 2>/dev/null | wc -l)"
+          done
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      archiveArtifacts artifacts: 'logs/**/*.log, artifacts-manifest.txt', allowEmptyArchive: true
+    }
+    success {
+      script {
+        if (params.KEEP_ENV as boolean) {
+          echo '构建成功；节点容器保留（KEEP_ENV=true），下次构建会跳过初始化'
+        }
+      }
+    }
+    cleanup {
+      script {
+        if (!(params.KEEP_ENV as boolean)) {
+          sh 'bash "$AMBARI_ENV_HOME/jenkins/scripts/compose-env.sh" down || true'
+        }
+      }
+    }
+  }
+}

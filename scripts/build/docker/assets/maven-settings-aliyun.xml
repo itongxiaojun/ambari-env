@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 构建用 Maven 设置：统一走内网 Nexus（maven-public 组仓库），避免外网 TLS/抖动。
+     mirrorOf 用 external:* 而不是 central：pom 里声明的 apache releases/snapshots、
+     cloudera、confluent、conjars 等第三方仓库也一并重定向到 Nexus，
+     由 Nexus 侧的同名 proxy 仓库去取，容器里只认一个出口。 -->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <mirrors>
+    <mirror>
+      <id>nexus</id>
+      <mirrorOf>external:*</mirrorOf>
+      <name>Nexus maven-public</name>
+      <url>http://192.168.100.103:8081/repository/maven-public/</url>
+    </mirror>
+  </mirrors>
+  <profiles>
+    <profile>
+      <id>bigtop-build</id>
+      <repositories>
+        <repository>
+          <id>aliyun-public</id>
+          <url>http://192.168.100.103:8081/repository/maven-public/</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>aliyun-plugin</id>
+          <url>http://192.168.100.103:8081/repository/maven-public/</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>bigtop-build</activeProfile>
+  </activeProfiles>
+</settings>

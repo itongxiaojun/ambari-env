@@ -4,3 +4,5 @@
 /scripts/extend3/
 /.idea/*
 /common/data
+__pycache__/
+*.pyc

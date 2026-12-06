@@ -1,0 +1,25 @@
+// CI 环境不能直连 plugins.gradle.org / repo1.maven.org：
+//  - 插件从本地仓库 + Nexus 解析
+//  - 项目依赖统一先走 Nexus（maven-public 组，含 central/aliyun/jboss/clojars 代理）
+def NEXUS = "http://192.168.100.103:8081/repository/maven-public/"
+def PLUGIN_REPO = "file:///opt/gradle-plugin-repo"
+
+settingsEvaluated { settings ->
+  settings.pluginManagement {
+    repositories {
+      maven { url PLUGIN_REPO }
+      maven { url NEXUS }
+    }
+  }
+}
+
+gradle.beforeProject { p ->
+  p.buildscript.repositories {
+    maven { url PLUGIN_REPO }
+    maven { url NEXUS }
+  }
+  p.repositories {
+    maven { url PLUGIN_REPO }
+    maven { url NEXUS }
+  }
+}

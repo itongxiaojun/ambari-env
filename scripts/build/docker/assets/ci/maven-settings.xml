@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  构建容器用的 Maven 设置（CI 环境统一入口）
+
+  背景：CI 主机所在网段的内网 DNS 会把外网域名解析成 Clash fake-ip（198.18.x.x），
+  容器直连外网 HTTP/HTTPS 会 TLS 中断；实际可用出口只有
+    1) 内网 Nexus：http://192.168.100.103:8081/repository/maven-public/
+       （缓存命中即返回；未缓存的 artifact 会 404，因为 Nexus 自身没有外网出口）
+    2) LAN 上的 HTTP 代理（默认 192.168.100.107:7890），可访问外网仓库
+
+  因此本文件的策略是：
+    - 仓库顺序：内网 Nexus 在前、上游 central 在后 —— Nexus 404 时自动回退到外网；
+      不用 <mirrorOf>external:*</mirrorOf>，否则全被强制指向 Nexus，缓存缺失就无解。
+    - <proxies>：只在访问非内网地址时生效（nonProxyHosts 覆盖 192.168.100.*），
+      保证 Nexus 走直连、外网走代理。
+    - snapshots 一律关闭，避免无谓的元数据探测。
+
+  占位符 __CI_PROXY_HOST__ / __CI_PROXY_PORT__ 由 scripts/build/jenkins/deploy-ci-config.sh
+  在部署到主机时按 CI_PROXY 变量替换。
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+
+  <localRepository>/root/.m2/repository</localRepository>
+
+
+  <!--
+    Maven 3.8+ 的全局 settings 内置了 id=maven-default-http-blocker 的 mirror
+    （mirrorOf=external:http:*），会拒绝一切 plain-HTTP 远程仓库 —— 包括内网 Nexus。
+    症状很隐蔽：构建照样 SUCCESS，但 Nexus 一次都不命中，所有请求都静默改道 central，
+    一旦代理不可用就全盘失败。
+    settings 的 <mirrors> 按 id 合并、用户侧覆盖全局，所以这里用同一个 id 把它改成
+    永不匹配的 mirrorOf，从而放行 http://192.168.100.103:8081 这个 Nexus。
+    （不要给 central 加 mirror 把请求全指向 Nexus —— Nexus 未缓存时是 404，必须能回退。）
+  -->
+  <mirrors>
+    <mirror>
+      <id>maven-default-http-blocker</id>
+      <name>Override built-in HTTP blocker so the internal HTTP Nexus is usable</name>
+      <mirrorOf>dummy-never-matches</mirrorOf>
+      <url>http://0.0.0.0/</url>
+    </mirror>
+  </mirrors>
+
+  <proxies>
+    <proxy>
+      <id>ci-lan-proxy-http</id>
+      <active>true</active>
+      <protocol>http</protocol>
+      <host>__CI_PROXY_HOST__</host>
+      <port>__CI_PROXY_PORT__</port>
+      <nonProxyHosts>192.168.100.*|localhost|127.0.0.1</nonProxyHosts>
+    </proxy>
+    <proxy>
+      <id>ci-lan-proxy-https</id>
+      <active>true</active>
+      <protocol>https</protocol>
+      <host>__CI_PROXY_HOST__</host>
+      <port>__CI_PROXY_PORT__</port>
+      <nonProxyHosts>192.168.100.*|localhost|127.0.0.1</nonProxyHosts>
+    </proxy>
+  </proxies>
+
+  <profiles>
+    <profile>
+      <id>ci-repositories</id>
+      <repositories>
+        <repository>
+          <id>ci-nexus</id>
+          <name>CI Nexus maven-public</name>
+          <url>http://192.168.100.103:8081/repository/maven-public/</url>
+          <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+        <repository>
+          <id>central</id>
+          <name>Maven Central (via LAN proxy)</name>
+          <url>https://repo.maven.apache.org/maven2</url>
+          <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>ci-nexus</id>
+          <name>CI Nexus maven-public</name>
+          <url>http://192.168.100.103:8081/repository/maven-public/</url>
+          <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </pluginRepository>
+        <pluginRepository>
+          <id>central</id>
+          <name>Maven Central (via LAN proxy)</name>
+          <url>https://repo.maven.apache.org/maven2</url>
+          <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+
+  <activeProfiles>
+    <activeProfile>ci-repositories</activeProfile>
+  </activeProfiles>
+</settings>

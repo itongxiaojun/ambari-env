@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CI 环境不能直连 repo1.maven.org / oss.sonatype.org / cloudera：
+     统一把 Ant/Ivy 依赖解析指向 Nexus maven-public。通过 ANT_ARGS=-Divysettings.xml=... 生效。 -->
+<ivysettings>
+  <settings defaultResolver="ci-chain"/>
+  <resolvers>
+    <ibiblio name="ci-nexus" root="http://192.168.100.103:8081/repository/maven-public/" m2compatible="true"/>
+    <filesystem name="local-maven-2" m2compatible="true" local="true">
+      <artifact pattern="${user.home}/.m2/repository/[organisation]/[module]/[revision]/[module]-[revision](-[classifier]).[ext]"/>
+      <ivy pattern="${user.home}/.m2/repository/[organisation]/[module]/[revision]/[module]-[revision].pom"/>
+    </filesystem>
+    <chain name="ci-chain" returnFirst="true">
+      <resolver ref="local-maven-2"/>
+      <resolver ref="ci-nexus"/>
+    </chain>
+  </resolvers>
+</ivysettings>

@@ -1,0 +1,37 @@
+// CI 环境 Gradle 仓库与代理设置（覆盖镜像内的同名 init 脚本）
+//
+// 与镜像里的 /root/.gradle/init.d/zz-ci-gradle-mirror.gradle 相比，多了一条回退：
+//   - 插件：本地插件仓库 -> Nexus -> Maven Central
+//   - 项目依赖：本地插件仓库 -> Nexus -> Maven Central
+// Nexus 只有缓存（自身无外网出口），缓存缺失时必须能回退到 Central；
+// Central 由 GRADLE_OPTS 里的 -Dhttps.proxyHost/-Dhttp.proxyHost 经 LAN 代理访问。
+//
+// 由流水线以 -v <ci-config>/zz-ci-gradle-mirror.gradle:/root/.gradle/init.d/zz-ci-gradle-mirror.gradle:ro
+// 挂载进构建容器，不需要重建镜像。
+
+def NEXUS = "http://192.168.100.103:8081/repository/maven-public/"
+def PLUGIN_REPO = "file:///opt/gradle-plugin-repo"
+def CENTRAL = "https://repo.maven.apache.org/maven2"
+
+settingsEvaluated { settings ->
+  settings.pluginManagement {
+    repositories {
+      maven { url PLUGIN_REPO }
+      maven { url NEXUS }
+      maven { url CENTRAL }
+    }
+  }
+}
+
+gradle.beforeProject { p ->
+  p.buildscript.repositories {
+    maven { url PLUGIN_REPO }
+    maven { url NEXUS }
+    maven { url CENTRAL }
+  }
+  p.repositories {
+    maven { url PLUGIN_REPO }
+    maven { url NEXUS }
+    maven { url CENTRAL }
+  }
+}
