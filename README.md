@@ -108,6 +108,24 @@ Knox Home UI 会把已接入的组件入口集中展示出来，减少直接暴�
 | 2.0.x | Ambari 3.0.0 基础构建版本 | 3.0.0 | 3.2.0 | el7 / el8 |
 | 1.0.x | Bigtop 组件持续扩展版本 | 2.8 / 3.0 过渡 | 3.2.0 | 以 el7 为主 |
 
+## 上游版本组合：Ambari 3.1.0 + Bigtop 3.6.0
+
+在 Ambari Plus 之外，仓库同时维护上游版本组合的构建入口，源码来自团队 fork（不再以 `.diff` 补丁叠加）：
+
+| 项 | 值 |
+| --- | --- |
+| Ambari | 3.1.0（`itongxiaojun/ambari` 的 `trunk` @ `fffc0b8`，含 `stacks/BIGTOP/3.6.0`） |
+| Bigtop | 3.6.0（`itongxiaojun/bigtop` 的 `bigtop-3.6.0` @ `19670ce`，基于 `apache/bigtop` 的 `rel/3.6.0`） |
+| 版本清单 | `scripts/build/versions/ambari-3.1.0_bigtop-3.6.0.env` |
+| 一键复现 | `scripts/build/host/build-all.sh`（images→sources→ambari→metrics→bigtop→repo→publish→verify），支持 `--only/--skip/FORCE=1` |
+| Jenkins | <http://192.168.100.103:8089/>：19 个按组件拆分的 Job（`Bigtop-3.6.0-<component>`）+ 源码缓存 Job（`Bigtop-3.6.0-sync-source`）+ 批量/Ambari Job，发布脚本 `scripts/build/jenkins/publish-jobs.sh` |
+| 补丁移植 | `scripts/build/ambari3/port_plus_patches_3_6_0.sh`（3.0.1 补丁集 → BIGTOP/3.6.0 stack，产物提交到 fork 分支） |
+| Ambari 构建 | `scripts/build/ambari3/build_3_1_0.sh` → `/data/rpm-package/ambari310`（rpm）；另含 `ambari-metrics`（`-Pmetrics-rpm`） |
+| Bigtop 构建 | `scripts/build/bigtop3/build_3_6_0.sh` → `/data/rpm-package/bigtop360`（rpm，`-PparentDir=/usr/bigtop`，安装到 `/usr/bigtop/3.6.0/...`） |
+| 已验证环境 | Rocky 8 容器：Ambari rpm 15 个（server 含 `stacks/BIGTOP/3.6.0` 60 项）+ Bigtop rpm 10 个（`/usr/hdp/3.6.0` 落盘，纯净容器安装通过） |
+| 仓库/安装验证 | Nexus raw 仓库 `ambari-env/3.1.0-bigtop-3.6.0/{ambari310,bigtop360}`；干净 el8 容器 `dnf install ambari-server ambari-agent`、`kafka_3_6_0 zookeeper_3_6_0` 通过 |
+| 已知限制 | `-Pstatic-web` 与 `rpm:rpm` 不能同时用（`ambari-views-package` 缺 `views-jars`）；Bigtop spec 的 `%{parent_dir}/usr/lib/<x>` 会多一层 `usr/lib`，与 HDP 原生 `/usr/hdp/<ver>/<x>` 不完全一致 |
+
 ## 权益与组件版本
 
 不同使用计划包含的组件范围不同。下表列出当前可用版本和组件版本，便于在下载或部署前确认所需能力。

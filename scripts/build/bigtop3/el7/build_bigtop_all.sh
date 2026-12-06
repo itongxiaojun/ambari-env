@@ -18,6 +18,9 @@
 
 set -e
 
+# 安装前缀（默认 /usr/bigtop，可用环境变量覆盖，例如 BIGTOP_PARENT_DIR=/usr/hdp）
+BIGTOP_PARENT_DIR="${BIGTOP_PARENT_DIR:-/usr/bigtop}"
+
 
 
 echo "############## ONE_KEY_BUILD for ambari 3.0 start #############"
@@ -112,7 +115,7 @@ ALL_COMPONENTS=(
 
 # 编译所有组件
 gradle "${ALL_COMPONENTS[@]}" \
-  -PparentDir=/usr/bigtop \
+  -PparentDir=${BIGTOP_PARENT_DIR} \
   -Dbuildwithdeps=true \
   -PpkgSuffix -d
 

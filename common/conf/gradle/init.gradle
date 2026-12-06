@@ -1,6 +1,8 @@
 allprojects {
     repositories {
-        def REPOSITORY_URL = 'http://172.20.0.2:8081/repository/maven-public/'
+        // 这里写 localhost 是占位：容器初始化时 before/gradle/load_settings.sh 会把它
+        // 替换成 nexus 的实际地址（.lock 里记录的 IP，compose 网络里是 172.20.0.2）。
+        def REPOSITORY_URL = 'http://localhost:8081/repository/maven-public/'
         // 配置自定义仓库
         maven {
             url REPOSITORY_URL
