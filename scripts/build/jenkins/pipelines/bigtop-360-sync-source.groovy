@@ -28,8 +28,8 @@ pipeline {
           if [ -d "$CACHE/.git" ]; then
             echo "== 更新已有缓存：$CACHE"
             git -C "$CACHE" remote set-url origin https://github.com/itongxiaojun/bigtop.git || true
-            git -C "$CACHE" fetch --prune --force origin "${GIT_BRANCH}:refs/remotes/origin/${GIT_BRANCH}"
-            git -C "$CACHE" checkout -f -B "${GIT_BRANCH}" "origin/${GIT_BRANCH}"
+            git -C "$CACHE" fetch --depth=1 --force origin "${GIT_BRANCH}"
+            git -C "$CACHE" reset --hard FETCH_HEAD
           else
             echo "== 首次克隆（浅克隆）：$CACHE"
             mkdir -p "$(dirname "$CACHE")"
