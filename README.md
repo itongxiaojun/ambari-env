@@ -126,6 +126,9 @@ Knox Home UI 会把已接入的组件入口集中展示出来，减少直接暴�
 | 仓库/安装验证 | Nexus raw 仓库 `ambari-env/3.1.0-bigtop-3.6.0/{ambari310,bigtop360}`；干净 el8 容器 `dnf install ambari-server ambari-agent`、`kafka_3_6_0 zookeeper_3_6_0` 通过 |
 | 已知限制 | `-Pstatic-web` 与 `rpm:rpm` 不能同时用（`ambari-views-package` 缺 `views-jars`）；Bigtop spec 的 `%{parent_dir}/usr/lib/<x>` 会多一层 `usr/lib`，与 HDP 原生 `/usr/hdp/<ver>/<x>` 不完全一致 |
 
+> 编译生产流程（环境要求、镜像、Jenkins 组件流水线、产物发布与排障）见：
+> [docs/build-and-release.md](docs/build-and-release.md)
+
 ## 权益与组件版本
 
 不同使用计划包含的组件范围不同。下表列出当前可用版本和组件版本，便于在下载或部署前确认所需能力。
