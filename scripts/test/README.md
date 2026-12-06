@@ -93,8 +93,10 @@ PYTHONPATH=. python3 -m ambari_test verify-rpms \
 - 检查项：`ambari-server --version`、`stacks/BIGTOP/3.6.0`、`hadoop/hdfs/yarn version`、`zkServer.sh version`；
 - 失败时保留输出尾部，`--keep` 可留容器排查。
 
-**2026-12-07 在 `fireflyer-0003` 的实测结果：4 通过 / 3 失败**，Hadoop 启动脚本因 jar 布局
-（平铺 vs `share/hadoop/**`）找不到主类。完整证据与根因见
+**2026-12-07 在 `fireflyer-0003` 的实测结果：Ambari/stack/ZooKeeper 通过，Hadoop 启动脚本失败**
+（jar 平铺 vs launcher 期望 `share/hadoop/**`）；加 `--hdfs-smoke` 用显式 classpath 绕过 launcher 后，
+HDFS 的 format / put / cat / ls **全部通过**，证明 jar 与依赖本身可用。
+完整证据与根因见
 [findings/2026-12-07-fireflyer-0003-rpm-verify.md](findings/2026-12-07-fireflyer-0003-rpm-verify.md)。
 
 集群级 `up` 在同机**未能执行**：无外网导致 `postgresql-server`/`initscripts`/`nc`/`psmisc`

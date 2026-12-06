@@ -33,8 +33,25 @@ PYTHONPATH=. python3 -m ambari_test verify-rpms \
 | `hadoop.version` | ❌ FAIL | `ClassNotFoundException: org.apache.hadoop.util.VersionInfo` |
 | `hdfs.binary` | ❌ FAIL | 同上 |
 | `yarn.binary` | ❌ FAIL | 同上 |
+| `hdfs.format`（原生冒烟） | ✅ PASS | `format=OK` |
+| `hdfs.put-get`（原生冒烟） | ✅ PASS | `cat=redoop-e2e` |
+| `hdfs.listing`（原生冒烟） | ✅ PASS | `-rw-r--r-- 1 root supergroup 11 ... /redoop-test/probe.txt` |
 
 ZooKeeper 通过、Hadoop 失败，说明**工具链本身没有误报**：失败来自 Bigtop rpm 的布局。
+
+### 关键补充：jar 是好的，坏的是启动脚本
+
+用显式 classpath 绕过 launcher（`--hdfs-smoke`，743 个 jar）后，HDFS **完整跑通**：
+
+```text
+===REDOOP-HDFS=== jars=743
+===REDOOP-HDFS=== format=OK
+===REDOOP-HDFS=== cat=redoop-e2e
+===REDOOP-HDFS=== ls=-rw-r--r--   1 root supergroup   11 ... /redoop-test/probe.txt
+```
+
+即：format → 起 NameNode/DataNode → put → cat → ls 全部成功。
+因此缺陷范围可收窄为「launcher 的 classpath 布局假设」，**不是编译产物损坏**。
 
 ## 缺陷 1：Hadoop 启动脚本与 jar 布局不匹配（确认）
 

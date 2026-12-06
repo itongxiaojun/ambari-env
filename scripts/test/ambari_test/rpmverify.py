@@ -67,6 +67,8 @@ def verify_packages(
     *,
     keep: bool = False,
     timeout: int = 1800,
+    hdfs_smoke: bool = False,
+    prefix: str = "/usr/bigtop/3.6.0",
 ) -> dict:
     """在一次性容器里安装并验证 rpm，返回结构化结果。"""
     name = _container_name("redoop-rpmverify")
@@ -171,10 +173,20 @@ def verify_packages(
                     "output_tail": output.splitlines()[-4:],
                 }
             )
+        # 5) 可选：绕过 launcher 直接跑 HDFS，判定 jar 层是否可用
+        if hdfs_smoke:
+            from ambari_test.hdfssmoke import run_hdfs_smoke
+
+            result["hdfs_smoke"] = run_hdfs_smoke(runner, name, prefix, timeout=timeout)
     finally:
         if not keep:
             runner.run(["docker", "rm", "-f", name])
 
     result["duration_seconds"] = round(time.monotonic() - started, 1)
-    result["ok"] = bool(result["checks"]) and all(item["ok"] for item in result["checks"])
+    smoke_ok = result.get("hdfs_smoke", {}).get("ok", True)
+    result["ok"] = (
+        bool(result["checks"])
+        and all(item["ok"] for item in result["checks"])
+        and smoke_ok
+    )
     return result

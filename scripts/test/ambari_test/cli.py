@@ -34,6 +34,11 @@ def _common(parser: argparse.ArgumentParser, name: str) -> None:
     if name == "verify-rpms":
         parser.add_argument("--keep", action="store_true", help="保留下容器便于排查")
         parser.add_argument("--timeout", type=int, default=1800)
+        parser.add_argument(
+            "--hdfs-smoke",
+            action="store_true",
+            help="额外用显式 classpath 跑 HDFS（绕过 launcher，判定 jar 层可用性）",
+        )
         return
     if name == "up":
         parser.add_argument("--echo", action="store_true", help="打印每条 docker 命令")
@@ -153,6 +158,8 @@ def main(argv: list[str] | None = None) -> int:
             spec.base_image,
             keep=getattr(args, "keep", False),
             timeout=getattr(args, "timeout", 1800),
+            hdfs_smoke=getattr(args, "hdfs_smoke", False),
+            prefix=spec.install_prefix,
         )
         if args.json:
             _print(payload, True)
@@ -164,6 +171,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[{'PASS' if item['ok'] else 'FAIL'}] {item['name']}")
                 for line in item["output_tail"]:
                     print(f"       {line[:160]}")
+            smoke = payload.get("hdfs_smoke")
+            if smoke:
+                print(f"-- HDFS 原生冒烟（{smoke['jar_count']} 个 jar，绕过 launcher）")
+                for item in smoke["checks"]:
+                    print(f"[{'PASS' if item['ok'] else 'FAIL'}] {item['name']}: {item['output'][:120]}")
         return 0 if payload["ok"] else 1
 
     if args.command == "status":
