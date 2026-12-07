@@ -1,0 +1,60 @@
+diff --git a/bigtop-packages/src/common/hadoop/install_hadoop.sh b/bigtop-packages/src/common/hadoop/install_hadoop.sh
+index 966890f..4a54de0 100755
+--- a/bigtop-packages/src/common/hadoop/install_hadoop.sh
++++ b/bigtop-packages/src/common/hadoop/install_hadoop.sh
+@@ -189,7 +189,7 @@ for component in $PREFIX/$HADOOP_DIR/bin/hadoop ; do
+ # Autodetect JAVA_HOME if not defined
+ . /usr/lib/bigtop-utils/bigtop-detect-javahome
+ 
+-export HADOOP_LIBEXEC_DIR=/$HADOOP_DIR/libexec
++export HADOOP_LIBEXEC_DIR=${HADOOP_DIR}/libexec
+ 
+ exec ${component#${PREFIX}} "\$@"
+ EOF
+@@ -209,7 +209,7 @@ export HADOOP_IDENT_STRING=\${HADOOP_IDENT_STRING:-mapred}
+ export HADOOP_PID_DIR=\${HADOOP_PID_DIR:-/run/hadoop-mapreduce}
+ export HADOOP_LOG_DIR=\${HADOOP_LOG_DIR:-/var/log/hadoop-mapreduce}
+ 
+-export HADOOP_LIBEXEC_DIR=/$HADOOP_DIR/libexec
++export HADOOP_LIBEXEC_DIR=${HADOOP_DIR}/libexec
+ 
+ exec ${component#${PREFIX}} "\$@"
+ EOF
+@@ -229,7 +229,7 @@ export HADOOP_PID_DIR=\${HADOOP_PID_DIR:-/run/hadoop-yarn}
+ export HADOOP_LOG_DIR=\${HADOOP_LOG_DIR:-/var/log/hadoop-yarn}
+ export HADOOP_CONF_DIR=\${HADOOP_CONF_DIR:-/etc/hadoop/conf}
+ 
+-export HADOOP_LIBEXEC_DIR=/$HADOOP_DIR/libexec
++export HADOOP_LIBEXEC_DIR=${HADOOP_DIR}/libexec
+ 
+ exec ${component#${PREFIX}} "\$@"
+ EOF
+@@ -250,7 +250,7 @@ export HADOOP_PID_DIR=\${HADOOP_PID_DIR:-/run/hadoop-hdfs}
+ export HADOOP_LOG_DIR=\${HADOOP_LOG_DIR:-/var/log/hadoop-hdfs}
+ export HADOOP_CONF_DIR=\${HADOOP_CONF_DIR:-/etc/hadoop/conf}
+ 
+-export HADOOP_LIBEXEC_DIR=/$HADOOP_DIR/libexec
++export HADOOP_LIBEXEC_DIR=${HADOOP_DIR}/libexec
+ 
+ exec ${component#${PREFIX}} "\$@"
+ EOF
+@@ -260,6 +260,19 @@ chmod 755 $wrapper
+ install -d -m 0755 $PREFIX/$HADOOP_DIR/libexec
+ cp -r ${BUILD_DIR}/libexec/* $PREFIX/$HADOOP_DIR/libexec/
+ install -m 0755 ${DISTRO_DIR}/hadoop-layout.sh $PREFIX/$HADOOP_DIR/libexec/
++# The shipped hadoop-layout.sh hardcodes /usr/lib/hadoop* defaults. When
++# parent_dir is non-empty (e.g. -PparentDir=/usr/bigtop) the launchers then
++# resolve HADOOP_*_HOME to paths that do not exist and die with:
++#   Could not find or load main class org.apache.hadoop.util.VersionInfo
++# Rewrite those defaults to the real install locations. No-op for the default
++# prefix, so behaviour is unchanged when parent_dir is empty.
++sed -i \
++  -e "s#^export HADOOP_LIBEXEC_DIR=.*#export HADOOP_LIBEXEC_DIR=\${HADOOP_LIBEXEC_DIR:-\"$HADOOP_DIR/libexec\"}#" \
++  -e "s#^export HADOOP_COMMON_HOME=.*#export HADOOP_COMMON_HOME=\${HADOOP_COMMON_HOME:-\"$HADOOP_DIR\"}#" \
++  -e "s#^export HADOOP_HDFS_HOME=.*#export HADOOP_HDFS_HOME=\${HADOOP_HDFS_HOME:-\"$HDFS_DIR\"}#" \
++  -e "s#^export HADOOP_MAPRED_HOME=.*#export HADOOP_MAPRED_HOME=\${HADOOP_MAPRED_HOME:-\"$MAPREDUCE_DIR\"}#" \
++  -e "s#^export HADOOP_YARN_HOME=.*#export HADOOP_YARN_HOME=\${HADOOP_YARN_HOME:-\"$YARN_DIR\"}#" \
++  $PREFIX/$HADOOP_DIR/libexec/hadoop-layout.sh
+ install -m 0755 ${DISTRO_DIR}/init-hdfs.sh $PREFIX/$HADOOP_DIR/libexec/
+ install -m 0755 ${DISTRO_DIR}/init-hcfs.json $PREFIX/$HADOOP_DIR/libexec/
+ install -m 0755 ${DISTRO_DIR}/init-hcfs.groovy $PREFIX/$HADOOP_DIR/libexec/
