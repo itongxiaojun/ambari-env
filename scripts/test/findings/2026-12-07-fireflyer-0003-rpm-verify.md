@@ -195,3 +195,58 @@ psmisc-23.1-5.el8.x86_64.rpm                  # killall/pstree
 
 构建完成后待办：产物投放到 `/opt/ci-cache/artifacts/bigtop360`，再用
 `verify-rpms --hdfs-smoke` 回归，确认「不设环境变量也能 `hadoop version` / `hdfs version`」。
+
+## A 完成：修复已通过重编产物验证（2026-12-07 12:31）
+
+### 构建
+
+| 项 | 值 |
+| --- | --- |
+| Jenkins | `Bigtop-3.6.0-hadoop #7` |
+| 结果 | **SUCCESS**，59m54s |
+| 产物 | 33 个 rpm，投放 `/opt/ci-cache/artifacts/bigtop360`（hadoop 主包 12:14 更新） |
+
+期间三次失败与修复（均为构建环境/打包差异，与 launcher 补丁无关）：
+
+| 构建 | 失败点 | 根因 | 处理 |
+| --- | --- | --- | --- |
+| #3 | 5m9s native | 工作区残留旧 SRPM，spec 仍指 `/opt/gtest` | 清 `WORKSPACE/build` |
+| #4 | 5m8s native | `SOURCE_CACHE/build` 里的旧树被 tar 进工作区 | 清 `SOURCE_CACHE/build` + `WORKSPACE/build` |
+| #5 | 60m43s `%install` | 去掉 `-Pyarn-ui` 后 `yarn/webapps` 不存在 | 构建脚本内建空目录 |
+| #6 | 10s spec 解析 | 在 `%install` 插裸行触发 `%package debuginfo` 冲突 | 改为不动 spec |
+
+### 产物验证（不设任何环境变量）
+
+```text
+$ grep HADOOP_COMMON_HOME .../hadoop-layout.sh
+export HADOOP_COMMON_HOME=${HADOOP_COMMON_HOME:-"/usr/bigtop/3.6.0/usr/lib/hadoop"}
+export HADOOP_HDFS_HOME=${HADOOP_HDFS_HOME:-"/usr/bigtop/3.6.0/usr/lib/hadoop-hdfs"}
+export HADOOP_YARN_HOME=${HADOOP_YARN_HOME:-"/usr/bigtop/3.6.0/usr/lib/hadoop-yarn"}
+
+$ hadoop version  → Hadoop 3.4.3
+$ hdfs version    → Hadoop 3.4.3
+$ yarn version    → Hadoop 3.4.3
+```
+
+`verify-rpms --hdfs-smoke` 全绿：
+
+| 检查 | 修前 | 修后 |
+| --- | --- | --- |
+| ambari-server.version | PASS | PASS |
+| ambari.stack.bigtop360 | PASS | PASS |
+| hadoop.version | **FAIL** ClassNotFoundException | **PASS** Hadoop 3.4.3 |
+| hdfs.binary | **FAIL** 同上 | **PASS** |
+| yarn.binary | **FAIL** 同上 | **PASS** |
+| zookeeper.version | PASS | PASS |
+| hdfs.format | PASS（绕过 launcher） | PASS |
+| hdfs.put-get | PASS | PASS（`redoop-e2e`） |
+| hdfs.listing | PASS | PASS（11 字节） |
+
+### 构建机上的三处临时补丁（不属于 fork 提交，勿上游）
+
+1. `hadoop.spec` `%prep`：googletest URL 重定向到 `file:///bigtop/dl/googletest-1.10.0.zip`（无外网）
+2. `do-component-build`：去掉 `-Pyarn-ui`（yarn registry 不可达）
+3. `do-component-build`：mvn 后 `mkdir` 空 `yarn/webapps`、`hdfs/webapps`（补齐上一条的副作用）
+   另加 `-Dmaven.javadoc.skip=true` 缩短构建
+
+备份文件：`do-component-build.orig-yarnui`、`hadoop.spec.orig-nogtest`。
