@@ -1,6 +1,6 @@
 // Ambari Plus 3.1.0 rpm 构建（含 BIGTOP/3.6.0 stack）
 // 镜像：ambari310-rpm-builder:el8（Rocky 8 + JDK17/8 + Maven 3.9.9 + Node 22 + python3.9/3.11）
-// 源码：itongxiaojun/ambari 的 ambari-plus-3.1.0-bigtop-3.6.0 分支
+// 源码：itongxiaojun/ambari 的 ambari-3.1.0-bigtop-3.6.0 分支
 
 pipeline {
   agent any
@@ -12,7 +12,7 @@ pipeline {
   }
 
   parameters {
-    string(name: 'GIT_BRANCH', defaultValue: 'ambari-plus-3.1.0-bigtop-3.6.0', description: 'ambari fork 分支')
+    string(name: 'GIT_BRANCH', defaultValue: 'ambari-3.1.0-bigtop-3.6.0', description: 'ambari fork 分支')
     string(name: 'STACK_VERSION', defaultValue: '3.6.0', description: '校验 stack 目录 BIGTOP/<version> 存在')
   }
 

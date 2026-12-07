@@ -27,7 +27,7 @@ declare -A REPOS=(
   ["/opt/modules/ambari-infra"]="master https://ghfast.top/https://github.com/apache/ambari-infra.git"
   # Ambari 3.1.0 + Bigtop 3.6.0 版本组合：源码来自团队 fork，见
   # scripts/build/versions/ambari-3.1.0_bigtop-3.6.0.env
-  ["/opt/modules/ambari310"]="${AMBARI_GIT_REF:-ambari-plus-3.1.0-bigtop-3.6.0} ${AMBARI_GIT_URL:-git@github.com:itongxiaojun/ambari.git}"
+  ["/opt/modules/ambari310"]="${AMBARI_GIT_REF:-ambari-3.1.0-bigtop-3.6.0} ${AMBARI_GIT_URL:-git@github.com:itongxiaojun/ambari.git}"
   ["/opt/modules/bigtop360"]="${BIGTOP_GIT_REF:-bigtop-3.6.0} ${BIGTOP_GIT_URL:-git@github.com:itongxiaojun/bigtop.git}"
 )
 

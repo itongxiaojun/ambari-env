@@ -13,7 +13,7 @@
 | 项 | 值 |
 | --- | --- |
 | Ambari | 3.1.0（pom revision `3.1.0.0-SNAPSHOT`，RPM 版本号 `3.1.0.0`） |
-| Ambari Plus 分支 | `itongxiaojun/ambari` : `ambari-plus-3.1.0-bigtop-3.6.0` |
+| Ambari Plus 分支 | `itongxiaojun/ambari` : `ambari-3.1.0-bigtop-3.6.0` |
 | Bigtop | 3.6.0（`itongxiaojun/bigtop` : `bigtop-3.6.0`） |
 | Ambari stack 目录 | `stacks/BIGTOP/3.6.0` |
 | 目标发行版 | Rocky Linux 8.10（el8） |
@@ -112,7 +112,7 @@ docker build -f bigtop360-rpm-builder-py311.Dockerfile \
 
 ```bash
 # 目录：$WORK_ROOT/{ambari,bigtop}，默认 WORK_ROOT=$HOME/work/ambari-env-build
-git clone -b ambari-plus-3.1.0-bigtop-3.6.0 https://github.com/itongxiaojun/ambari.git
+git clone -b ambari-3.1.0-bigtop-3.6.0 https://github.com/itongxiaojun/ambari.git
 git clone -b bigtop-3.6.0                  https://github.com/itongxiaojun/bigtop.git
 ```
 
@@ -443,7 +443,7 @@ curl -sS -u "admin:$PW" "http://192.168.100.103:8089/job/<job>/<n>/consoleText" 
 | 变量 | 默认 |
 | --- | --- |
 | `WORK_ROOT` | `$HOME/work/ambari-env-build` |
-| `AMBARI_GIT_URL/REF` | `itongxiaojun/ambari` / `ambari-plus-3.1.0-bigtop-3.6.0` |
+| `AMBARI_GIT_URL/REF` | `itongxiaojun/ambari` / `ambari-3.1.0-bigtop-3.6.0` |
 | `BIGTOP_GIT_URL/REF` | `itongxiaojun/bigtop` / `bigtop-3.6.0` |
 | `BIGTOP_COMPONENTS` | `bigtop-utils bigtop-select zookeeper` |
 | `BIGTOP_PARENT_DIR` | `/usr/bigtop` |

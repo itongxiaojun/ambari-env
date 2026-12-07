@@ -21,7 +21,7 @@ Apache Ambari 3.1.0、Apache Bigtop 3.6.0 和 Ambari Plus 自研组件，收敛�
 
 当前主线：
 
-- **Ambari Plus 3.1.0**：来自 `itongxiaojun/ambari` 的 `ambari-plus-3.1.0-bigtop-3.6.0` 分支，
+- **Ambari Plus 3.1.0**：来自 `itongxiaojun/ambari` 的 `ambari-3.1.0-bigtop-3.6.0` 分支，
   在 Apache Ambari 3.1.0 基础上内置 `stacks/BIGTOP/3.6.0`，并在 stack 侧迁移了 Plus 自研组件
   （Java/pom 侧迁移仍在推进）。
 - **Apache Bigtop 3.6.0**：来自 `itongxiaojun/bigtop` 的 `bigtop-3.6.0` 分支，按 19 个组件
@@ -45,7 +45,7 @@ Apache Ambari 3.1.0、Apache Bigtop 3.6.0 和 Ambari Plus 自研组件，收敛�
 | --- | --- |
 | Ambari | 3.1.0（pom revision `3.1.0.0-SNAPSHOT`，rpm 版本 `3.1.0.0`） |
 | Ambari Metrics | 3.1.0.0（`-Pmetrics-rpm`，随 Ambari rpm 一起发布） |
-| Ambari Plus 分支 | `itongxiaojun/ambari`：`ambari-plus-3.1.0-bigtop-3.6.0`（纯上游基线用 `trunk`） |
+| Ambari Plus 分支 | `itongxiaojun/ambari`：`ambari-3.1.0-bigtop-3.6.0`（纯上游基线用 `trunk`） |
 | Ambari stack | `stacks/BIGTOP/3.6.0` |
 | Bigtop | 3.6.0（`itongxiaojun/bigtop`：`bigtop-3.6.0`，基于 `apache/bigtop` 的 `rel/3.6.0`） |
 | 目标发行版 | Rocky Linux 8.10（el8） |
@@ -109,7 +109,7 @@ docker build -f bigtop360-rpm-builder-py311.Dockerfile \
 默认 `WORK_ROOT=$HOME/work/ambari-env-build`，等价于：
 
 ```bash
-git clone -b ambari-plus-3.1.0-bigtop-3.6.0 \
+git clone -b ambari-3.1.0-bigtop-3.6.0 \
   https://github.com/itongxiaojun/ambari.git "$HOME/work/ambari-env-build/ambari"
 git clone -b bigtop-3.6.0 \
   https://github.com/itongxiaojun/bigtop.git "$HOME/work/ambari-env-build/bigtop"

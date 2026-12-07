@@ -4,7 +4,7 @@
 # 用法：
 #   ./trigger.sh Bigtop-3.6.0-hive
 #   ./trigger.sh Bigtop-3.6.0-hive WITH_DEPS=false
-#   ./trigger.sh Ambari-Plus-3.1.0-rpm GIT_BRANCH=ambari-plus-3.1.0-bigtop-3.6.0
+#   ./trigger.sh Ambari-Plus-3.1.0-rpm GIT_BRANCH=ambari-3.1.0-bigtop-3.6.0
 #   ./trigger.sh --all "hive hbase phoenix tez spark ranger"     # 依次触发多个组件 Job
 #
 # 环境变量：JENKINS_URL（默认 http://127.0.0.1:8089）、JENKINS_USER、JENKINS_PASS

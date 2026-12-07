@@ -136,7 +136,7 @@ curl -s -b /tmp/cj -u admin:$PW -H "Jenkins-Crumb: $CRUMB" -X POST \
 | `WORK_ROOT` | `/opt/ci-cache/ambari-env-build` | 源码 / 产物 / 日志根目录（agent 与 daemon 同路径） |
 | `AMBARI_ENV_HOME` | `/opt/ci-cache/ambari-env` | 仓库目录（未用 Pipeline-from-SCM 时生效） |
 | `FORCE` | `false` | 强制重建镜像、重新编包 |
-| `AMBARI_GIT_REF` | `ambari-plus-3.1.0-bigtop-3.6.0` | Ambari fork 分支（纯上游基线用 `trunk`） |
+| `AMBARI_GIT_REF` | `ambari-3.1.0-bigtop-3.6.0` | Ambari fork 分支（纯上游基线用 `trunk`） |
 | `BIGTOP_GIT_REF` | `bigtop-3.6.0` | Bigtop fork 分支 |
 | `BIGTOP_COMPONENTS` | `bigtop-utils bigtop-select zookeeper` | Bigtop 组件；`kafka`/`hadoop`/`hive` 属重组件，单独排期 |
 | `BIGTOP_PARENT_DIR` | `/usr/hdp` | 安装前缀，落盘 `/usr/hdp/3.6.0/...` |

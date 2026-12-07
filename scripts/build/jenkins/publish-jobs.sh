@@ -247,7 +247,7 @@ XML
     <hudson.model.ParametersDefinitionProperty>
       <parameterDefinitions>
         <hudson.model.StringParameterDefinition>
-          <name>GIT_BRANCH</name><defaultValue>ambari-plus-3.1.0-bigtop-3.6.0</defaultValue>
+          <name>GIT_BRANCH</name><defaultValue>ambari-3.1.0-bigtop-3.6.0</defaultValue>
           <description>ambari fork 分支</description><trim>false</trim>
         </hudson.model.StringParameterDefinition>
         <hudson.model.StringParameterDefinition>
@@ -263,7 +263,7 @@ XML
     <hudson.model.ParametersDefinitionProperty>
       <parameterDefinitions>
         <hudson.model.StringParameterDefinition>
-          <name>GIT_BRANCH</name><defaultValue>ambari-plus-3.1.0-bigtop-3.6.0</defaultValue>
+          <name>GIT_BRANCH</name><defaultValue>ambari-3.1.0-bigtop-3.6.0</defaultValue>
           <description>ambari fork 分支</description><trim>false</trim>
         </hudson.model.StringParameterDefinition>
         <hudson.model.StringParameterDefinition>

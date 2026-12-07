@@ -12,7 +12,7 @@ pipeline {
   }
 
   parameters {
-    string(name: 'GIT_BRANCH', defaultValue: 'ambari-plus-3.1.0-bigtop-3.6.0', description: 'ambari fork 分支')
+    string(name: 'GIT_BRANCH', defaultValue: 'ambari-3.1.0-bigtop-3.6.0', description: 'ambari fork 分支')
     string(name: 'BUILD_ARCH', defaultValue: 'x86_64', description: 'build.os_arch')
     string(name: 'METRICS_VERSION', defaultValue: '3.1.0.0', description: 'metrics.package.version')
   }

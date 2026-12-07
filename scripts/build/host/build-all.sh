@@ -45,7 +45,7 @@ BIGTOP_IMAGE="${BIGTOP_IMAGE:-bigtop360-rpm-builder:el8}"
 
 # ---------------- 源码 ----------------
 AMBARI_GIT_URL="${AMBARI_GIT_URL:-https://github.com/itongxiaojun/ambari.git}"
-AMBARI_GIT_REF="${AMBARI_GIT_REF:-ambari-plus-3.1.0-bigtop-3.6.0}"
+AMBARI_GIT_REF="${AMBARI_GIT_REF:-ambari-3.1.0-bigtop-3.6.0}"
 BIGTOP_GIT_URL="${BIGTOP_GIT_URL:-https://github.com/itongxiaojun/bigtop.git}"
 BIGTOP_GIT_REF="${BIGTOP_GIT_REF:-bigtop-3.6.0}"
 
