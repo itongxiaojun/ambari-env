@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.5（基于 2026-12-09 23:58 的现场复核） |
+| 文档版本 | v1.6（基于 2026-12-10 00:10 的现场复核） |
 | 日期 | 2026-12-09 |
 | 对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
 | 环境 | `fireflyer@192.168.100.103`，集群 `ambari-cluster`，`BIGTOP-3.3.0` |
@@ -27,7 +27,7 @@
 | 集群拓扑与 HA | ✅ 完成 | 2NN + 2ZKFC + 3JN + 2RM，active/standby 已验证 |
 | 服务集合 | ✅ 完成 | ZK/HDFS/YARN/MR2/VM/HBase/Hive/Ranger 已启动，Tez 已 staging |
 | Hive 功能 | ✅ 完成 | Tez 运行时切到 Java 8 后，完整 `verify-hive.sh` 通过 |
-| Ranger 功能 | ✅ 完成 | admin 登录与策略读取通过；与 Ambari UI 口令不一致的 CRITICAL 告警仍在 |
+| Ranger 功能 | ✅ 完成 | admin 登录与策略读取通过；口令一致性告警已随登录修复转 OK |
 | 功能回归 | ✅ 完成 | wordcount `FINISHED/SUCCEEDED`；HBase `1 active master / 2 servers` |
 | 安全（Kerberos/Ranger 插件） | ❌ 未开始 | `security_type=NONE`，Ranger 插件均关闭 |
 | 代码与文档 | ✅ 本轮完成 | 相关代码/文档已提交 `6c4d8a4`；仓库仍有其他既有未提交改动 |
@@ -36,7 +36,7 @@
 **当前阻塞项（按优先级）**：
 
 1. 工作树未提交、未从零验证当前脚本。
-2. 宿主机磁盘 91%，3 个 DataNode + 1 个 Ranger 口令告警为 CRITICAL。
+2. 宿主机磁盘 89%，3 个 DataNode 告警仍 CRITICAL；Ranger 口令告警已转 OK。
 3. `converge.sh` 尚未在真实集群实跑。
 
 ---
@@ -161,13 +161,13 @@
 ### C5 清理磁盘并让 DataNode 告警归零
 
 - [ ] **动作**
-  - 现状：宿主机 `/` 938G 已用 809G（91%），仅剩 81G；Docker 可回收约 70G（镜像 25G、容器 34.5G、build cache 11G）。
+  - 现状：宿主机 `/` 938G 已用 788G（89%），可用 103G；已清理 2026-12-07 的旧 Ambari 测试容器与 build cache，释放约 32G。
   - 先 `docker builder prune`，再 review 后清理停止的容器/旧镜像；不要直接 `docker system prune -a --volumes`。
   - 清理后观察 `datanode_storage`、`datanode_storage_percent` 是否转 OK；不行再评估扩容或调整阈值（YARN 已临时放宽到 95%，只是绕过）。
 - **验收**
   - `df -h /` 使用率 ≤ 85%（或可用 ≥ 100G）；HDFS 相关 CRITICAL 告警消失。
 - **证据**
-  - 当前磁盘相关 3 个 CRITICAL：node2/node3 `datanode_storage` + `datanode_storage_percent`；另有 Ranger 口令告警 1 个（见 B5）。
+  - 当前磁盘相关 3 个 CRITICAL：node2/node3 `datanode_storage` + `datanode_storage_percent`（DataNode 侧 89% > 阈值）；Ranger 口令告警已转 OK。
 
 ### C6 文档口径同步
 
@@ -268,8 +268,8 @@
 | 请求 | 66：44 COMPLETED / 19 FAILED / 3 ABORTED |
 | 最后失败 | 2026-12-09 21:07:33（Ranger Usersync，keytool 口令 <6 字符） |
 | 最后成功 | 2026-12-09 21:23:05 |
-| 告警 | 78 OK / 4 CRITICAL / 1 WARNING / 3 UNKNOWN |
-| 磁盘 | `/` 938G，已用 809G（91%），可用 81G |
+| 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
+| 磁盘 | `/` 938G，已用 788G（89%），可用 103G |
 | 安全 | `security_type=NONE`；Ranger HDFS/Hive 插件 `No` |
 
 ## 附录 B：常用复核命令

@@ -37,8 +37,8 @@
 | 指标 | 值 |
 | --- | --- |
 | Ambari 请求 | 66：44 COMPLETED / 19 FAILED / 3 ABORTED |
-| 告警 | 78 OK / 4 CRITICAL / 1 WARNING / 3 UNKNOWN |
-| CRITICAL | DataNode 所在宿主机 `/` 91% 已用（81G 可用）；Ranger admin 与 Ambari UI 口令不一致（预期） |
+| 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
+| CRITICAL | DataNode 所在宿主机 `/` 89% 已用（103G 可用）；DataNode 侧仍报 89% > 阈值 |
 | WARNING | VMAGENT / VICTORIAMETRICS_SERVER 版本 `UNKNOWN` |
 | UNKNOWN | 3 台 `ambari_agent_disk_usage`（缺 `cluster-env` 键，噪声） |
 
@@ -52,8 +52,7 @@
 
 ## 6. 未闭环
 
-- Ranger admin 与 Ambari UI 口令不一致告警（CRITICAL，按独立口令策略暂不处理）。
-- 磁盘 91%，3 个 DataNode CRITICAL 告警。
+- 磁盘 89%（103G 可用），3 个 DataNode CRITICAL 告警仍未清除。
 - 相关代码/文档已提交 `6c4d8a4`；`converge.sh` 未在真实集群完整实跑；clean-room 重建未做。
 - Kerberos、Ranger 授权插件、FreeIPA（容器 `Exited (137)`）未处理。
 
