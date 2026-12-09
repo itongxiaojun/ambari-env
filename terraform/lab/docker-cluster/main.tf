@@ -10,6 +10,9 @@ locals {
   ambari_port = 28080
   db_password = "ambari"
 
+  # 由 scripts/ambari-cluster.py 的蓝图部署；两处需保持一致。
+  services = ["ZOOKEEPER", "HDFS", "YARN", "MAPREDUCE2", "VICTORIAMETRICS"]
+
   nodes = [for index in range(var.node_count) : {
     name      = "node${index + 1}"
     container = "${local.name}-node${index + 1}"
@@ -105,6 +108,11 @@ output "ambari" {
     port = local.ambari_port
     user = "admin"
   }
+}
+
+output "services" {
+  description = "集群部署的服务（含 VictoriaMetrics 单机模式）。"
+  value       = local.services
 }
 
 output "sources" {

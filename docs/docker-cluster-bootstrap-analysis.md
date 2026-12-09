@@ -108,6 +108,7 @@ docker run --rm -it --pull=always \
 - **入网材料**：`ca.crt` 与 `AMBARI_PASSPHRASE` 由 controller 读出后写入各节点，再启动 agent（agent 启动时读取）。
 - **来源断言**：`dnf repolist --enabled` 必须包含 `ambari310`/`bigtop330`，且 `/etc/yum.repos.d/` 不得出现 `file:///opt/ambari`。
 - **仓库版本命名**：Ambari 用 `repository_version` 拼包名后缀（`hadoop` + `_3_3_0`），因此必须注册为数字形式 `3.3.0`；写成 `3.3.0-nexus` 会让 Ambari 去装 `hadoop_3_3_0_nexus`，在 Nexus 仓库里不存在，部署会卡在 INSTALL。
+- **VictoriaMetrics**：栈默认 single 模式（`VICTORIAMETRICS_SERVER` + 每节点 `VMAGENT`）；它的路径类配置在栈里标了 `require-input`，栈默认值不会被沿用，蓝图必须显式给出 `victoriametrics` / `victoriametrics-scrape` / `victoriametrics-env` 三组目录配置，否则创建集群报 400 `Missing required properties`。
 - **服务部署顺序**：注册仓库版本（ambari310 + bigtop330 两个 base_url）→ 导入蓝图（master×1、worker×N-1，ZK 全节点）→ `POST /clusters` 带 host_groups → 轮询 request 到 `COMPLETED`；创建前要等 Agent 全部注册（`/api/v1/hosts`），否则请求会停在 PENDING。
 
 ### 5.4 执行方式的选择（3a / 3b）

@@ -107,7 +107,7 @@
 | 节点准备 | `prepare_nodes` | sysctl、limits、时区、`chrony`、目录、用户等 |
 | 安装 Ambari | `install_ambari` | controller 装 `ambari-server`/JDBC/`postgresql-server`，初始化 DB 与 schema，`ambari-server setup --silent`；全节点装 `ambari-agent` |
 | 配置 | `configure_ambari` | agent 指向 controller，下发 `ca.crt` 与 `AMBARI_PASSPHRASE`，启动并等待注册 |
-| 服务部署 | `apply_blueprint` | 注册 Nexus 仓库版本、导入 3 节点蓝图、创建集群并轮询到完成（默认 ZOOKEEPER/HDFS/YARN/MAPREDUCE2） |
+| 服务部署 | `apply_blueprint` | 注册 Nexus 仓库版本、导入 3 节点蓝图、创建集群并轮询到完成（默认 ZOOKEEPER/HDFS/YARN/MAPREDUCE2/VICTORIAMETRICS） |
 
 **执行方式（二选一，Q2 决策）**
 
@@ -182,5 +182,5 @@
 2. **Q2 执行方式**：3a（运行时用仓库内 Ansible，推荐）还是 3b（等价脚本）？
 3. **Q3 变量契约**：`platforms.yml`/`group_vars` 由 Terraform 生成（本期手写最小集合），还是把渲染器一并提炼（工作量显著增加）？
 4. **Q4 边界**：本期只到"Ambari Server + 全部 Agent 注册"，还是要继续 `apply_blueprint` 把 Hadoop 服务也部署起来？
-   - 已决：继续。默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`；HIVE/HBASE/Ranger/Kerberos 需数据库/证书等额外配置，留待后续。
+   - 已决：继续。默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS`（single 模式，含每节点 `VMAGENT`）；HIVE/HBASE/Ranger/Kerberos 需数据库/证书等额外配置，留待后续。
 5. **Q5 组件输入**：`components` 是"预装 RPM 包"，还是"待部署服务清单"（或两者都支持）？

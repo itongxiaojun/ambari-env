@@ -22,6 +22,8 @@ BLUEPRINT = "bigtop-3node"
 USER, PASSWORD = "admin", "admin"
 
 MASTER_COMPONENTS = [
+    "VICTORIAMETRICS_SERVER",
+    "VMAGENT",
     "NAMENODE",
     "SECONDARY_NAMENODE",
     "RESOURCEMANAGER",
@@ -33,7 +35,32 @@ MASTER_COMPONENTS = [
     "YARN_CLIENT",
     "MAPREDUCE2_CLIENT",
 ]
+# VictoriaMetrics 的路径类配置在栈里是 require-input，必须由蓝图显式给出。
+CONFIGURATIONS = [
+    {
+        "victoriametrics": {
+            "server_data_dir": "/var/lib/ambari-metrics/victoriametrics/server-data",
+            "vmstorage_data_dir": "/var/lib/ambari-metrics/victoriametrics/storage-data",
+            "vmselect_cache_dir": "/var/lib/ambari-metrics/victoriametrics/select-cache",
+        }
+    },
+    {
+        "victoriametrics-scrape": {
+            "vmagent_data_dir": "/var/lib/ambari-metrics/victoriametrics/vmagent-data",
+        }
+    },
+    {
+        "victoriametrics-env": {
+            "victoriametrics_binary_dir": "/usr/lib/ambari-metrics/providers/victoriametrics/bin",
+            "victoriametrics_config_dir": "/etc/ambari-metrics/victoriametrics",
+            "victoriametrics_log_dir": "/var/log/ambari-metrics/victoriametrics",
+            "victoriametrics_pid_dir": "/var/run/ambari-metrics/victoriametrics",
+        }
+    },
+]
+
 WORKER_COMPONENTS = [
+    "VMAGENT",
     "DATANODE",
     "NODEMANAGER",
     "ZOOKEEPER_SERVER",
@@ -114,11 +141,14 @@ def ensure_repository_version():
     log(f"已注册仓库版本 {REPO_VERSION}（{AMBARI_BASE}、{BIGTOP_BASE}）")
 
 
-def ensure_blueprint():
+def ensure_blueprint(rebuild):
     status, _ = call("GET", f"/api/v1/blueprints/{BLUEPRINT}")
-    if status == 200:
+    if status == 200 and not rebuild:
         log(f"蓝图 {BLUEPRINT} 已存在")
         return
+    if status == 200:
+        # 集群还没建时允许重建蓝图，保证组件清单（如 VictoriaMetrics）与脚本一致。
+        call("DELETE", f"/api/v1/blueprints/{BLUEPRINT}")
     host_groups = [
         {"name": "master", "cardinality": "1", "components": [{"name": name} for name in MASTER_COMPONENTS]},
     ]
@@ -129,6 +159,7 @@ def ensure_blueprint():
     body = {
         "Blueprints": {"blueprint_name": BLUEPRINT, "stack_name": STACK, "stack_version": VERSION},
         "host_groups": host_groups,
+        "configurations": CONFIGURATIONS,
     }
     status, response = call("POST", f"/api/v1/blueprints/{BLUEPRINT}", body)
     if status not in (200, 201):
@@ -188,6 +219,9 @@ def summarize():
         info = item.get("ServiceInfo", {})
         states[info.get("service_name")] = info.get("state")
     log("服务状态：" + ", ".join(f"{name}={state}" for name, state in sorted(states.items())))
+    failed = [name for name, state in states.items() if state in ("INSTALL_FAILED", "UNKNOWN")]
+    if failed:
+        raise SystemExit(f"服务安装失败：{', '.join(sorted(failed))}；请彻底重建集群（destroy 后 apply）")
 
     status, body = call("GET", f"/api/v1/clusters/{CLUSTER}/hosts?fields=Hosts/host_name,Hosts/host_state")
     hosts = [
@@ -199,8 +233,9 @@ def summarize():
 
 def main():
     ensure_repository_version()
-    ensure_blueprint()
-    if cluster_exists():
+    exists = cluster_exists()
+    ensure_blueprint(rebuild=not exists)
+    if exists:
         log(f"集群 {CLUSTER} 已存在，跳过创建")
     else:
         create_cluster()

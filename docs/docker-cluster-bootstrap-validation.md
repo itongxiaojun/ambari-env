@@ -21,6 +21,7 @@
 | A7 | 可销毁 | 通过：`terraform destroy` 后无 `ambari-cluster*` 容器、网络已删除 |
 | A8 | 服务部署 | 通过：`ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2` 全部 `STARTED` |
 | A9 | 集群健康 | 通过：3 台主机 `HEALTHY` |
+| A10 | VictoriaMetrics | 通过：`VICTORIAMETRICS_SERVER`、`VMAGENT` 均 `STARTED`（single 模式） |
 
 ## 2. 关键证据
 
@@ -59,6 +60,16 @@ HDFS=STARTED  MAPREDUCE2=STARTED  YARN=STARTED  ZOOKEEPER=STARTED
 $ curl -s -u admin:admin "…/clusters/ambari-cluster/hosts?fields=Hosts/host_name,Hosts/host_state"
 node1.ambari-cluster.local=HEALTHY  node2.ambari-cluster.local=HEALTHY  node3.ambari-cluster.local=HEALTHY
 
+# A10（VictoriaMetrics 组件）
+$ curl -s -u admin:admin "…/clusters/ambari-cluster/services/VICTORIAMETRICS/components?fields=ServiceComponentInfo/component_name,ServiceComponentInfo/state"
+VICTORIAMETRICS_SERVER=STARTED  VMAGENT=STARTED
+
+# A10（VictoriaMetrics 可用）
+$ curl -s http://127.0.0.1:8428/health          # node1 内
+OK
+$ curl -s --get --data-urlencode 'query=count by (host) (up)' http://127.0.0.1:8428/api/v1/query
+node1.ambari-cluster.local=3  node2.ambari-cluster.local=3  node3.ambari-cluster.local=3
+
 # schema（与 playbook 一致，落在 ambari schema）
 $ runuser -u postgres -- psql -tAc "select table_schema, count(*) from information_schema.tables where table_name in ('clusters','hosts') group by 1" ambari
 ambari|2
@@ -87,6 +98,7 @@ server.jdbc.postgres.schema=ambari
 | 6 | 服务部署卡在 INSTALL / 8% | 仓库版本名写成 `3.3.0-nexus`，Ambari 用它拼包名得到 `hadoop_3_3_0_nexus`，Nexus 仓库里只有 `hadoop_3_3_0` | 仓库版本必须是数字形式 `3.3.0` |
 | 7 | 集群创建请求停在 PENDING、`total_hosts=0` | 删除集群后 Agent 仍绑定旧 cluster id，新集群看不到主机 | 重建环境（或先等 `/api/v1/hosts` 全部注册）再创建集群；入口脚本已加 `wait_agents` |
 | 8 | `ambari-cluster-node3 的 systemd 未就绪` | 容器内 systemd 首次启动在负载高时会超过 60s | 等待上限从 60s 提到 180s |
+| 9 | 加 VictoriaMetrics 后创建集群 400：`Missing required properties` | 栈把 VM 的路径类配置标成 `require-input`，栈默认值不会被沿用，必须在蓝图 `configurations` 里显式给出 | 蓝图补 `victoriametrics` / `victoriametrics-scrape` / `victoriametrics-env` 三组路径配置 |
 
 ## 5. 复现
 
@@ -106,6 +118,7 @@ terraform destroy -auto-approve -var 'node_count=3'     # 清理容器与网络
 
 ## 6. 未覆盖（本期边界）
 
-- 服务集合固定为 ZOOKEEPER/HDFS/YARN/MAPREDUCE2；HIVE/HBASE/Ranger/Kerberos 需要数据库、元数据与证书，未覆盖。
+- 服务集合固定为 ZOOKEEPER/HDFS/YARN/MAPREDUCE2/VICTORIAMETRICS；HIVE/HBASE/Ranger/Kerberos 需要数据库、元数据与证书，未覆盖。
+- VictoriaMetrics 为 single 模式；分布式模式（VMSTORAGE/VMINSERT/VMSELECT + VMAUTH）未覆盖。
 - 归档 Ansible 直接运行（3a）：变量契约（`group_vars`、`conf/platforms.yml`）尚未生成，见原理分析 5.4。
 - Kerberos / Ranger / 升级等 day-2 场景。

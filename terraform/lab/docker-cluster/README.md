@@ -65,7 +65,9 @@ docker exec ambari-cluster-node1 rpm -qi ambari-server | head -5
 
 ## 服务部署
 
-默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2` 四个服务（master 组 1 台、worker 组 N-1 台，ZK 全节点），组件与配置使用 BIGTOP-3.3.0 栈默认值；安装包由 Ambari 从已注册的 Nexus 仓库版本下发。
+默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS` 五个服务（master 组 1 台、worker 组 N-1 台，ZK 与 VMAGENT 全节点），组件与配置使用 BIGTOP-3.3.0 栈默认值；安装包由 Ambari 从已注册的 Nexus 仓库版本下发。
+
+VictoriaMetrics 走栈默认的 **single 模式**：`VICTORIAMETRICS_SERVER`（全功能单机进程）在 master，`VMAGENT` 在全部节点做抓取；分布式模式的 `VMSTORAGE/VMINSERT/VMSELECT` 在 single 模式下不允许出现。
 
 ## 已知边界
 
