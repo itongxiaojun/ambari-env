@@ -23,6 +23,7 @@ locals {
     "scripts/node-prepare.sh",
     "scripts/ambari-server.sh",
     "scripts/ambari-agent.sh",
+    "scripts/ambari-cluster.py",
   ]
   script_hash = sha256(join("", [for file in local.scripts : filesha256("${path.module}/${file}")]))
 }

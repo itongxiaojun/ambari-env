@@ -97,7 +97,7 @@ docker run --rm -it --pull=always \
 | `install_ambari`（ambari-server） | `ambari-server.sh` | PostgreSQL 初始化 + pg_hba、角色/库、DDL、`ambari-server setup --silent`、启动等待 |
 | `install_ambari`（ambari-agent） | `ambari-agent.sh` + `enroll_agents` | ini hostname、`ca.crt`、`AMBARI_PASSPHRASE`、启动 |
 | `configure_ambari` | 本期边界外 | 见需求文档 Q4 |
-| `apply_blueprint` | 本期边界外 | 同上 |
+| `apply_blueprint` | `scripts/ambari-cluster.py` | 注册仓库版本（Nexus）、导入 3 节点蓝图、创建集群、轮询请求到完成；默认 ZOOKEEPER/HDFS/YARN/MAPREDUCE2 |
 
 ### 5.3 关键实现细节（与旧方式对齐）
 
@@ -107,6 +107,8 @@ docker run --rm -it --pull=always \
 - **setup 幂等**：参数指纹写入 `/var/lib/ambari-server/.bootstrap-fingerprint`，指纹不变则跳过 setup。
 - **入网材料**：`ca.crt` 与 `AMBARI_PASSPHRASE` 由 controller 读出后写入各节点，再启动 agent（agent 启动时读取）。
 - **来源断言**：`dnf repolist --enabled` 必须包含 `ambari310`/`bigtop330`，且 `/etc/yum.repos.d/` 不得出现 `file:///opt/ambari`。
+- **仓库版本命名**：Ambari 用 `repository_version` 拼包名后缀（`hadoop` + `_3_3_0`），因此必须注册为数字形式 `3.3.0`；写成 `3.3.0-nexus` 会让 Ambari 去装 `hadoop_3_3_0_nexus`，在 Nexus 仓库里不存在，部署会卡在 INSTALL。
+- **服务部署顺序**：注册仓库版本（ambari310 + bigtop330 两个 base_url）→ 导入蓝图（master×1、worker×N-1，ZK 全节点）→ `POST /clusters` 带 host_groups → 轮询 request 到 `COMPLETED`；创建前要等 Agent 全部注册（`/api/v1/hosts`），否则请求会停在 PENDING。
 
 ### 5.4 执行方式的选择（3a / 3b）
 

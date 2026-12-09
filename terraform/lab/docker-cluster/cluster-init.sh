@@ -6,7 +6,8 @@
 #
 # 本地只做编排：所有容器操作都在 SSH 目标主机上执行；节点内的安装/配置由
 # scripts/ 下的分阶段脚本完成（对应归档 playbook 的 prepare_nodes /
-# install_ambari / configure_ambari）。可重复执行，已存在的网络与容器会复用。
+# install_ambari / configure_ambari / apply_blueprint）。可重复执行，
+# 已存在的网络、容器、Ambari 仓库版本、蓝图与集群都会复用。
 set -euo pipefail
 
 action=${1:-up}
@@ -50,7 +51,8 @@ run_in_node() {
 
 wait_systemd() {
   local container=$1 attempt state
-  for ((attempt = 1; attempt <= 30; attempt++)); do
+  # 容器内 systemd 首次启动可能超过 1 分钟（宿主机负载高时更慢），给到 180s。
+  for ((attempt = 1; attempt <= 90; attempt++)); do
     state=$(remote "docker exec ${container} systemctl is-system-running 2>/dev/null" || true)
     case $state in
     running | degraded) return 0 ;;
@@ -138,6 +140,33 @@ enroll_agents() {
   done
 }
 
+wait_agents() {
+  local attempt body count
+  for ((attempt = 1; attempt <= 60; attempt++)); do
+    body=$(remote "curl -s -u admin:admin http://127.0.0.1:${port}/api/v1/hosts" || true)
+    count=$(printf '%s' "$body" | grep -o '"host_name"' | wc -l | tr -d ' ')
+    if [[ ${count:-0} -ge $NODE_COUNT ]]; then
+      log "Agent 已全部注册（${count}）"
+      return 0
+    fi
+    sleep 5
+  done
+  die "等待 Agent 注册超时（已注册 ${count:-0}/${NODE_COUNT}）"
+}
+
+deploy_cluster() {
+  local fqdns="" i
+  log "部署集群与服务（等价 apply_blueprint）"
+  for ((i = 1; i <= NODE_COUNT; i++)); do
+    fqdns+="$(node_fqdn "$i"),"
+  done
+  fqdns=${fqdns%,}
+  # 仓库版本用 Nexus 的目录地址（.repo 去掉后缀再补 /）。
+  remote "python3 - $(printf '%q' "http://127.0.0.1:${port}") $(printf '%q' "$cluster") \
+    $(printf '%q' "$fqdns") $(printf '%q' "${AMBARI_REPO%.repo}/") $(printf '%q' "${BIGTOP_REPO%.repo}/")" \
+    <"${here}/scripts/ambari-cluster.py"
+}
+
 verify() {
   local attempt body count
   for ((attempt = 1; attempt <= 60; attempt++)); do
@@ -162,6 +191,8 @@ up)
   prepare_nodes
   install_server
   enroll_agents
+  wait_agents
+  deploy_cluster
   verify
   log "完成：http://<docker-host>:${port}/  (admin/admin)"
   ;;

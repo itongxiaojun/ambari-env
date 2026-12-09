@@ -19,6 +19,8 @@
 | A5 | UI 可达 | 通过：`http://192.168.100.103:28080/` → 200 |
 | A6 | 幂等 | 通过：`terraform plan -detailed-exitcode` → 0（No changes） |
 | A7 | 可销毁 | 通过：`terraform destroy` 后无 `ambari-cluster*` 容器、网络已删除 |
+| A8 | 服务部署 | 通过：`ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2` 全部 `STARTED` |
+| A9 | 集群健康 | 通过：3 台主机 `HEALTHY` |
 
 ## 2. 关键证据
 
@@ -51,6 +53,12 @@ java-17-openjdk-headless-17.0.21.1.2-2.1.el8_10.x86_64
 $ docker exec ambari-cluster-node2 rpm -q ambari-agent
 ambari-agent-3.1.0.0-SNAPSHOT.x86_64
 
+# A8/A9
+$ curl -s -u admin:admin "…/clusters/ambari-cluster/services?fields=ServiceInfo/service_name,ServiceInfo/state"
+HDFS=STARTED  MAPREDUCE2=STARTED  YARN=STARTED  ZOOKEEPER=STARTED
+$ curl -s -u admin:admin "…/clusters/ambari-cluster/hosts?fields=Hosts/host_name,Hosts/host_state"
+node1.ambari-cluster.local=HEALTHY  node2.ambari-cluster.local=HEALTHY  node3.ambari-cluster.local=HEALTHY
+
 # schema（与 playbook 一致，落在 ambari schema）
 $ runuser -u postgres -- psql -tAc "select table_schema, count(*) from information_schema.tables where table_name in ('clusters','hosts') group by 1" ambari
 ambari|2
@@ -64,6 +72,7 @@ server.jdbc.postgres.schema=ambari
 | --- | --- |
 | 3 节点全量 apply（含拉包、装 PostgreSQL、初始化 schema、启动 Server、3 台 Agent 注册） | **6 分 59 秒** |
 | 旧方式（`ambari-community up --nodes 3`）参考值 | 11 分 36 秒 |
+| 整机重建（`destroy` + `apply`，含 4 个服务部署） | 约 15–17 分钟 |
 | 二次 `plan` | 无变更 |
 
 ## 4. 过程中发现并修复的问题
@@ -75,6 +84,9 @@ server.jdbc.postgres.schema=ambari
 | 3 | `ambari-server setup` 静默失败 | `command -v java` 命中 JDK 8（server 依赖带入），3.1.0 要求 JDK 17 | 显式选择 `/usr/lib/jvm/java-17-*`，`--ambari-java-home/--stack-java-home`，并校验 `java -version` |
 | 4 | `ambari-agent` 启动失败：`ambari-sudo.sh: command not found`、`diff: command not found` | 镜像缺 `diffutils`；`ambari-sudo.sh` 位于 `/var/lib/ambari-agent` 不在 PATH | 安装 `diffutils`；软链到 `/usr/sbin/ambari-sudo.sh` |
 | 5 | Ambari 找不到表（schema 不匹配） | Ambari 默认 `server.jdbc.postgres.schema=<database_name>`（即 `ambari`），DDL 却落在 `public` | 建 `ambari` schema、以 `search_path=ambari` 载入 DDL、setup 传 `--postgresschema=ambari` |
+| 6 | 服务部署卡在 INSTALL / 8% | 仓库版本名写成 `3.3.0-nexus`，Ambari 用它拼包名得到 `hadoop_3_3_0_nexus`，Nexus 仓库里只有 `hadoop_3_3_0` | 仓库版本必须是数字形式 `3.3.0` |
+| 7 | 集群创建请求停在 PENDING、`total_hosts=0` | 删除集群后 Agent 仍绑定旧 cluster id，新集群看不到主机 | 重建环境（或先等 `/api/v1/hosts` 全部注册）再创建集群；入口脚本已加 `wait_agents` |
+| 8 | `ambari-cluster-node3 的 systemd 未就绪` | 容器内 systemd 首次启动在负载高时会超过 60s | 等待上限从 60s 提到 180s |
 
 ## 5. 复现
 
@@ -86,12 +98,14 @@ terraform apply -auto-approve -var 'node_count=3'
 curl -s -o /dev/null -w '%{http_code}\n' http://192.168.100.103:28080/
 curl -s -u admin:admin http://192.168.100.103:28080/api/v1/hosts
 
+curl -s -u admin:admin "http://192.168.100.103:28080/api/v1/clusters/ambari-cluster/services?fields=ServiceInfo/service_name,ServiceInfo/state"
+
 terraform plan -detailed-exitcode -var 'node_count=3'   # 0
 terraform destroy -auto-approve -var 'node_count=3'     # 清理容器与网络
 ```
 
 ## 6. 未覆盖（本期边界）
 
-- 服务部署（Blueprint / `apply_blueprint`）：只到 Server 起来 + Agent 注册，见需求文档 Q4。
+- 服务集合固定为 ZOOKEEPER/HDFS/YARN/MAPREDUCE2；HIVE/HBASE/Ranger/Kerberos 需要数据库、元数据与证书，未覆盖。
 - 归档 Ansible 直接运行（3a）：变量契约（`group_vars`、`conf/platforms.yml`）尚未生成，见原理分析 5.4。
 - Kerberos / Ranger / 升级等 day-2 场景。

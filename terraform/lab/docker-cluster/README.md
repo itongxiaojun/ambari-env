@@ -43,6 +43,7 @@ terraform output ambari      # UI 端口与账号（admin/admin）
 | 节点准备 | 容器内 | `scripts/node-prepare.sh`：写入两个 `.repo`、装 `python39`/JDK17、sysctl 与 limits、`ambari-server`（controller）或 `ambari-agent`、可选组件；断言来源只有 Nexus |
 | Ambari Server | 容器内 | `scripts/ambari-server.sh`：PostgreSQL 初始化与 pg_hba、角色/库、`Ambari-DDL-Postgres-CREATE.sql`、`ambari-server setup --silent`、启动并等待 API |
 | Agent 入网 | 容器内 | `scripts/ambari-agent.sh`：写 `hostname`、下发 `ca.crt` 与 `AMBARI_PASSPHRASE`、启动 |
+| 服务部署 | 宿主机 | `scripts/ambari-cluster.py`：注册 Nexus 仓库版本（ambari310/bigtop330）、导入 3 节点蓝图、创建集群并轮询到完成 |
 | 校验 | 宿主机 | 轮询 `/api/v1/hosts` 直到全部注册并输出主机名 |
 
 ## 验证
@@ -62,9 +63,13 @@ docker exec ambari-cluster-node1 rpm -qi ambari-server | head -5
 - 重复 `apply`：已存在的网络/容器复用；`dnf install`、schema 判定、`setup` 指纹与 `systemctl restart` 都做了幂等处理，第二次 `plan` 无变更。
 - `terraform destroy`：删除本次创建的容器与网络，不动宿主机其他对象。
 
+## 服务部署
+
+默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2` 四个服务（master 组 1 台、worker 组 N-1 台，ZK 全节点），组件与配置使用 BIGTOP-3.3.0 栈默认值；安装包由 Ambari 从已注册的 Nexus 仓库版本下发。
+
 ## 已知边界
 
-- 本期只到 **Ambari Server 起来 + 全部 Agent 注册**；服务部署（Blueprint）属于后续层，见 [需求文档](../../../docs/docker-cluster-bootstrap-requirements.md) Q4。
+- 服务集合目前固定为 ZOOKEEPER/HDFS/YARN/MAPREDUCE2；HIVE/HBASE/Ranger/Kerberos 需要额外配置（数据库、元数据、证书），见 [需求文档](../../../docs/docker-cluster-bootstrap-requirements.md) Q4。
 - 归档 Ansible（[deployer/ambari-community](../../../deployer/ambari-community/README.md)）是本目录脚本的逻辑参照；运行时未直接调用 Ansible，原因见 [原理分析](../../../docs/docker-cluster-bootstrap-analysis.md) 第 5.4 节。
 
 ## 故障排查
