@@ -2,11 +2,11 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.4（2026-12-09 23:50 更新，Ranger 登录闭环） |
+| 文档版本 | v1.5（2026-12-09 23:58 更新，代码/文档已提交） |
 | 对照对象 | 计划文档 vs `fireflyer@192.168.100.103` 上的 `ambari-cluster` |
 | 计划来源 | [启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[需求里程碑](terraform-ambari-cluster-requirements.md#L283)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md) |
 | 现场基线 | 3 节点、56 个 host component、9 个服务；state serial 136，最后 apply 23:20；`plan -detailed-exitcode` = 0 |
-| 总览 | **51 个计划项：31 完成 / 9 部分 / 11 未完成**（按项计 61%；部分项按 0.5 折算约 70%）；另有 10 项代码改进（8 完成 / 2 待办） |
+| 总览 | **51 个计划项：31 完成 / 9 部分 / 11 未完成**（按项计 61%；部分项按 0.5 折算约 70%）；另有 10 项代码改进（9 完成 / 1 待办） |
 
 ## 图例
 
@@ -38,7 +38,7 @@
 - [x] **HA 默认值与现场一致** —— `ha_enabled` 默认改为 `true`，裸 `plan` 不再把 output 翻成 `ha=false`。
 - [x] **输出修正** —— `endpoints` 删除重复的 `hive`/`ranger` 键；`services` 输出为实际 9 个。
 - [x] **新增 `converge.sh`** —— 校验容器存在后执行幂等 `up`；语法检查通过，并用 `NODE_COUNT=4` 验证缺失节点时 exit 1、不会误执行 `up`。
-- [ ] **提交代码/文档** —— 工作树仍未提交（B1）。
+- [x] **提交代码/文档** —— 2026-12-09 23:57 提交 `6c4d8a4`（18 files，+1670/-69）；其他既有改动未纳入。
 - [x] **Tez 运行时改为 Java 8** —— 清理 `tez-site` / `hive-site` 的 `-Xlog` / `--add-opens`，设置 `JAVA_HOME`，修复 `hive.tez.java.opts`，并在配置变更后重装 `TEZ_CLIENT`；`verify-hive.sh` 通过。
 - [x] **MR / HBase 回归** —— `wordcount` 成功（`bigtop 1 / hadoop 1 / hello 4 / world 1 / yarn 1`）；HBase `1 active master, 2 servers`。
 - [ ] **在真实集群实跑 `converge.sh`** —— 目前只做了语法与 plan 验证，未对运行中集群执行。
@@ -137,7 +137,7 @@
 
 | 差距 | 影响的计划项 | 行动 | 验收 |
 | --- | --- | --- | --- |
-| 代码未提交、脚本未从零验证 | 步骤 6、L3、L4 | B1 提交；D1 clean-room 重建 | 新集群 9 服务 + Hive 通过；state 哈希=工作树 |
+| 脚本未从零验证（clean-room） | 步骤 6、L3、L4 | D1 clean-room 重建 | 新集群 9 服务 + Hive 通过；state 哈希=工作树 |
 | Ranger 口令与 Ambari UI 不一致（CRITICAL） | 步骤 5、C5 | 保留独立口令并评估告警豁免，或统一口令策略 | 告警 OK 或有书面豁免 |
 | 磁盘 91%、3 个 DataNode CRITICAL | A8、A9、L4 | C5：清理 Docker 可回收空间 | 使用率 ≤85%，DataNode 告警归零 |
 | 未启用 Kerberos / Ranger 插件 | 安全 4 项 | D2、D3（或记录不启用决策） | `security_type=KERBEROS` 或决策记录 |
@@ -146,7 +146,7 @@
 | 无统一测试与门禁 | L4、M4 | E1：按需求 M4 落地 | `make verify` 全绿并归档 |
 | state 仅本地、无 backend | M1、E3 | E3：接入远端 backend + 锁 | 多人/多机可安全协作 |
 
-**红线**：触发器已修复、Ranger 登录已闭环；剩余「磁盘 CRITICAL、代码未提交」两项未清零前，不应把当前环境标记为“交付完成”。
+**红线**：触发器已修复、Ranger 登录已闭环、相关代码已提交；剩余「磁盘 CRITICAL」未清零前，不应把当前环境标记为“交付完成”。
 
 ---
 
@@ -160,6 +160,7 @@
 | plan | `terraform plan -detailed-exitcode` = 0（No changes） |
 | 请求 | 66：44 / 19 / 3；最后失败 23:36:16，最后成功 23:44:35 |
 | 告警 | 78 OK / 4 CRITICAL / 1 WARNING / 3 UNKNOWN |
+| 最近提交 | `6c4d8a4`（2026-12-09 23:57） |
 | stale_configs | 0 |
 | 磁盘 | 938G 中已用 809G（91%），可用 81G |
 

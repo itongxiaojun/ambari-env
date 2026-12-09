@@ -2,12 +2,12 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.4（基于 2026-12-09 23:50 的现场复核） |
+| 文档版本 | v1.5（基于 2026-12-09 23:58 的现场复核） |
 | 日期 | 2026-12-09 |
 | 对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
 | 环境 | `fireflyer@192.168.100.103`，集群 `ambari-cluster`，`BIGTOP-3.3.0` |
 | 基线 | state serial 136；最后 apply 2026-12-09 23:20；3 节点、56 个 host component、9 个服务 |
-| 总体结论 | **主链路已部署并收敛，但交付未闭环**：基线 8 项完成，待办 9 项（P0 1 / P1 1 / P2 7） |
+| 总体结论 | **主链路已部署并收敛，但交付未闭环**：基线 8 项完成，待办 8 项（P0 0 / P1 1 / P2 7） |
 | 关联文档 | [需求与里程碑](terraform-ambari-cluster-requirements.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md)、[计划进度对照](terraform-ambari-progress-checklist.md) |
 
 ## 使用方式
@@ -30,7 +30,7 @@
 | Ranger 功能 | ✅ 完成 | admin 登录与策略读取通过；与 Ambari UI 口令不一致的 CRITICAL 告警仍在 |
 | 功能回归 | ✅ 完成 | wordcount `FINISHED/SUCCEEDED`；HBase `1 active master / 2 servers` |
 | 安全（Kerberos/Ranger 插件） | ❌ 未开始 | `security_type=NONE`，Ranger 插件均关闭 |
-| 代码与文档 | ⚠️ 部分 | `main.tf`/`variables.tf`/README/`converge.sh` 已改，未提交；文档口径已同步 |
+| 代码与文档 | ✅ 本轮完成 | 相关代码/文档已提交 `6c4d8a4`；仓库仍有其他既有未提交改动 |
 | 生命周期 M1–M5 / Provider P3–P4 | ⚠️ 部分 | M1 只完成 topology/converge 骨架，其余未开始 |
 
 **当前阻塞项（按优先级）**：
@@ -66,14 +66,15 @@
 
 ### B1 提交当前工作树（含 `.tmp` 忽略）
 
-- [ ] **动作**
+- [x] **动作**
   - 将 `.tmp/` 加入仓库根 `.gitignore`（当前 `.tmp/` 为未跟踪目录，约 265 个临时文件）。
   - Review 后提交 8 个已跟踪文件（约 530 行改动）与新增的 `converge.sh`、两份 checklist，提交信息写清“触发器修复 + Hive/Ranger/Tez 接入 + 恢复链路”。
 - **验收**
   - `git status --short` 无与本轮相关的未提交项；`git log -1` 可追溯到本次修复。
   - 新 clone 后按 README 可复现（与 D1 联动）。
 - **证据**
-  - 当前：`git status` 显示 9 个 `M` 文件、若干 `??` 文档；state 为本地文件，已被 `terraform/.gitignore` 忽略。
+  - 2026-12-09 23:57 提交 `6c4d8a4`（18 files，+1670/-69）；`.tmp/` 已加入 `.gitignore`。
+  - 仓库仍有 Jenkins/CI 等其他既有改动未纳入本次提交。
 
 ### B2 修复 `triggers_replace` 被整体忽略的缺陷
 
@@ -241,8 +242,8 @@
 
 只有以下全部勾选，才可对外称“Terraform 部署 Ambari 完成”：
 
-- [ ] P0 五项全部完成（B1–B5）。
-- [ ] `git status` 干净；从新 clone 能按 README 复现。
+- [x] P0 五项全部完成（B1–B5）。
+- [ ] `git status` 干净；从新 clone 能按 README 复现（本轮相关文件已提交，其他既有改动仍在）。
 - [x] `plan` 在文档化参数下稳定为 `No changes`；改 `node_count` 能正确触发 replacement（2026-12-09 22:43）。
 - [x] 9 个服务 `STARTED`（TEZ 客户端 `INSTALLED` 可接受），3 台主机 HEALTHY。
 - [x] Hive 冒烟脚本通过；MR wordcount 通过；HBase status 正常（2026-12-09 23:20）。
@@ -308,3 +309,4 @@ PY
 | 2026-12-09 | v1.2 | Tez 运行时切到 Java 8，Hive 冒烟、MR、HBase 回归通过；state serial 136；待办降至 13 项 |
 | 2026-12-09 | v1.3 | TEZ_CLIENT stale 清零并跑 Tez service check；文档口径同步；新增基线快照；待办降至 10 项 |
 | 2026-12-09 | v1.4 | Ranger 登录闭环（清理锁定会话、`/login` 验证、服务 STARTED）；待办降至 9 项 |
+| 2026-12-09 | v1.5 | 提交相关代码/文档 `6c4d8a4`，B1 闭环；待办降至 8 项（C5 + P2） |

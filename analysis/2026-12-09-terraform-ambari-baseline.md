@@ -1,4 +1,4 @@
-# Terraform Ambari 环境基线快照（2026-12-09 23:50）
+# Terraform Ambari 环境基线快照（2026-12-09 23:58）
 
 本文件记录 `terraform/lab/docker-cluster` 当前现场状态，供后续验收与回归对比。
 相关清单：[计划进度对照](../docs/terraform-ambari-progress-checklist.md)、[交付检查清单](../docs/terraform-ambari-deployment-checklist.md)。
@@ -9,7 +9,7 @@
 | --- | --- |
 | 宿主机 | `fireflyer@192.168.100.103` |
 | 集群 | `ambari-cluster`，BIGTOP-3.3.0，HA 拓扑 |
-| Terraform | 1.5.7，state serial **136**，本地 state |
+| Terraform | 1.5.7，state serial **136**，本地 state；最近提交 `6c4d8a4` |
 | 资源 | `terraform_data.topology`、`terraform_data.cluster`、`terraform_data.recover_hive_install` |
 | plan | `terraform plan -detailed-exitcode` = **0** |
 | 脚本哈希 | state `87045d4b…` vs 工作树 `b0453d1f…`（不一致，但脚本不再触发替换） |
@@ -54,7 +54,7 @@
 
 - Ranger admin 与 Ambari UI 口令不一致告警（CRITICAL，按独立口令策略暂不处理）。
 - 磁盘 91%，3 个 DataNode CRITICAL 告警。
-- 代码与文档未提交；`converge.sh` 未在真实集群完整实跑；clean-room 重建未做。
+- 相关代码/文档已提交 `6c4d8a4`；`converge.sh` 未在真实集群完整实跑；clean-room 重建未做。
 - Kerberos、Ranger 授权插件、FreeIPA（容器 `Exited (137)`）未处理。
 
 ## 7. 复核命令
