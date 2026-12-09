@@ -56,6 +56,12 @@ variable "node_count" {
   }
 }
 
+variable "ha_enabled" {
+  description = "是否部署 HDFS/YARN 高可用：2 NameNode + 2 ZKFC + 3 JournalNode、2 ResourceManager（需要 node_count >= 3）。默认 false（单 NN + SNN + 单 RM）。"
+  type        = bool
+  default     = false
+}
+
 variable "components" {
   description = "启动时预装的 Bigtop 组件 RPM 名（来自 bigtop330 仓库）；空列表表示只准备仓库与 Ambari。"
   type        = list(string)

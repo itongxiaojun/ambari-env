@@ -93,6 +93,10 @@ create_nodes() {
         extra+=" -p ${mapping}"
       done
     fi
+    # HA 时第二个 master 上也有 ResourceManager，单独映射一个宿主端口便于访问 active RM
+    if [[ ${HA_ENABLED:-false} == "true" && $i -eq 2 ]]; then
+      extra+=" -p 28078:8088"
+    fi
     if remote "docker container inspect ${name} >/dev/null 2>&1"; then
       local existing
       existing=$(remote "docker inspect --format '{{.Config.Image}}' ${name}")
@@ -169,7 +173,8 @@ deploy_cluster() {
   fqdns=${fqdns%,}
   # 仓库版本用 Nexus 的目录地址（.repo 去掉后缀再补 /）。
   remote "python3 - $(printf '%q' "http://127.0.0.1:${port}") $(printf '%q' "$cluster") \
-    $(printf '%q' "$fqdns") $(printf '%q' "${AMBARI_REPO%.repo}/") $(printf '%q' "${BIGTOP_REPO%.repo}/")" \
+    $(printf '%q' "$fqdns") $(printf '%q' "${AMBARI_REPO%.repo}/") $(printf '%q' "${BIGTOP_REPO%.repo}/") \
+    $(printf '%q' "${HA_ENABLED:-false}")" \
     <"${here}/scripts/ambari-cluster.py"
 }
 

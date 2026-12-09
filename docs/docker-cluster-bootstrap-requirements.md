@@ -97,6 +97,7 @@
 | `image` | `rockylinux/rockylinux:8.10` | 官方基础镜像，自带 systemd + dnf |
 | `node_count` | `3` | 节点数；第 1 台为 Ambari Server |
 | `components` | `["bigtop-utils", …]` | 需要预装的 Bigtop 包（按需） |
+| `ha_enabled` | `false` | HDFS/YARN 高可用开关（true 需 node_count >= 3） |
 
 **执行阶段（与 playbook 对齐）**
 

@@ -47,11 +47,19 @@ resource "terraform_data" "cluster" {
     image      = var.image
     node_count = var.node_count
     components = join(",", var.components)
+    ha         = tostring(var.ha_enabled)
     cluster    = local.name
     subnet     = local.subnet
     domain     = local.domain
     port       = tostring(local.ambari_port)
     scripts    = local.script_hash
+  }
+
+  lifecycle {
+    precondition {
+      condition     = !var.ha_enabled || var.node_count >= 3
+      error_message = "ha_enabled = true 至少需要 node_count = 3（2 个 NameNode + 至少 1 个 worker）。"
+    }
   }
 
   provisioner "local-exec" {
@@ -70,6 +78,7 @@ resource "terraform_data" "cluster" {
       AMBARI_PORT        = tostring(local.ambari_port)
       AMBARI_DB_PASSWORD = local.db_password
       EXTRA_PORTS        = join(" ", local.published_ports)
+      HA_ENABLED         = tostring(var.ha_enabled)
     }
   }
 
@@ -91,6 +100,8 @@ resource "terraform_data" "cluster" {
       AMBARI_PORT        = self.triggers_replace.port
       AMBARI_DB_PASSWORD = ""
       EXTRA_PORTS        = ""
+      # 旧状态可能没有 ha 这个 trigger，用 lookup 兼容
+      HA_ENABLED = lookup(self.triggers_replace, "ha", "false")
     }
   }
 }
@@ -128,6 +139,15 @@ output "endpoints" {
     hdfs            = "http://<docker-host>:28070"
     jobhistory      = "http://<docker-host>:28098"
     victoriametrics = "http://<docker-host>:28428"
+  }
+}
+
+output "topology" {
+  description = "HDFS/YARN 拓扑：是否 HA 及对应组件。"
+  value = {
+    ha   = var.ha_enabled
+    hdfs = var.ha_enabled ? "2 NameNode + 2 ZKFC + 3 JournalNode（nameservice=bigtopcluster）" : "1 NameNode + 1 SecondaryNameNode"
+    yarn = var.ha_enabled ? "2 ResourceManager（rm1/rm2）" : "1 ResourceManager"
   }
 }
 

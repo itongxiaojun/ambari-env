@@ -24,6 +24,10 @@
 | A10 | VictoriaMetrics | 通过：`VICTORIAMETRICS_SERVER`、`VMAGENT` 均 `STARTED`（single 模式） |
 | A11 | MapReduce 作业 | 通过：`wordcount` 作业 `FINISHED/SUCCEEDED`，输出 `bigtop 2 / hadoop 2 / hello 4 / world 1 / yarn 2` |
 | A12 | Web 入口 | 通过：Ambari `28080`、YARN `28088`、HDFS `28070`、JobHistory `28098`、VM `28428` 均可访问 |
+| A13 | HA 拓扑（`ha_enabled=true`） | 通过：NAMENODE 2、ZKFC 2、JOURNALNODE 3、RESOURCEMANAGER 2，无 SECONDARY_NAMENODE |
+| A14 | HA 状态 | 通过：`nn1=standby / nn2=active`、`rm1=standby / rm2=active`、`fs.defaultFS=hdfs://bigtopcluster` |
+| A15 | HA 下跑作业 | 通过：`wordcount` 在 HA 集群 `FINISHED/SUCCEEDED` |
+| A16 | HA 模式幂等 | 通过：`terraform plan -detailed-exitcode -var ha_enabled=true` → 0 |
 
 ## 2. 关键证据
 
@@ -102,6 +106,8 @@ server.jdbc.postgres.schema=ambari
 | 8 | `ambari-cluster-node3 的 systemd 未就绪` | 容器内 systemd 首次启动在负载高时会超过 60s | 等待上限从 60s 提到 180s |
 | 10 | `wordcount` 报 `Permission denied: user=root ... inode="/user"` | 作业 staging 目录在 `/user/<user>`，root 无写权限 | 以 `HADOOP_USER_NAME=hdfs` 建 `/user/root` 并 `chown root` 后再提交 |
 | 11 | NodeManager `UNHEALTHY`（`yarn node -list` 为 0） | 宿主机磁盘使用率 92%，超过 YARN 默认 90% 阈值 | 蓝图加 `yarn-site`：`max-disk-utilization-per-disk-percentage=95` |
+| 12 | HA 下 ZKFC 不启动：`Fencing is not configured for NameNode` | `dfs.ha.fencing.methods` 未配置，ZKFC 拒绝接管 | 蓝图加 `dfs.ha.fencing.methods=shell(/bin/true)`（lab 占位） |
+| 13 | HA 下 ResourceManager 起不来：`DFS directory '/ats/done/' does not exist` | Ambari 建 HA 集群时 `core-site.fs.defaultFS` 仍写 `hdfs://localhost:8020`，YARN 找不到 HDFS | 创建后把 `fs.defaultFS` 改为 `hdfs://bigtopcluster` 再拉起 YARN（脚本已自动化） |
 | 9 | 加 VictoriaMetrics 后创建集群 400：`Missing required properties` | 栈把 VM 的路径类配置标成 `require-input`，栈默认值不会被沿用，必须在蓝图 `configurations` 里显式给出 | 蓝图补 `victoriametrics` / `victoriametrics-scrape` / `victoriametrics-env` 三组路径配置 |
 
 ## 5. 复现
@@ -124,5 +130,6 @@ terraform destroy -auto-approve -var 'node_count=3'     # 清理容器与网络
 
 - 服务集合固定为 ZOOKEEPER/HDFS/YARN/MAPREDUCE2/VICTORIAMETRICS；HIVE/HBASE/Ranger/Kerberos 需要数据库、元数据与证书，未覆盖。
 - VictoriaMetrics 为 single 模式；分布式模式（VMSTORAGE/VMINSERT/VMSELECT + VMAUTH）未覆盖。
+- HA 模式未做故障注入演练（kill active NN/RM 观察自动切换），只验证了 active/standby 状态与作业可跑。
 - 归档 Ansible 直接运行（3a）：变量契约（`group_vars`、`conf/platforms.yml`）尚未生成，见原理分析 5.4。
 - Kerberos / Ranger / 升级等 day-2 场景。

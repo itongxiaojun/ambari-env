@@ -15,6 +15,7 @@
 | `image` | `rockylinux/rockylinux:8.10` | 需自带 `systemd`（`/sbin/init`）与 `dnf` |
 | `node_count` | `3` | 第 1 台为 Ambari Server，其余为 Agent 节点 |
 | `components` | `["bigtop-utils"]` | 启动时预装的 Bigtop RPM；空列表表示只准备仓库与 Ambari |
+| `ha_enabled` | `false` | **HA 开关**：`true` 时部署 HDFS HA（2 NN + 2 ZKFC + 3 JN，nameservice `bigtopcluster`）与 YARN HA（2 RM），需要 `node_count >= 3` |
 
 以下值由配置推导，不占输入位（改 `main.tf` 的 `locals` 即可）：集群名 `ambari-cluster`、子网 `192.168.48.0/24`、域名 `<cluster>.local`、Ambari 端口 `28080`、DB 口令 `ambari`、容器名与节点 IP。
 
@@ -72,6 +73,45 @@ docker exec ambari-cluster-node1 rpm -qi ambari-server | head -5
 
 - 重复 `apply`：已存在的网络/容器复用；`dnf install`、schema 判定、`setup` 指纹与 `systemctl restart` 都做了幂等处理，第二次 `plan` 无变更。
 - `terraform destroy`：删除本次创建的容器与网络，不动宿主机其他对象。
+
+## HA 开关
+
+```bash
+# 标准拓扑（默认）：1 NameNode + 1 SecondaryNameNode + 1 ResourceManager
+terraform apply -var 'node_count=3'
+
+# HA 拓扑：2 NameNode + 2 ZKFC + 3 JournalNode（去 SecondaryNameNode）+ 2 ResourceManager
+terraform apply -var 'node_count=3' -var 'ha_enabled=true'
+```
+
+两种模式的差异（由 `scripts/ambari-cluster.py` 生成蓝图与配置）：
+
+| 项 | 标准（false） | HA（true） |
+| --- | --- | --- |
+| host_groups | master、worker | master、secondary-master、worker |
+| NameNode | 1 | 2（node1=nn1、node2=nn2） |
+| ZKFC / JournalNode | 无 | ZKFC×2（与 NN 同机）、JN×3 |
+| SecondaryNameNode | 1 | 无 |
+| ResourceManager | 1 | 2（rm1/rm2） |
+| `fs.defaultFS` | `hdfs://<node1>:8020` | `hdfs://bigtopcluster` |
+
+HA 校验：
+
+```bash
+docker exec ambari-cluster-node1 hdfs haadmin -getServiceState nn1   # standby
+docker exec ambari-cluster-node1 hdfs haadmin -getServiceState nn2   # active
+docker exec ambari-cluster-node1 bash -c 'HADOOP_USER_NAME=yarn yarn rmadmin -getServiceState rm1'  # standby
+docker exec ambari-cluster-node1 bash -c 'HADOOP_USER_NAME=yarn yarn rmadmin -getServiceState rm2'  # active
+
+# 通过 nameservice 访问（HA 的关键）
+docker exec ambari-cluster-node1 hdfs getconf -confKey fs.defaultFS   # hdfs://bigtopcluster
+```
+
+HA 模式下 YARN 有两个 ResourceManager，`8088` 分别映射到宿主 `28088`（rm1，standby）与 `28078`（rm2，active）；访问 active 用 `http://<docker-host>:28078/cluster`。
+
+> 两个已知的栈行为（脚本已处理）：`dfs.ha.fencing.methods` 不配会导致 ZKFC 拒绝启动；Ambari 建集群时 `core-site.fs.defaultFS` 仍写 `localhost`，脚本在创建后自动改为 `hdfs://bigtopcluster` 再拉起 YARN。
+
+切换开关会触发集群重建（蓝图的组件与配置是创建期参数）。
 
 ## 服务部署
 
