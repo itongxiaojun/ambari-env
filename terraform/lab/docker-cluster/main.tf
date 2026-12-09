@@ -11,7 +11,17 @@ locals {
   db_password = "ambari"
 
   # 由 scripts/ambari-cluster.py 的蓝图部署；两处需保持一致。
-  services = ["ZOOKEEPER", "HDFS", "YARN", "MAPREDUCE2", "VICTORIAMETRICS"]
+  services = [
+    "ZOOKEEPER",
+    "HDFS",
+    "YARN",
+    "MAPREDUCE2",
+    "VICTORIAMETRICS",
+    "HBASE",
+    "HIVE",
+    "RANGER",
+    "TEZ",
+  ]
 
   # 宿主机端口映射（只在 master 节点）：宿主端口 -> 容器端口
   published_ports = [
@@ -20,6 +30,8 @@ locals {
     "28098:19888", # MapReduce JobHistory UI
     "28428:8428",  # VictoriaMetrics
     "28016:16010", # HBase Master UI
+    "28010:10000", # HiveServer2
+    "28060:6080",  # Ranger Admin
   ]
 
   nodes = [for index in range(var.node_count) : {
@@ -29,20 +41,19 @@ locals {
     fqdn      = "node${index + 1}.${local.domain}"
   }]
 
-  # 脚本改动会触发重新执行，避免“改了脚本 plan 却无变化”。
+  # 脚本哈希只记录在 state 里供审计；脚本改动不再触发集群重建，
+  # 需要时用 `bash ./converge.sh` 对现有集群手动收敛。
   scripts = [
     "cluster-init.sh",
     "scripts/node-prepare.sh",
     "scripts/ambari-server.sh",
     "scripts/ambari-agent.sh",
     "scripts/ambari-cluster.py",
-    "scripts/mariadb-setup.sh",
   ]
   script_hash = sha256(join("", [for file in local.scripts : filesha256("${path.module}/${file}")]))
-}
 
-resource "terraform_data" "cluster" {
-  triggers_replace = {
+  # 只有拓扑参数变化才重建集群。该 map 同时作为 topology 资源的替换指纹。
+  topology_triggers = {
     ssh_target = var.ssh_target
     ambari     = var.repos.ambari
     bigtop     = var.repos.bigtop
@@ -54,10 +65,29 @@ resource "terraform_data" "cluster" {
     subnet     = local.subnet
     domain     = local.domain
     port       = tostring(local.ambari_port)
-    scripts    = local.script_hash
   }
+}
+
+# 独立的拓扑指纹：只有它被替换时，cluster 才重建。
+# 不能写成 ignore_changes = [triggers_replace["scripts"]]：Terraform 1.5
+# 会整体忽略 triggers_replace，导致改 node_count/ha 也不重建（实测）。
+resource "terraform_data" "topology" {
+  triggers_replace = local.topology_triggers
+}
+
+resource "terraform_data" "cluster" {
+  triggers_replace = merge(local.topology_triggers, {
+    # 仅用于 state 审计；脚本改动不触发替换。
+    scripts = local.script_hash
+  })
 
   lifecycle {
+    # 拓扑变化由 terraform_data.topology 通过 replace_triggered_by 驱动；
+    # 这里整体忽略 triggers_replace，避免脚本哈希变化重建集群。
+    # （Terraform 1.5 不支持只忽略 map 的单个键。）
+    ignore_changes       = [triggers_replace]
+    replace_triggered_by = [terraform_data.topology]
+
     precondition {
       condition     = !var.ha_enabled || var.node_count >= 3
       error_message = "ha_enabled = true 至少需要 node_count = 3（2 个 NameNode + 至少 1 个 worker）。"
@@ -104,6 +134,31 @@ resource "terraform_data" "cluster" {
       EXTRA_PORTS        = ""
       # 旧状态可能没有 ha 这个 trigger，用 lookup 兼容
       HA_ENABLED = lookup(self.triggers_replace, "ha", "false")
+    }
+  }
+}
+
+resource "terraform_data" "recover_hive_install" {
+  triggers_replace = {
+    cluster_id = terraform_data.cluster.id
+    recovery = sha256(join("", [
+      filesha256("${path.module}/cluster-init.sh"),
+      filesha256("${path.module}/scripts/ambari-cluster.py"),
+    ]))
+  }
+
+  provisioner "local-exec" {
+    working_dir = path.module
+    command     = "bash ./cluster-init.sh recover-hive"
+    environment = {
+      SSH_TARGET   = var.ssh_target
+      AMBARI_REPO  = var.repos.ambari
+      BIGTOP_REPO  = var.repos.bigtop
+      NODE_COUNT   = tostring(var.node_count)
+      NODE_IMAGE   = var.image
+      CLUSTER_NAME = local.name
+      AMBARI_PORT  = tostring(local.ambari_port)
+      HA_ENABLED   = tostring(var.ha_enabled)
     }
   }
 }
@@ -157,7 +212,7 @@ output "topology" {
 }
 
 output "services" {
-  description = "集群部署的服务（含 VictoriaMetrics 单机模式）。"
+  description = "集群部署的服务（含 VictoriaMetrics 单机模式与 Tez 客户端）。"
   value       = local.services
 }
 

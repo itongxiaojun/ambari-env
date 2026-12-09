@@ -1,4 +1,4 @@
-# 5 个输入；除 repos 外都有默认值，按环境改这里即可。
+# 6 个输入；除 repos 外都有默认值，按环境改这里即可。
 ssh_target = "fireflyer@192.168.100.103"
 
 repos = {
@@ -8,4 +8,5 @@ repos = {
 
 image      = "rockylinux/rockylinux:8.10"
 node_count = 3
+ha_enabled = true
 components = ["bigtop-utils"]

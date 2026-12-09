@@ -6,3 +6,6 @@
 /common/data
 __pycache__/
 *.pyc
+
+# local scratch/terraform copies
+/.tmp/

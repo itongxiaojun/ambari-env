@@ -1,4 +1,4 @@
-# 最小输入面：5 个变量。其余（集群名、子网、域名、端口、口令、容器名、IP）
+# 最小输入面：6 个变量。其余（集群名、子网、域名、端口、口令、容器名、IP）
 # 都是推导值或本文件内的常量，改一处即可，不占用输入位。
 
 variable "ssh_target" {
@@ -57,9 +57,9 @@ variable "node_count" {
 }
 
 variable "ha_enabled" {
-  description = "是否部署 HDFS/YARN 高可用：2 NameNode + 2 ZKFC + 3 JournalNode、2 ResourceManager（需要 node_count >= 3）。默认 false（单 NN + SNN + 单 RM）。"
+  description = "是否部署 HDFS/YARN 高可用：2 NameNode + 2 ZKFC + 3 JournalNode、2 ResourceManager（需要 node_count >= 3）。默认 true，与当前验收过的 lab 拓扑一致；单机拓扑显式传 -var ha_enabled=false。"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "components" {

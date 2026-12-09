@@ -17,7 +17,19 @@ curl -fsSL --retry 3 --max-time 30 "$bigtop_repo" -o "/etc/yum.repos.d/${bigtop_
 
 # 2) OS 基线（Ambari 3.1.0 要求 Python 3.9+；组件要求 JDK 17；
 #    ambari-agent 启动脚本依赖 diff）
-dnf -y install python39 java-17-openjdk-headless diffutils >/dev/null
+dnf -y install python39 java-17-openjdk-headless diffutils mariadb-java-client >/dev/null
+
+# BIGTOP Hive copies the connector from /usr/share/java, while EL8 can
+# install it under /usr/lib/java.
+jdbc_jar=/usr/share/java/mariadb-java-client.jar
+if [[ ! -r "$jdbc_jar" && -r /usr/lib/java/mariadb-java-client.jar ]]; then
+  install -d "$(dirname "$jdbc_jar")"
+  ln -sfn /usr/lib/java/mariadb-java-client.jar "$jdbc_jar"
+fi
+if [[ ! -r "$jdbc_jar" ]]; then
+  printf 'MariaDB JDBC connector is missing: %s\n' "$jdbc_jar" >&2
+  exit 1
+fi
 
 # 3) 内核与资源限制（prepare_nodes: common role）
 sysctl -q -w vm.max_map_count=2000000 fs.file-max=6553600

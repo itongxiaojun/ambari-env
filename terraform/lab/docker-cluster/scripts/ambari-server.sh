@@ -45,6 +45,10 @@ fi
 runuser -u postgres -- psql -d ambari -v ON_ERROR_STOP=1 -q \
   -c "CREATE SCHEMA IF NOT EXISTS ${schema} AUTHORIZATION ambari" >/dev/null
 
+# Ranger 用同一个 PostgreSQL：给 postgres 角色设置密码，供 Ranger setup 建库
+runuser -u postgres -- psql -v ON_ERROR_STOP=1 -q \
+  -c "ALTER USER postgres PASSWORD 'postgres'" >/dev/null
+
 # 4) Ambari schema（判定与 playbook 一致：clusters 表存在即视为已初始化）
 initialized=$(runuser -u postgres -- psql -tAc "SELECT to_regclass('${schema}.clusters') IS NOT NULL" -d ambari)
 if [[ $initialized != t ]]; then

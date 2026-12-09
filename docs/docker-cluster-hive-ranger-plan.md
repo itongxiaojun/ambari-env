@@ -7,6 +7,8 @@
 | 结论 | **不需要 `MYSQL_SERVER`**；用一个自建 MariaDB，按旧部署器的配置方式（`Existing MySQL / MariaDB Database`）接入 Hive，Ranger 复用同一实例 |
 | 依据 | 镜像内 `ambari_deploy` 的 Ansible 角色与 `cluster_templates/*.j2`（已归档到 [deployer/ambari-community](../deployer/ambari-community/README.md) 的兄弟目录，模板在镜像内） |
 
+> **实施结果（2026-12-09 23:30）**：最终未采用下方“自建 MariaDB 共库”的原始结论。受 BIGTOP 栈 `hive_database` 约束，Hive 改用 Ambari 托管 `MYSQL_SERVER`，Ranger 改用 controller 上的 PostgreSQL；Tez 运行时切到 Java 8。下文保留原始分析作为背景，现状见 [进度 checklist](terraform-ambari-progress-checklist.md)。
+
 ---
 
 ## 1. 背景：我们卡在哪
@@ -109,9 +111,8 @@ Ranger 的建库同样发生在 Ansible 阶段（`rangeradmin_db_*`），Ranger 
 
 ## 3. 根因
 
-1. **枚举值写错**：`hive_database` 只接受 `Existing MySQL / MariaDB Database`；我们写的是 `Existing MySQL Database`，Ambari 视为无效 → 回落到默认 `New MySQL Database` → 触发「必须提供 MYSQL_SERVER」。
-2. **缺 JDBC 包**：HIVE_CLIENT 安装脚本硬拷贝 `/usr/share/java/mariadb-java-client.jar`，节点未安装 `mariadb-java-client` 时失败。
-3. 与 `MYSQL_SERVER` 无关：那条报错只是前两个问题的**下游表现**。
+1. **拓扑校验**：相邻 Ambari 源码中的 `HiveServiceValidator` 仅在配置值等于默认值时要求 `MYSQL_SERVER`。目前没有证据表明错误枚举会回落到默认值。应在隔离环境提交两份除 `hive_database` 外相同的建集群请求，比较默认值与 `Existing MySQL / MariaDB Database`，记录实际安装包版本及响应。
+2. **客户端安装**：安装脚本复制 `/usr/share/java/mariadb-java-client.jar`。部署前在每个 Hive 客户端节点检查该路径可读，并记录 RPM 版本。
 
 ## 4. 新方案：一个 MariaDB 同时服务 Hive 和 Ranger
 
@@ -149,7 +150,7 @@ all nodes:
 }}
 # hive-site
 {"hive-site": {
-    "javax.jdo.option.ConnectionURL": "jdbc:mysql://node1:3306/hive",
+    "javax.jdo.option.ConnectionURL": "jdbc:mariadb://node1:3306/hive",
     "javax.jdo.option.ConnectionDriverName": "org.mariadb.jdbc.Driver",
     "javax.jdo.option.ConnectionUserName": "hive",
     "javax.jdo.option.ConnectionPassword": "hive",
@@ -157,22 +158,24 @@ all nodes:
     "hive.metastore.uris": "thrift://node1:9083",
 }}
 # Ranger（同一 MariaDB；预建库，因此不让它再建库）
+{"admin-properties": {
+    "DB_FLAVOR": "MYSQL", "db_host": "node1",
+    "db_name": "ranger", "db_user": "rangeradmin", "db_password": "<ranger-db-secret>",
+}}
 {"ranger-env": {
-    "db_flavor": "MYSQL", "db_host": "node1",
-    "db_name": "ranger", "db_user": "rangeradmin", "db_password": "rangeradmin",
     "create_db_dbuser": "false",
     "ranger_admin_password": "admin", "admin_password": "admin",
-    "ranger_privelege_user_jdbc_url": "jdbc:mysql://node1:3306/ranger",
+    "ranger_privelege_user_jdbc_url": "jdbc:mariadb://node1:3306/ranger",
     "xasecure.audit.destination.solr": "false",
     "xasecure.audit.destination.db": "true",
 }}
 {"ranger-admin-site": {
     "ranger.jpa.jdbc.driver": "org.mariadb.jdbc.Driver",
-    "ranger.jpa.jdbc.url": "jdbc:mysql://node1:3306/ranger",
+    "ranger.jpa.jdbc.url": "jdbc:mariadb://node1:3306/ranger",
     "ranger.jpa.jdbc.user": "rangeradmin",
     "ranger.jpa.jdbc.password": "rangeradmin",
     "ranger.jpa.jdbc.dialect": "org.eclipse.persistence.jpa.dialect.mysql",
-    "SQL_CONNECTOR_JAR": "/usr/lib/java/mariadb-java-client.jar",
+    "SQL_CONNECTOR_JAR": "/usr/share/java/mariadb-java-client.jar",
     "ranger.service.https.attrib.keystore.pass": "changeit",
     "ranger.audit.source.type": "db",
 }}
@@ -180,7 +183,7 @@ all nodes:
 
 ### 4.3 节点依赖
 
-`scripts/node-prepare.sh` 安装：`python39`、`java-17-openjdk-headless`、`diffutils`、**`mariadb-java-client`**（提供 `/usr/share/java/mariadb-java-client.jar`，HIVE_CLIENT/HCAT 安装需要）。
+`scripts/node-prepare.sh` 安装：`python39`、`java-17-openjdk-headless`、`diffutils`、**`mariadb-java-client`**。目标节点实际安装的 `2.7.1-2.el8` 将 JAR 放在 `/usr/lib/java`。节点准备脚本为 Hive 安装脚本期望的 `/usr/share/java/mariadb-java-client.jar` 建立兼容链接。
 
 ### 4.4 数据库准备（`scripts/mariadb-setup.sh`，已有）
 
@@ -192,12 +195,8 @@ all nodes:
 
 - `mariadb-setup.sh` 用 `CREATE ... IF NOT EXISTS`，可重复执行；
 - 集群创建后脚本检查 `HIVE=STARTED`、`RANGER=STARTED`，失败则报错并打印容器日志提示；
-- 验收命令：
-  ```bash
-  curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28010/          # HiveServer2 UI/端口
-  curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28060/          # Ranger Admin
-  docker exec ambari-cluster-node1 beeline -u 'jdbc:hive2://localhost:10000/default' -e 'show databases;'
-  ```
+- 从目标客户端网络运行 `HIVE_JDBC_URL=jdbc:hive2://<docker-host>:28010/default bash terraform/lab/docker-cluster/scripts/verify-hive.sh`（替换宿主机地址）。脚本建临时库，写入并读回一行，再清理。
+- Ranger Admin 通过映射端口完成认证并读取策略列表。目标 BIGTOP 3.3.0 源码中的 `params.py` 从 `ranger-env` 读取 `create_db_dbuser`。目标机安装包也确认 `DB_FLAVOR` 来自 `admin-properties`。其余字段和预建库的 schema 初始化仍需验证。
 
 ## 5. 实施步骤
 
@@ -207,7 +206,7 @@ all nodes:
 | 2 | `scripts/ambari-cluster.py`：去掉 `MYSQL_SERVER`；加 HIVE/RANGER 组件与上述配置 | 10 min |
 | 3 | `scripts/node-prepare.sh`：加 `mariadb-java-client` | 已完成 |
 | 4 | `main.tf`/`cluster-init.sh`：跑 `mariadb-setup.sh`；端口 `28010`、`28060` | 5 min |
-| 5 | 重建（`-replace`）并在目标机验证 Hive/Ranger | 约 20–25 min |
+| 5 | 在可丢弃的独立集群验证 Hive，再验证 Ranger 和共库 | 约 20–25 min |
 | 6 | 更新 README/验证记录并提交 | 5 min |
 
 ## 6. 风险与回滚
@@ -218,7 +217,7 @@ all nodes:
 | Ranger 审计源 | 旧部署器用 Solr（`INFRA_SOLR` + ZK），我们先用 DB（少一个服务依赖） | 需要集中审计时再启 `SOLR` 服务并切 `ranger.audit.source.type=solr` |
 | Ranger 插件 | 旧部署器默认启用 HDFS/Hive 插件；无策略时会拒绝访问 | 本期不启用插件，只跑 Ranger Admin |
 | 单机 MariaDB | 单点 | lab 可接受；生产改外部 DB（改 `db_host` 即可） |
-| 回滚 | 两服务加入会拉长启动时间、增加内存 | `git revert` 对应提交 + `terraform apply -replace` 回到六服务版本 |
+| 回滚 | 两服务加入会拉长启动时间、增加内存 | 独立实验集群可重建。存量接入按增量运维方案执行，先备份数据库并演练恢复 |
 
 ## 7. 待确认
 

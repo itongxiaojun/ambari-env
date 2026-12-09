@@ -126,11 +126,6 @@ prepare_nodes() {
   done
 }
 
-setup_databases() {
-  log "准备 MariaDB（Hive 元数据库 / Ranger Admin 库）"
-  run_in_node "$(container_name 1)" scripts/mariadb-setup.sh
-}
-
 install_server() {
   log "安装并启动 Ambari Server（$(container_name 1)）"
   run_in_node "$(container_name 1)" scripts/ambari-server.sh "$db_password"
@@ -171,6 +166,7 @@ wait_agents() {
 
 deploy_cluster() {
   local fqdns="" i
+  local mode=${1:-deploy}
   log "部署集群与服务（等价 apply_blueprint）"
   for ((i = 1; i <= NODE_COUNT; i++)); do
     fqdns+="$(node_fqdn "$i"),"
@@ -179,7 +175,7 @@ deploy_cluster() {
   # 仓库版本用 Nexus 的目录地址（.repo 去掉后缀再补 /）。
   remote "python3 - $(printf '%q' "http://127.0.0.1:${port}") $(printf '%q' "$cluster") \
     $(printf '%q' "$fqdns") $(printf '%q' "${AMBARI_REPO%.repo}/") $(printf '%q' "${BIGTOP_REPO%.repo}/") \
-    $(printf '%q' "${HA_ENABLED:-false}")" \
+    $(printf '%q' "${HA_ENABLED:-false}") $(printf '%q' "$mode")" \
     <"${here}/scripts/ambari-cluster.py"
 }
 
@@ -212,6 +208,34 @@ up)
   verify
   log "完成：http://<docker-host>:${port}/  (admin/admin)"
   ;;
+recover-hive)
+  for ((i = 1; i <= NODE_COUNT; i++)); do
+    remote "docker exec $(container_name "$i") sh -ec '
+      target=/usr/share/java/mariadb-java-client.jar
+      if ! test -r "\$target"; then
+        test -r /usr/lib/java/mariadb-java-client.jar
+        install -d /usr/share/java
+        ln -sfn /usr/lib/java/mariadb-java-client.jar "\$target"
+      fi
+      test -r "\$target"
+      if ! test -x /usr/lib/jvm/jre-1.8.0-openjdk/bin/java; then
+        dnf -y install java-1.8.0-openjdk-headless
+      fi
+    '"
+  done
+  remote "docker exec $(container_name 1) sh -ec '
+    ranger_ews=/usr/bigtop/current/ranger-admin/ews
+    if test -d "\$ranger_ews"; then
+      install -d -o ranger -g hadoop -m 0755 "\$ranger_ews/logs"
+      rm -f \"\$ranger_ews/webapp/WEB-INF/classes/conf/ranger-admin-env-terraform.sh\"
+      # Register Jackson for the Jersey bootstrap API.
+      sed -i \"s|org.apache.ranger.rest,org.apache.ranger.common,xa.rest</param-value>|org.apache.ranger.rest,org.apache.ranger.common,xa.rest,org.codehaus.jackson.jaxrs</param-value>|\" \
+        \"\$ranger_ews/webapp/WEB-INF/web.xml\"
+    fi
+  '"
+  deploy_cluster recover-hive
+  ;;
+
 down)
   for ((i = 1; i <= NODE_COUNT; i++)); do
     name=$(container_name "$i")

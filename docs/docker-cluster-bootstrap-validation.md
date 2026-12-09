@@ -5,7 +5,7 @@
 | 日期 | 2026-12-09 |
 | 目标机 | `fireflyer@192.168.100.103`（Docker 27.x，Terraform 1.5.7，125 GiB 内存） |
 | 被测对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
-| 输入 | 5 个：`ssh_target`、`repos`（ambari310/bigtop330）、`image=rockylinux/rockylinux:8.10`、`node_count=3`、`components=["bigtop-utils"]` |
+| 输入 | 6 个：`ssh_target`、`repos`（ambari310/bigtop330）、`image=rockylinux/rockylinux:8.10`、`node_count=3`、`ha_enabled`、`components=["bigtop-utils"]`（`ha_enabled` 为后续新增） |
 | 结论 | 通过：3 节点集群从**官方镜像 + 两个 Nexus 仓库**启动成功，Ambari UI 200、3 台 Agent 注册，`plan` 幂等、`destroy` 干净 |
 
 ## 1. 验收结果
@@ -93,7 +93,7 @@ server.jdbc.postgres.schema=ambari
 | 整机重建（`destroy` + `apply`，含 4 个服务部署） | 约 15–17 分钟 |
 | 二次 `plan` | 无变更 |
 
-## 3.1 未启用：Hive / Ranger
+## 3.1 Hive / Ranger 的早期限制与后续实施
 
 把 HIVE、RANGER 加入蓝图时被 Ambari 拓扑校验拒绝：
 
@@ -105,7 +105,9 @@ HIVE service validation failed.
 
 根因是栈约束而不是配置遗漏：`hive-env/hive_database` 在 BIGTOP 栈里是 `overridable=false`（默认 `New MySQL Database`），蓝图无法改成「已有 MySQL」，于是 Ambari 要求蓝图必须包含 `MYSQL_SERVER` 组件；而该组件的 root 凭据由 Ambari 内部生成、不可注入，Ranger 的 `db_root_user/db_root_password` 也就拿不到（且会与自建 MariaDB 抢 3306）。
 
-备选路径（未实施）：① 接受 `MYSQL_SERVER` 托管 MySQL，Hive 用它，Ranger 复用同实例（需改 Ranger 建库方式）；② 深度定制栈定义后复用外部 MySQL。HBase 不受影响（只依赖 HDFS + ZooKeeper），已纳入默认部署。
+当时评估的路径：① 接受 `MYSQL_SERVER` 托管 MySQL，Hive 用它，Ranger 复用同实例（需改 Ranger 建库方式）；② 深度定制栈定义后复用外部 MySQL。HBase 不受影响（只依赖 HDFS + ZooKeeper），已纳入默认部署。
+
+> **2026-12-09 晚更新**：最终采用路径 ① 的变体——Hive 使用 Ambari 托管的 `MYSQL_SERVER`，Ranger 使用 controller 上的 PostgreSQL；两者均已 `STARTED`。Tez 运行时切到 Java 8 后，完整 Hive 冒烟、`wordcount`、HBase 检查均通过，详见 [进度 checklist](terraform-ambari-progress-checklist.md)。
 
 ## 4. 过程中发现并修复的问题
 
@@ -143,8 +145,8 @@ terraform destroy -auto-approve -var 'node_count=3'     # 清理容器与网络
 
 ## 6. 未覆盖（本期边界）
 
-- 服务集合固定为 ZOOKEEPER/HDFS/YARN/MAPREDUCE2/VICTORIAMETRICS；HIVE/HBASE/Ranger/Kerberos 需要数据库、元数据与证书，未覆盖。
+- 服务集合已扩展为 9 个（含 HBASE/HIVE/RANGER/TEZ）；Kerberos、Ranger 授权插件等 day-2 场景仍未覆盖。
 - VictoriaMetrics 为 single 模式；分布式模式（VMSTORAGE/VMINSERT/VMSELECT + VMAUTH）未覆盖。
 - HA 模式未做故障注入演练（kill active NN/RM 观察自动切换），只验证了 active/standby 状态与作业可跑。
 - 归档 Ansible 直接运行（3a）：变量契约（`group_vars`、`conf/platforms.yml`）尚未生成，见原理分析 5.4。
-- Kerberos / Ranger / 升级等 day-2 场景。
+- Kerberos / Ranger 授权插件 / 升级等 day-2 场景。
