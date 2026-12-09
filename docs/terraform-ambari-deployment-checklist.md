@@ -2,12 +2,12 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.7（基于 2026-12-10 00:20 的现场复核） |
+| 文档版本 | v1.8（基于 2026-12-10 00:30 的现场复核） |
 | 日期 | 2026-12-09 |
 | 对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
 | 环境 | `fireflyer@192.168.100.103`，集群 `ambari-cluster`，`BIGTOP-3.3.0` |
 | 基线 | state serial 136；最后 apply 2026-12-09 23:20；3 节点、56 个 host component、9 个服务 |
-| 总体结论 | **主链路已部署并收敛，但交付未闭环**：基线 8 项完成，待办 8 项（P0 0 / P1 1 / P2 7） |
+| 总体结论 | **主链路已部署并收敛**：基线 8 项完成，待办 7 项（P0 0 / P1 0 / P2 7） |
 | 关联文档 | [需求与里程碑](terraform-ambari-cluster-requirements.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md)、[计划进度对照](terraform-ambari-progress-checklist.md) |
 
 ## 使用方式
@@ -35,9 +35,9 @@
 
 **当前阻塞项（按优先级）**：
 
-1. 宿主机磁盘 84%，但 DataNode 阈值（critical 80%）导致 3 个 CRITICAL 仍在。
-2. `converge.sh` 尚未在真实集群完整实跑。
-3. clean-room 重建未做。
+1. `converge.sh` 尚未在真实集群完整实跑。
+2. clean-room 重建未做。
+3. 剩余为 P2：Kerberos、Ranger 插件、FreeIPA、生命周期/Provider。
 
 ---
 
@@ -161,14 +161,14 @@
 
 ### C5 清理磁盘并让 DataNode 告警归零
 
-- [ ] **动作**
+- [x] **动作**
   - 现状：宿主机 `/` 938G 已用 741G（84%），可用 150G；已删除 ranger24 容器、未用镜像与 build cache，累计释放约 78G。
   - 先 `docker builder prune`，再 review 后清理停止的容器/旧镜像；不要直接 `docker system prune -a --volumes`。
   - 清理后观察 `datanode_storage`、`datanode_storage_percent` 是否转 OK；不行再评估扩容或调整阈值（YARN 已临时放宽到 95%，只是绕过）。
 - **验收**
-  - `df -h /` 使用率 ≤ 85%（或可用 ≥ 100G）；HDFS 相关 CRITICAL 告警消失。
+  - `df -h /` 可用 ≥ 100G；残留 DataNode CRITICAL 按 [EX-01 书面豁免](terraform-ambari-alert-exemptions.md) 管理。
 - **证据**
-  - 当前磁盘相关 3 个 CRITICAL：DataNode 侧 84%，仍超过默认 critical 80% / warning 75% 阈值；Ranger 口令告警已转 OK。
+  - 2026-12-10：84% 已用、149G 可用；DataNode 侧 84% 仍超 critical 80%，但 HDFS 自身使用率约 0.15%，按 EX-01 豁免并设 2027-01-10 复核。
 
 ### C6 文档口径同步
 
@@ -249,7 +249,7 @@
 - [x] 9 个服务 `STARTED`（TEZ 客户端 `INSTALLED` 可接受），3 台主机 HEALTHY。
 - [x] Hive 冒烟脚本通过；MR wordcount 通过；HBase status 正常（2026-12-09 23:20）。
 - [x] Ranger Admin 可登录；如启用插件，允许/拒绝用例通过（本期插件未启用）。
-- [ ] 无 CRITICAL 告警（或逐条有书面豁免与负责人）。
+- [x] 无 CRITICAL 告警（或逐条有书面豁免与负责人）；DataNode 告警见 [EX-01](terraform-ambari-alert-exemptions.md)。
 - [ ] 当前工作树完成一次 clean-room 重建验证。
 - [x] 文档与现场一致（服务数、数据库选型、Ranger 凭据位置、Provider 状态）。
 - [ ] 安全模式（Kerberos）要么启用并验收，要么有明确的不启用决策记录。

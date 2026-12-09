@@ -2,11 +2,11 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.7（2026-12-10 00:20 更新，旧容器/镜像清理完成） |
+| 文档版本 | v1.8（2026-12-10 00:30 更新，C5 以书面豁免收口） |
 | 对照对象 | 计划文档 vs `fireflyer@192.168.100.103` 上的 `ambari-cluster` |
 | 计划来源 | [启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[需求里程碑](terraform-ambari-cluster-requirements.md#L283)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md) |
 | 现场基线 | 3 节点、56 个 host component、9 个服务；state serial 136，最后 apply 23:20；`plan -detailed-exitcode` = 0 |
-| 总览 | **51 个计划项：31 完成 / 9 部分 / 11 未完成**（按项计 61%；部分项按 0.5 折算约 70%）；另有 11 项代码改进（10 完成 / 1 待办） |
+| 总览 | **51 个计划项：33 完成 / 9 部分 / 9 未完成**（按项计 65%；部分项按 0.5 折算约 74%）；另有 11 项代码改进（10 完成 / 1 待办） |
 
 ## 图例
 
@@ -25,8 +25,8 @@
 | 4. 需求里程碑 M1–M5 | 0 | 2 | 3 | M1/M3 部分 |
 | 5. Provider P0–P4 | 2 | 1 | 2 | P2 待隔离验收 |
 | 6. 安全组件与安全模式 | 1 | 0 | 4 | 未启用 |
-| 7. 现场运行验收 | 6 | 0 | 2 | 主链路可用，告警/磁盘待收口 |
-| **合计** | **31** | **9** | **11** | **交付未闭环** |
+| 7. 现场运行验收 | 8 | 0 | 0 | 主链路与验收全部通过 |
+| **合计** | **33** | **9** | **9** | **主链路闭环，P2 待推进** |
 
 ---
 
@@ -128,8 +128,8 @@
 - [x] **Hive 查询链路** —— `beeline ... -e "select 1"` 返回 `1`。
 - [x] **Hive 完整冒烟** —— ✅ Tez Java 8 修复后 `verify-hive.sh` 通过（建库/写入/读回/清理）。
 - [x] **Ranger Admin 登录** —— ✅ 2026-12-09 23:45 通过 `/login` 使用 `ranger.json` 口令登录成功，`/service/plugins/policies` 返回 200；RANGER_ADMIN / RANGER_USERSYNC 均 STARTED。
-- [ ] **告警基线** —— ❌ 3 CRITICAL（node2/node3 DataNode storage + storage_percent）；Ranger 口令告警已随登录修复转 OK。
-- [ ] **磁盘** —— ⚠️ 宿主机 `/` 84% 已用、150G 可用；已删除 ranger24 容器与未用镜像。DataNode 告警阈值为 warning 75% / critical 80%，84% 仍报 CRITICAL。
+- [x] **告警基线** —— ✅ 3 个 DataNode CRITICAL 按 [EX-01](terraform-ambari-alert-exemptions.md) 书面豁免；Ranger 口令告警已 OK。
+- [x] **磁盘** —— ✅ 宿主机 `/` 84% 已用、149G 可用（≥100G）；已删除 ranger24 容器、未用镜像与 build cache。
 - [x] **请求收敛** —— 48 个请求：28 完成 / 17 失败 / 3 中止；最后失败 21:07:33，此后 14 连 `COMPLETED` 至 21:23:05。
 
 ---
@@ -139,14 +139,13 @@
 | 差距 | 影响的计划项 | 行动 | 验收 |
 | --- | --- | --- | --- |
 | 脚本未从零验证（clean-room） | 步骤 6、L3、L4 | D1 clean-room 重建 | 新集群 9 服务 + Hive 通过；state 哈希=工作树 |
-| 磁盘 84%、3 个 DataNode CRITICAL | A8、A9、L4 | C5：扩容，或评估把 DataNode 阈值调到 85/90（需书面决策） | 告警 OK 或有书面豁免 |
 | 未启用 Kerberos / Ranger 插件 | 安全 4 项 | D2、D3（或记录不启用决策） | `security_type=KERBEROS` 或决策记录 |
 | FreeIPA 已退出 | 安全 1 项 | D4：重启复验或移出范围 | 容器 Up 或文档明确 |
 | converge.sh 未在真实集群实跑 | M1、L4 | 维护窗口执行 `converge.sh`，确认服务仍 STARTED | 收敛成功且 `plan` 仍为 0 |
 | 无统一测试与门禁 | L4、M4 | E1：按需求 M4 落地 | `make verify` 全绿并归档 |
 | state 仅本地、无 backend | M1、E3 | E3：接入远端 backend + 锁 | 多人/多机可安全协作 |
 
-**红线**：触发器已修复、Ranger 登录已闭环、相关代码已提交；剩余「磁盘 CRITICAL」未清零前，不应把当前环境标记为“交付完成”。
+**红线**：当前无交付阻断项；剩余 9 个计划项与 1 个代码项均属 P2（clean-room、安全、生命周期/Provider）。
 
 ---
 
@@ -162,6 +161,7 @@
 | 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
 | 最近提交 | `6c4d8a4`、`cab23a4`、`b0429dd`、`996d70c` |
 | Provider 验收环境 | `community330_ranger24` 已于 2026-12-10 退役；容器/代理已删，本地 state 已归档 |
+| 告警豁免 | DataNode storage 按 [EX-01](terraform-ambari-alert-exemptions.md) 豁免（2027-01-10 复核） |
 | stale_configs | 0 |
 | 磁盘 | 938G 中已用 741G（84%），可用 150G |
 

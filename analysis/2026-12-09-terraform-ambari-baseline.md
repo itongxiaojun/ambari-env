@@ -38,7 +38,7 @@
 | --- | --- |
 | Ambari 请求 | 66：44 COMPLETED / 19 FAILED / 3 ABORTED |
 | 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
-| CRITICAL | DataNode 侧 84%（150G 可用），仍超过默认 critical 80% / warning 75% 阈值 |
+| CRITICAL | DataNode 侧 84%（149G 可用），超默认 critical 80% / warning 75%；按 EX-01 豁免 |
 | WARNING | VMAGENT / VICTORIAMETRICS_SERVER 版本 `UNKNOWN` |
 | UNKNOWN | 3 台 `ambari_agent_disk_usage`（缺 `cluster-env` 键，噪声） |
 
@@ -56,7 +56,7 @@
 
 ## 7. 未闭环
 
-- 磁盘 84%（150G 可用），DataNode 阈值 80% 导致 3 个 CRITICAL 仍未清除。
+- 磁盘 84%（149G 可用）；DataNode 阈值 80% 导致 3 个 CRITICAL 仍存在，按 [EX-01](../docs/terraform-ambari-alert-exemptions.md) 书面豁免（2027-01-10 复核）。
 - 相关代码/文档已提交 `6c4d8a4`；`converge.sh` 未在真实集群完整实跑；clean-room 重建未做。
 - Kerberos、Ranger 授权插件、FreeIPA（容器 `Exited (137)`）未处理。
 
