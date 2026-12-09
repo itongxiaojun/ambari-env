@@ -183,5 +183,5 @@
 2. **Q2 执行方式**：3a（运行时用仓库内 Ansible，推荐）还是 3b（等价脚本）？
 3. **Q3 变量契约**：`platforms.yml`/`group_vars` 由 Terraform 生成（本期手写最小集合），还是把渲染器一并提炼（工作量显著增加）？
 4. **Q4 边界**：本期只到"Ambari Server + 全部 Agent 注册"，还是要继续 `apply_blueprint` 把 Hadoop 服务也部署起来？
-   - 已决：继续。默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS`（single 模式，含每节点 `VMAGENT`）；HIVE/HBASE/Ranger/Kerberos 需数据库/证书等额外配置，留待后续。
+   - 已决：继续。默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS`（single 模式）、`HBASE`；`HIVE`/`RANGER` 受栈约束（`hive_database` 不可覆盖 → 必须由 Ambari 托管 `MYSQL_SERVER`），见验证记录 3.1 节，留待后续；Kerberos 需证书体系，未纳入。
 5. **Q5 组件输入**：`components` 是"预装 RPM 包"，还是"待部署服务清单"（或两者都支持）？

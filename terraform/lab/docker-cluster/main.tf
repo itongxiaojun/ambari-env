@@ -19,6 +19,7 @@ locals {
     "28070:50070", # HDFS NameNode UI
     "28098:19888", # MapReduce JobHistory UI
     "28428:8428",  # VictoriaMetrics
+    "28016:16010", # HBase Master UI
   ]
 
   nodes = [for index in range(var.node_count) : {
@@ -35,6 +36,7 @@ locals {
     "scripts/ambari-server.sh",
     "scripts/ambari-agent.sh",
     "scripts/ambari-cluster.py",
+    "scripts/mariadb-setup.sh",
   ]
   script_hash = sha256(join("", [for file in local.scripts : filesha256("${path.module}/${file}")]))
 }
@@ -139,6 +141,9 @@ output "endpoints" {
     hdfs            = "http://<docker-host>:28070"
     jobhistory      = "http://<docker-host>:28098"
     victoriametrics = "http://<docker-host>:28428"
+    hbase           = "http://<docker-host>:28016"
+    hive            = "thrift://<docker-host>:28010（HiveServer2）"
+    ranger          = "http://<docker-host>:28060"
   }
 }
 

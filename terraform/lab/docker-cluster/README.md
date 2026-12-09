@@ -28,6 +28,7 @@
 | HDFS NameNode | `http://<docker-host>:28070` |
 | MapReduce JobHistory | `http://<docker-host>:28098` |
 | VictoriaMetrics | `http://<docker-host>:28428`（`/health`、`/vmui`） |
+| HBase Master | `http://<docker-host>:28016` |
 
 ## 执行
 
@@ -115,7 +116,7 @@ HA 模式下 YARN 有两个 ResourceManager，`8088` 分别映射到宿主 `2808
 
 ## 服务部署
 
-默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS` 五个服务（master 组 1 台、worker 组 N-1 台，ZK 与 VMAGENT 全节点），组件与配置使用 BIGTOP-3.3.0 栈默认值；安装包由 Ambari 从已注册的 Nexus 仓库版本下发。
+默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS`、`HBASE` 六个服务（master 组 1 台、worker 组 N-1 台，ZK 与 VMAGENT 全节点），组件与配置使用 BIGTOP-3.3.0 栈默认值；安装包由 Ambari 从已注册的 Nexus 仓库版本下发。
 
 VictoriaMetrics 走栈默认的 **single 模式**：`VICTORIAMETRICS_SERVER`（全功能单机进程）在 master，`VMAGENT` 在全部节点做抓取；分布式模式的 `VMSTORAGE/VMINSERT/VMSELECT` 在 single 模式下不允许出现。
 
@@ -141,6 +142,29 @@ docker exec ambari-cluster-node1 bash -c '
 ```
 
 实测输出：`bigtop 2 / hadoop 2 / hello 4 / world 1 / yarn 2`，作业 `job_…_0001` 状态 `FINISHED/SUCCEEDED`。
+
+## 服务说明
+
+| 服务 | 组件 | 备注 |
+| --- | --- | --- |
+| HBASE | `HBASE_MASTER`（master）+ `HBASE_REGIONSERVER`（worker） | `hbase.rootdir` 指向 HDFS（HA 时用 nameservice） |
+
+
+## Hive / Ranger 的限制（未启用）
+
+尝试把 HIVE、RANGER 加入蓝图时被 Ambari 的拓扑校验拦住，原因不是我们的配置，而是栈的约束：
+
+```text
+400 Topology validation failed: Component [MYSQL_SERVER] must explicitly be set
+in the blueprint when hive database is configured with the current settings.
+HIVE service validation failed.
+```
+
+- `hive-env/hive_database` 在栈里是 `overridable=false`（默认 `New MySQL Database`），蓝图无法改成「使用已有 MySQL」；因此 Ambari 要求蓝图里必须有 `MYSQL_SERVER` 组件，由它托管 MySQL 并自动建 `hive` 库。
+- 但 `MYSQL_SERVER` 的 root 凭据由 Ambari 内部生成、不暴露成可注入配置，Ranger 的 `db_root_user/db_root_password` 拿不到；同时它与自建 MariaDB 会争 3306。
+- 可行的两条路：① 走 `MYSQL_SERVER`（Hive 用它，Ranger 复用同实例，需要额外改 Ranger 的 DB 初始化方式）；② 修改栈定义（放开 `hive_database` 的 `overridable`）后复用外部 MySQL——本目录已带 `scripts/mariadb-setup.sh`（装库 + 建 `dba/hive/rangeradmin`），但 Ambari 校验仍按栈默认值判断，需要更彻底的栈定制或自定义服务。
+
+HBase 没有这个问题（只依赖 HDFS + ZooKeeper），已默认部署。
 
 ## 已知边界
 

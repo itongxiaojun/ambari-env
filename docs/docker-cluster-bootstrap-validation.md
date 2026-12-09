@@ -28,6 +28,7 @@
 | A14 | HA 状态 | 通过：`nn1=standby / nn2=active`、`rm1=standby / rm2=active`、`fs.defaultFS=hdfs://bigtopcluster` |
 | A15 | HA 下跑作业 | 通过：`wordcount` 在 HA 集群 `FINISHED/SUCCEEDED` |
 | A16 | HA 模式幂等 | 通过：`terraform plan -detailed-exitcode -var ha_enabled=true` → 0 |
+| A17 | HBase | 通过：`HBASE_MASTER 1/1`、`HBASE_REGIONSERVER 2/2` STARTED；`hbase shell status` = 1 active master / 2 servers |
 
 ## 2. 关键证据
 
@@ -91,6 +92,20 @@ server.jdbc.postgres.schema=ambari
 | 旧方式（`ambari-community up --nodes 3`）参考值 | 11 分 36 秒 |
 | 整机重建（`destroy` + `apply`，含 4 个服务部署） | 约 15–17 分钟 |
 | 二次 `plan` | 无变更 |
+
+## 3.1 未启用：Hive / Ranger
+
+把 HIVE、RANGER 加入蓝图时被 Ambari 拓扑校验拒绝：
+
+```text
+400 Topology validation failed: Component [MYSQL_SERVER] must explicitly be set
+in the blueprint when hive database is configured with the current settings.
+HIVE service validation failed.
+```
+
+根因是栈约束而不是配置遗漏：`hive-env/hive_database` 在 BIGTOP 栈里是 `overridable=false`（默认 `New MySQL Database`），蓝图无法改成「已有 MySQL」，于是 Ambari 要求蓝图必须包含 `MYSQL_SERVER` 组件；而该组件的 root 凭据由 Ambari 内部生成、不可注入，Ranger 的 `db_root_user/db_root_password` 也就拿不到（且会与自建 MariaDB 抢 3306）。
+
+备选路径（未实施）：① 接受 `MYSQL_SERVER` 托管 MySQL，Hive 用它，Ranger 复用同实例（需改 Ranger 建库方式）；② 深度定制栈定义后复用外部 MySQL。HBase 不受影响（只依赖 HDFS + ZooKeeper），已纳入默认部署。
 
 ## 4. 过程中发现并修复的问题
 

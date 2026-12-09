@@ -126,6 +126,11 @@ prepare_nodes() {
   done
 }
 
+setup_databases() {
+  log "准备 MariaDB（Hive 元数据库 / Ranger Admin 库）"
+  run_in_node "$(container_name 1)" scripts/mariadb-setup.sh
+}
+
 install_server() {
   log "安装并启动 Ambari Server（$(container_name 1)）"
   run_in_node "$(container_name 1)" scripts/ambari-server.sh "$db_password"

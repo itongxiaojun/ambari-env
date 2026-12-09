@@ -24,18 +24,26 @@ USER, PASSWORD = "admin", "admin"
 NAMESERVICE = "bigtopcluster"
 
 # 所有节点都有的客户端与 VictoriaMetrics agent
-COMMON = ["VMAGENT", "ZOOKEEPER_SERVER", "ZOOKEEPER_CLIENT", "HDFS_CLIENT", "YARN_CLIENT", "MAPREDUCE2_CLIENT"]
+COMMON = ["VMAGENT", "ZOOKEEPER_SERVER", "ZOOKEEPER_CLIENT", "HDFS_CLIENT", "YARN_CLIENT", "MAPREDUCE2_CLIENT",
+          "HBASE_CLIENT"]
+
+# HBase 走栈默认（HDFS + ZK），不需要额外数据库。
+# Hive/Ranger 暂未启用：本栈把 hive-env/hive_database 标成 overridable=false，
+# Ambari 会强制要求在蓝图里放 MYSQL_SERVER 组件，Ranger 又需要该 MySQL 的 root 凭据
+# （由 Ambari 内部生成，无法从蓝图注入），见 README「Hive/Ranger 的限制」。
+SERVICE_MASTER = ["HBASE_MASTER"]
+SERVICE_WORKER = ["HBASE_REGIONSERVER"]
 
 # 标准拓扑：1 NameNode + 1 SecondaryNameNode + 1 ResourceManager（master），worker 跑 DataNode/NodeManager
 STANDARD_MASTER = ["VICTORIAMETRICS_SERVER", "NAMENODE", "SECONDARY_NAMENODE", "RESOURCEMANAGER",
-                   "APP_TIMELINE_SERVER", "HISTORYSERVER"]
-STANDARD_WORKER = ["DATANODE", "NODEMANAGER"]
+                   "APP_TIMELINE_SERVER", "HISTORYSERVER"] + SERVICE_MASTER
+STANDARD_WORKER = ["DATANODE", "NODEMANAGER"] + SERVICE_WORKER
 
 # HA 拓扑：2 NameNode + 2 ZKFC（与 NN 同机）+ 3 JournalNode + 2 ResourceManager，不用 SecondaryNameNode
 HA_MASTER = ["VICTORIAMETRICS_SERVER", "NAMENODE", "ZKFC", "JOURNALNODE", "RESOURCEMANAGER",
-             "APP_TIMELINE_SERVER", "HISTORYSERVER"]
-HA_SECONDARY = ["NAMENODE", "ZKFC", "JOURNALNODE", "RESOURCEMANAGER", "DATANODE", "NODEMANAGER"]
-HA_WORKER = ["JOURNALNODE", "DATANODE", "NODEMANAGER"]
+             "APP_TIMELINE_SERVER", "HISTORYSERVER"] + SERVICE_MASTER
+HA_SECONDARY = ["NAMENODE", "ZKFC", "JOURNALNODE", "RESOURCEMANAGER", "DATANODE", "NODEMANAGER"] + SERVICE_WORKER
+HA_WORKER = ["JOURNALNODE", "DATANODE", "NODEMANAGER"] + SERVICE_WORKER
 
 
 def log(message):
@@ -54,6 +62,19 @@ def call(method, path, body=None, timeout=120):
             return response.status, (json.loads(payload) if payload else {})
     except urllib.error.HTTPError as error:
         return error.code, error.read().decode()
+
+
+def hbase_configs(host):
+    """HBase 使用 HDFS（HA 时走 nameservice）与 ZooKeeper。"""
+    return [
+        {
+            "hbase-site": {
+                "hbase.rootdir": f"hdfs://{'bigtopcluster' if HA else host + ':8020'}/hbase",
+                "hbase.zookeeper.quorum": zk_quorum(),
+                "hbase.cluster.distributed": "true",
+            }
+        }
+    ]
 
 
 def zk_quorum():
