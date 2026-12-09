@@ -1,0 +1,313 @@
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+- name: Verify Ambari Agent registration
+  run_once: true
+  delegate_to: "{{ groups['ambari-server'][0] }}"
+  when: wait | bool
+  block:
+    - name: Build the Ambari API base URL for post-install verification
+      ansible.builtin.set_fact:
+        post_install_ambari_api_base_url: >-
+          {{ ambari_api_protocol }}://{{ ambari_server_host }}:{{ ambari_server_port }}/api/v1
+        post_install_expected_agent_count: "{{ groups['hadoop-cluster'] | length }}"
+        post_install_verification_retries_effective: >-
+          {{ post_install_verification_retries | default(30) | int }}
+        post_install_verification_delay_effective: >-
+          {{ post_install_verification_delay | default(5) | int }}
+
+    - name: Require valid post-install verification bounds
+      ansible.builtin.assert:
+        that:
+          - post_install_expected_agent_count | int > 0
+          - post_install_verification_retries_effective | int > 0
+          - post_install_verification_delay_effective | int >= 0
+        fail_msg: >-
+          Post-install verification requires at least one expected Agent, a
+          positive retry count, and a non-negative delay.
+
+    - name: Wait for every expected Ambari Agent to become healthy
+      ansible.builtin.uri:
+        url: >-
+          {{ post_install_ambari_api_base_url }}/hosts?fields=Hosts/host_name,Hosts/host_status
+        method: GET
+        force_basic_auth: true
+        user: "{{ ambari_options.ambari_admin_user }}"
+        password: "{{ ambari_options.ambari_admin_password }}"
+        headers: '{"X-Requested-By":"ambari"}'
+        status_code: 200
+        return_content: true
+        validate_certs: "{{ ambari_api_validate_certs | bool }}"
+      register: post_install_ambari_agents_response
+      until: >-
+        post_install_ambari_agents_response.status | default(0) == 200 and
+        (post_install_ambari_agents_response.content | default('{"items": []}', true)
+          | from_json)['items'] | default([]) | length ==
+            post_install_expected_agent_count | int and
+        (post_install_ambari_agents_response.content | default('{"items": []}', true)
+          | from_json)['items'] | default([])
+          | selectattr('Hosts.host_status', 'equalto', 'HEALTHY') | list | length ==
+            post_install_expected_agent_count | int and
+        (post_install_ambari_agents_response.content | default('{"items": []}', true)
+          | from_json)['items'] | default([])
+          | map(attribute='Hosts.host_name') | list
+          | difference(groups['hadoop-cluster']) | length == 0
+      retries: "{{ post_install_verification_retries_effective }}"
+      delay: "{{ post_install_verification_delay_effective }}"
+      no_log: true
+
+    - name: Parse the healthy Ambari Agent response
+      ansible.builtin.set_fact:
+        post_install_ambari_agents: >-
+          {{ post_install_ambari_agents_response.content | from_json }}
+      no_log: true
+
+    - name: Require exactly the expected healthy Ambari Agents
+      ansible.builtin.assert:
+        that:
+          - post_install_ambari_agents['items'] | length == post_install_expected_agent_count | int
+        fail_msg: >-
+          Ambari did not report exactly {{ post_install_expected_agent_count }}
+          expected healthy Agents.
+
+- name: Verify the deployed ZooKeeper cluster
+  run_once: true
+  delegate_to: "{{ groups['ambari-server'][0] }}"
+  when:
+    - wait | bool
+    - "'zookeeper' in components_to_install"
+  block:
+    - name: Set the expected ZooKeeper server count
+      ansible.builtin.set_fact:
+        post_install_expected_zookeeper_count: "{{ zookeeper_hosts | length }}"
+
+    - name: Require at least one expected ZooKeeper server
+      ansible.builtin.assert:
+        that:
+          - post_install_expected_zookeeper_count | int > 0
+        fail_msg: >-
+          ZooKeeper post-install verification requires at least one expected
+          ZooKeeper server.
+
+    - name: Wait for every expected ZooKeeper server to be started
+      ansible.builtin.uri:
+        url: >-
+          {{ post_install_ambari_api_base_url }}/clusters/{{ cluster_name }}/host_components?HostRoles/component_name=ZOOKEEPER_SERVER&fields=HostRoles/host_name,HostRoles/state
+        method: GET
+        force_basic_auth: true
+        user: "{{ ambari_options.ambari_admin_user }}"
+        password: "{{ ambari_options.ambari_admin_password }}"
+        headers: '{"X-Requested-By":"ambari"}'
+        status_code: 200
+        return_content: true
+        validate_certs: "{{ ambari_api_validate_certs | bool }}"
+      register: post_install_zookeeper_components_response
+      until: >-
+        post_install_zookeeper_components_response.status | default(0) == 200 and
+        (post_install_zookeeper_components_response.content
+          | default('{"items": []}', true) | from_json)['items']
+          | default([]) | length == post_install_expected_zookeeper_count | int and
+        (post_install_zookeeper_components_response.content
+          | default('{"items": []}', true) | from_json)['items']
+          | default([])
+          | selectattr('HostRoles.state', 'equalto', 'STARTED') | list | length ==
+            post_install_expected_zookeeper_count | int and
+        (post_install_zookeeper_components_response.content
+          | default('{"items": []}', true) | from_json)['items']
+          | default([]) | map(attribute='HostRoles.host_name') | list
+          | difference(zookeeper_hosts) | length == 0
+      retries: "{{ post_install_verification_retries_effective }}"
+      delay: "{{ post_install_verification_delay_effective }}"
+      no_log: true
+
+    - name: Parse the started ZooKeeper server response
+      ansible.builtin.set_fact:
+        post_install_zookeeper_components: >-
+          {{ post_install_zookeeper_components_response.content | from_json }}
+      no_log: true
+
+    - name: Require exactly the expected started ZooKeeper servers
+      ansible.builtin.assert:
+        that:
+          - post_install_zookeeper_components['items'] | length == post_install_expected_zookeeper_count | int
+        fail_msg: >-
+          Ambari did not report exactly {{ post_install_expected_zookeeper_count }}
+          expected STARTED ZooKeeper servers.
+
+    - name: Read the desired ZooKeeper configuration tag
+      ansible.builtin.uri:
+        url: >-
+          {{ post_install_ambari_api_base_url }}/clusters/{{ cluster_name }}?fields=Clusters/desired_configs/zoo.cfg
+        method: GET
+        force_basic_auth: true
+        user: "{{ ambari_options.ambari_admin_user }}"
+        password: "{{ ambari_options.ambari_admin_password }}"
+        headers: '{"X-Requested-By":"ambari"}'
+        status_code: 200
+        return_content: true
+        validate_certs: "{{ ambari_api_validate_certs | bool }}"
+      register: post_install_zookeeper_desired_config_response
+      until: >-
+        post_install_zookeeper_desired_config_response.status | default(0) == 200
+      retries: "{{ post_install_verification_retries_effective }}"
+      delay: "{{ post_install_verification_delay_effective }}"
+      no_log: true
+
+    - name: Parse the desired ZooKeeper configuration response
+      ansible.builtin.set_fact:
+        post_install_zookeeper_desired_config: >-
+          {{ post_install_zookeeper_desired_config_response.content | from_json }}
+      no_log: true
+
+    - name: Require a desired ZooKeeper configuration tag
+      ansible.builtin.assert:
+        that:
+          - >-
+            post_install_zookeeper_desired_config.Clusters.desired_configs['zoo.cfg'].tag
+              | default('') | length > 0
+        fail_msg: >-
+          Ambari did not return an active zoo.cfg configuration tag.
+
+    - name: Read the active ZooKeeper configuration
+      ansible.builtin.command:
+        argv:
+          - curl
+          - --fail
+          - --silent
+          - --show-error
+          - --config
+          - '-'
+          - --header
+          - 'X-Requested-By: ambari'
+          - >-
+            {{ post_install_ambari_api_base_url }}/clusters/{{ cluster_name }}/configurations?type=zoo.cfg&tag={{ post_install_zookeeper_desired_config.Clusters.desired_configs['zoo.cfg'].tag | urlencode }}&fields=properties
+        stdin: >-
+          user = "{{ ambari_options.ambari_admin_user }}:{{ ambari_options.ambari_admin_password }}"
+      register: post_install_zookeeper_config_response
+      until: >-
+        post_install_zookeeper_config_response.rc | default(1) == 0
+      retries: "{{ post_install_verification_retries_effective }}"
+      delay: "{{ post_install_verification_delay_effective }}"
+      changed_when: false
+      no_log: true
+
+    - name: Parse the active ZooKeeper configuration response
+      ansible.builtin.set_fact:
+        post_install_zookeeper_config: >-
+          {{ post_install_zookeeper_config_response.stdout | from_json }}
+      no_log: true
+
+    - name: Require an enabled ZooKeeper AdminServer with a valid port
+      ansible.builtin.assert:
+        that:
+          - >-
+            post_install_zookeeper_config['items'] | default([]) | length == 1
+          - >-
+            post_install_zookeeper_config['items'][0].properties['admin.enableServer']
+              | default('true') | string | lower == 'true'
+          - >-
+            post_install_zookeeper_config['items'][0].properties['admin.serverPort']
+              | int > 0
+          - >-
+            post_install_zookeeper_config['items'][0].properties['admin.serverPort']
+              | int <= 65535
+        fail_msg: >-
+          ZooKeeper AdminServer must be enabled with a valid port so quorum
+          state can be verified after deployment.
+
+    - name: Select the ZooKeeper AdminServer port
+      ansible.builtin.set_fact:
+        post_install_zookeeper_admin_port: >-
+          {{ post_install_zookeeper_config['items'][0].properties['admin.serverPort'] | int }}
+        post_install_zookeeper_client_path: >-
+          /usr/bigtop/{{ stack_version }}/usr/bin/zookeeper-client
+
+    - name: Inspect the versioned ZooKeeper client executable
+      ansible.builtin.stat:
+        path: "{{ post_install_zookeeper_client_path }}"
+      register: post_install_zookeeper_client
+
+    - name: Require the versioned ZooKeeper client executable
+      ansible.builtin.assert:
+        that:
+          - post_install_zookeeper_client.stat.exists
+          - post_install_zookeeper_client.stat.isreg
+          - post_install_zookeeper_client.stat.executable
+        fail_msg: >-
+          Expected an executable ZooKeeper client at
+          {{ post_install_zookeeper_client_path }} for stack {{ stack_version }}.
+
+    - name: Wait for every ZooKeeper server to report quorum state
+      ansible.builtin.uri:
+        url: "http://{{ item }}:{{ post_install_zookeeper_admin_port }}/commands/monitor"
+        method: GET
+        status_code: 200
+        return_content: true
+        timeout: 5
+      loop: "{{ zookeeper_hosts }}"
+      loop_control:
+        label: "{{ item }}"
+      register: post_install_zookeeper_monitor_responses
+      until: >-
+        post_install_zookeeper_monitor_responses.status | default(0) == 200 and
+        (post_install_zookeeper_monitor_responses.content | from_json)['server_state']
+          | default('') in ['leader', 'follower']
+      retries: "{{ post_install_verification_retries_effective }}"
+      delay: "{{ post_install_verification_delay_effective }}"
+
+    - name: Parse the ZooKeeper monitor responses
+      ansible.builtin.set_fact:
+        post_install_zookeeper_monitors: >-
+          {{ post_install_zookeeper_monitor_responses.results
+             | map(attribute='content') | map('from_json') | list }}
+
+    - name: Require exactly one ZooKeeper leader and remaining followers
+      ansible.builtin.assert:
+        that:
+          - >-
+            post_install_zookeeper_monitors | length ==
+              post_install_expected_zookeeper_count | int
+          - >-
+            post_install_zookeeper_monitors
+              | selectattr('server_state', 'equalto', 'leader')
+              | list | length == 1
+          - >-
+            post_install_zookeeper_monitors
+              | selectattr('server_state', 'equalto', 'follower')
+              | list | length == post_install_expected_zookeeper_count | int - 1
+        fail_msg: >-
+          ZooKeeper quorum verification did not find exactly one leader and
+          the expected number of followers.
+
+    - name: Read the ZooKeeper root znode through the quorum
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          printf 'get -s /\nquit\n' | timeout 30 {{ post_install_zookeeper_client_path | quote }} -server {{ zookeeper_hosts | map('regex_replace', '$', ':2181') | join(',') }}
+        executable: /bin/bash
+      register: post_install_zookeeper_root_read
+      changed_when: false
+      until: >-
+        post_install_zookeeper_root_read.rc | default(1) == 0 and
+        'SyncConnected' in
+          ((post_install_zookeeper_root_read.stdout | default('')) ~
+           (post_install_zookeeper_root_read.stderr | default(''))) and
+        'numChildren =' in post_install_zookeeper_root_read.stdout | default('')
+      retries: "{{ post_install_verification_retries_effective }}"
+      delay: "{{ post_install_verification_delay_effective }}"

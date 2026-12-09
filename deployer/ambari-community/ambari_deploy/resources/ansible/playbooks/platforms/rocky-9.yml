@@ -1,0 +1,72 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements. See the NOTICE file distributed with this
+# work for additional information regarding copyright ownership. The ASF
+# licenses this file to You under the Apache License, Version 2.0.
+
+---
+packages:
+- openssh-clients
+- unzip
+- tar
+- wget
+- openssl
+- chrony
+- libtirpc-devel
+- python3-libselinux
+- psmisc
+- java-1.8.0-openjdk-devel
+- java-17-openjdk-devel
+- python3-devel
+- python3-libs
+- which
+- cyrus-sasl-devel
+- cyrus-sasl-gssapi
+- cyrus-sasl-plain
+chrony_path: /etc/
+chrony_service: chronyd
+postgres_packages:
+- postgresql-server
+- postgresql-libs
+- postgresql
+- policycoreutils-python-utils
+- python3-psycopg2
+postgres_service_name: postgresql
+postgres_initdb_command: /usr/bin/postgresql-setup initdb
+postgres_data_directory: /var/lib/pgsql/data
+postgres_config_file: '{{ postgres_data_directory }}/postgresql.conf'
+postgres_hba_file: '{{ postgres_data_directory }}/pg_hba.conf'
+mysql_packages:
+- mysql-server
+- policycoreutils-python-utils
+- python3-PyMySQL
+ambari_server_packages:
+- ambari-server
+- java-17-openjdk-devel
+jdbc_packages:
+  postgres:
+  - postgresql-jdbc
+  mysql:
+  - mariadb-java-client
+jdbc_locations:
+  postgres:
+  - /usr/share/java/postgresql-jdbc.jar
+  - /usr/lib/java/postgresql-jdbc.jar
+  mysql:
+  - /usr/lib/java/mariadb-java-client.jar
+  - /usr/share/java/mariadb-java-client.jar
+repo_os_family: centos9
+baseurl_os_family: redhat9
+repo_name: bigtop
+os_family: redhat9
+kerberos_client_package: krb5-workstation
+kdc_packages:
+- krb5-server
+- krb5-libs
+- krb5-workstation
+kdc_service_name: krb5kdc
+kadmin_service_name: kadmin
+kdc_init_command: kdb5_util
+kadmin_command: kadmin.local
+kdc_config_file: /var/kerberos/krb5kdc/kdc.conf
+kdc_acl_file: /var/kerberos/krb5kdc/kadm5.acl
+kdc_database_file: /var/kerberos/krb5kdc/principal

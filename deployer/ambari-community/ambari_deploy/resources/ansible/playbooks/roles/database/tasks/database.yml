@@ -1,0 +1,158 @@
+---
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+- name: Configure PostgreSQL
+  when: database == "postgres"
+  block:
+    - name: Initiate postgres
+      become: true
+      ansible.builtin.command: "{{ postgres_initdb_command }}"
+      args:
+        creates: "{{ postgres_hba_file }}"
+
+    - name: Configure postgres to listen on all interfaces
+      ansible.builtin.lineinfile:
+        path: "{{ postgres_config_file }}"
+        line: "listen_addresses = '*'"
+        regexp: "^#?listen_addresses\\s+="
+        state: present
+      notify: Restart postgres
+
+    - name: Set postgres max_connections
+      ansible.builtin.lineinfile:
+        path: "{{ postgres_config_file }}"
+        line: "max_connections = {{ postgres_max_connections }}"
+        regexp: "^#?max_connections\\s+="
+        state: present
+      notify: Restart postgres
+
+    - name: Allow the configured PostgreSQL port in SELinux
+      community.general.seport:
+        ports: "{{ postgres_port }}"
+        proto: tcp
+        setype: postgresql_port_t
+        state: present
+      when:
+        - ansible_os_family | lower == "redhat"
+        - ansible_selinux.status | default("disabled") == "enabled"
+
+    - name: Configure the PostgreSQL listener port
+      ansible.builtin.lineinfile:
+        path: "{{ postgres_config_file }}"
+        line: "port = {{ postgres_port }}"
+        regexp: "^#?port\\s+="
+        state: present
+      notify: Restart postgres
+
+    - name: Configure local PostgreSQL password authentication
+      ansible.builtin.lineinfile:
+        path: "{{ postgres_hba_file }}"
+        line: "host all all 127.0.0.1/32 md5"
+        regexp: "^host\\s+all\\s+all\\s+127.0.0.1/32\\s+.*"
+        insertbefore: EOF
+        state: present
+      notify: Restart postgres
+
+- name: Allow the configured MySQL port in SELinux
+  community.general.seport:
+    ports: "{{ mysql_port }}"
+    proto: tcp
+    setype: mysqld_port_t
+    state: present
+  when:
+    - database == "mysql"
+    - ansible_os_family | lower == "redhat"
+    - ansible_selinux.status | default("disabled") == "enabled"
+
+- name: Configure the MySQL listener port
+  community.general.ini_file:
+    path: "{{ mysql_config_file }}"
+    section: mysqld
+    option: port
+    value: "{{ mysql_port }}"
+    no_extra_spaces: true
+    create: false
+  when: database == "mysql"
+  notify: Restart mysql
+
+- name: Configure the MySQL listener address
+  community.general.ini_file:
+    path: "{{ mysql_config_file }}"
+    section: mysqld
+    option: bind-address
+    value: "{{ mysql_bind_address }}"
+    no_extra_spaces: true
+    create: false
+  when: database == "mysql"
+  notify: Restart mysql
+
+- name: Make sure the "{{ database }}" service is started
+  ansible.builtin.service:
+    name: "{{ hostvars[inventory_hostname][database + '_service_name'] }}"
+    state: started
+
+- name: Make sure the "{{ database }}" service is enabled
+  ansible.builtin.service:
+    name: "{{ hostvars[inventory_hostname][database + '_service_name'] }}"
+    enabled: true
+
+- name: Apply pending database configuration changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Wait for the configured database listener
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: "{{ postgres_port if database == 'postgres' else mysql_port }}"
+    state: started
+    timeout: 60
+
+- name: Configure MySQL accounts
+  ansible.builtin.include_tasks: mysql-setup.yml
+  when: database == "mysql"
+
+- name: Prepare the ambari database
+  ansible.builtin.include_tasks: "{{ database }}_play.yml"
+  vars:
+    db_name: "{{ database_options.ambari_db_name }}"
+    db_username: "{{ database_options.ambari_db_username }}"
+    db_password: "{{ database_options.ambari_db_password }}"
+
+- name: Prepare the hive database
+  ansible.builtin.include_tasks: "{{ database }}_play.yml"
+  when: "'hive' in components_to_install"
+  vars:
+    db_name: "{{ database_options.hive_db_name }}"
+    db_username: "{{ database_options.hive_db_username }}"
+    db_password: "{{ database_options.hive_db_password }}"
+
+- name: Prepare the ranger database
+  ansible.builtin.include_tasks: "{{ database }}_play.yml"
+  when: "'ranger' in components_to_install"
+  vars:
+    db_name: "{{ database_options.rangeradmin_db_name }}"
+    db_username: "{{ database_options.rangeradmin_db_username }}"
+    db_password: "{{ database_options.rangeradmin_db_password }}"
+
+- name: Prepare the rangerkms database
+  ansible.builtin.include_tasks: "{{ database }}_play.yml"
+  when: "'ranger_kms' in components_to_install"
+  vars:
+    db_name: "{{ database_options.rangerkms_db_name }}"
+    db_username: "{{ database_options.rangerkms_db_username }}"
+    db_password: "{{ database_options.rangerkms_db_password }}"

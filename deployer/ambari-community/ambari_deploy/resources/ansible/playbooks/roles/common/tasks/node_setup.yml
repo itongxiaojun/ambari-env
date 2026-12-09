@@ -1,0 +1,80 @@
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+# Set the operating-system prerequisites needed by Ambari-managed services.
+- name: Set the system timezone
+  community.general.timezone:
+    name: "{{ timezone }}"
+
+- name: Configure system file descriptor limits
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    state: present
+    sysctl_set: true
+    reload: true
+  loop:
+    - { name: fs.file-max, value: "6553600" }
+    - { name: fs.nr_open, value: "6553600" }
+
+- name: Configure service account resource limits
+  ansible.builtin.copy:
+    dest: /etc/security/limits.d/99-ambari-deploy.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Managed by ambari-deploy.
+      * soft nofile 655350
+      * hard nofile 655350
+      * soft nproc 655350
+      * hard nproc 655350
+      * soft memlock 5242880
+      * hard memlock 5242880
+
+- name: Create Ambari service users
+  ansible.builtin.user:
+    name: "{{ item }}"
+    system: true
+    create_home: false
+  loop: "{{ [ambari_options.ambari_agent_run_user, ambari_options.ambari_server_run_user] | unique }}"
+  when: item != "root"
+
+- name: Configure Ambari agent sudo access
+  ansible.builtin.lineinfile:
+    path: /etc/sudoers.d/ambari-agent
+    line: "{{ ambari_options.ambari_agent_run_user }} ALL=(ALL) NOPASSWD:ALL"
+    create: true
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s
+  when: ambari_options.ambari_agent_run_user != "root"
+
+- name: Configure the external KDC host mapping
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    line: "{{ security_options.external_hostip }} {{ security_options.external_hostname }}"
+  when: security == 'mit-kdc' and security_options.external_hostname != ''
+
+- name: Create the Kerberos keytab directory
+  ansible.builtin.file:
+    path: /etc/security/keytabs
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"

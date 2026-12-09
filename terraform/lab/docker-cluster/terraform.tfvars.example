@@ -1,0 +1,11 @@
+# 5 个输入；除 repos 外都有默认值，按环境改这里即可。
+ssh_target = "fireflyer@192.168.100.103"
+
+repos = {
+  ambari = "http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.3.0/ambari310.repo"
+  bigtop = "http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.3.0/bigtop330.repo"
+}
+
+image      = "rockylinux/rockylinux:8.10"
+node_count = 3
+components = ["bigtop-utils"]

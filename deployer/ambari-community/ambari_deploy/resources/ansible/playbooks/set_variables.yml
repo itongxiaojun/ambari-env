@@ -1,0 +1,86 @@
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+- name: Create the required Ansible groups
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Fail if no Ansible inventory group called 'hadoop-cluster' exists
+      ansible.builtin.fail:
+        msg: "The 'hadoop-cluster' Ansible inventory group is required before continuing. Check the inventory for possible issues."
+      when: groups['hadoop-cluster'] is not defined or (groups['hadoop-cluster'] is defined and groups['hadoop-cluster']|length == 0)
+
+    - name: Fail if no Ansible inventory group called 'ambari-server' exists
+      ansible.builtin.fail:
+        msg: "The 'ambari-server' Ansible inventory group is required before continuing. Check the inventory for possible issues."
+      when: groups['ambari-server'] is not defined or (groups['ambari-server'] is defined and groups['ambari-server']|length == 0)
+
+- name: Create the Ansible helper variables for all nodes
+  hosts: hadoop-cluster
+  gather_facts: true
+  vars_files:
+    - "{{ playbook_dir }}/../../../conf/platforms.yml"
+    - "{{ playbook_dir }}/../../platforms.yml"
+  tasks:
+    - name: Build the platform fact alias index
+      ansible.builtin.set_fact:
+        ambari_deploy_platform_aliases: >-
+          {{ ambari_deploy_platform_aliases | default({})
+             | combine({item.1: item.0.key}) }}
+      loop: >-
+        {{ ambari_deploy_platform_catalog.platforms
+           | dict2items
+           | subelements('value.ansible_facts') }}
+      loop_control:
+        label: "{{ item.1 }} -> {{ item.0.key }}"
+
+    - name: Normalize the target platform facts
+      ansible.builtin.set_fact:
+        ambari_deploy_distribution: >-
+          {{ ansible_distribution | lower | replace(' ', '_') | replace('-', '_') }}
+        ambari_deploy_major_version: >-
+          {{ ansible_distribution_major_version | lower | regex_replace('^v', '') }}
+
+    - name: Select the target platform profile
+      ansible.builtin.set_fact:
+        ambari_deploy_platform: >-
+          {{ ambari_deploy_platform_aliases.get(
+               ambari_deploy_distribution ~ '-' ~ ambari_deploy_major_version,
+               'unsupported') }}
+
+    - name: Require a supported target platform
+      ansible.builtin.assert:
+        that:
+          - ambari_deploy_platform != 'unsupported'
+          - >-
+            ansible_architecture in
+            ambari_deploy_platform_catalog.platforms
+            .get(ambari_deploy_platform, {})
+            .get('architectures', [])
+          - >-
+            ambari_deploy_platform_catalog.platforms
+            .get(ambari_deploy_platform, {})
+            .get('capabilities', {})
+            .get('existing_host_deployment', false)
+        fail_msg: >-
+          Unsupported platform {{ ansible_distribution }}
+          {{ ansible_distribution_version }} on {{ ansible_architecture }}.
+          See conf/platforms.yml for supported existing-host platforms and
+          architectures.

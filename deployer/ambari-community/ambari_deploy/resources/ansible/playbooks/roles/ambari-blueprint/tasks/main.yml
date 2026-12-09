@@ -1,0 +1,386 @@
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+- name: Build the Ambari API base URL
+  ansible.builtin.set_fact:
+    ambari_api_base_url: "{{ ambari_api_protocol }}://{{ ambari_server_host }}:{{ ambari_server_port }}/api/v1"
+
+- name: Load variables
+  ansible.builtin.include_vars: "{{ playbook_dir }}/platforms/{{ ambari_deploy_platform }}.yml"
+
+- name: Check if a cluster "{{ cluster_name }}" already exists
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/clusters/{{ cluster_name }}?fields=Clusters/provisioning_state"
+    method: GET
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    status_code: [200, 404]
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: cluster_check
+  no_log: true
+
+- name: Parse the Ambari cluster lookup response
+  ansible.builtin.set_fact:
+    cluster_check_payload: >-
+      {{ {} if cluster_check.status == 404 else
+         (cluster_check.content | from_json) }}
+  no_log: true
+
+- name: Identify the cluster request receipt
+  ansible.builtin.set_fact:
+    cluster_receipt_path: "{{ deployment_artifacts_dir }}/../cluster-request.json"
+    cluster_input_fingerprint: >-
+      {{ [lookup('file', deployment_artifacts_dir + '/blueprint/blueprint.json', convert_data=False),
+          lookup('file', deployment_artifacts_dir + '/blueprint/cluster_template.json', convert_data=False)]
+         | to_json | hash('sha256') }}
+  no_log: true
+
+- name: Check the controller cluster request receipt
+  ansible.builtin.stat:
+    path: "{{ cluster_receipt_path }}"
+    follow: false
+  register: cluster_receipt_stat
+  delegate_to: localhost
+  become: false
+
+- name: Reject a symbolic cluster request receipt
+  ansible.builtin.assert:
+    that:
+      - not cluster_receipt_stat.stat.islnk | default(false)
+    fail_msg: Cluster request receipt must not be a symbolic link.
+
+- name: Read the controller cluster request receipt
+  ansible.builtin.slurp:
+    src: "{{ cluster_receipt_path }}"
+  register: cluster_receipt_content
+  delegate_to: localhost
+  become: false
+  when: cluster_receipt_stat.stat.exists
+  no_log: true
+
+- name: Parse the saved cluster request receipt
+  ansible.builtin.set_fact:
+    cluster_receipt: "{{ (cluster_receipt_content.content | b64decode | from_json) if cluster_receipt_stat.stat.exists else {} }}"
+  no_log: true
+
+- name: Require exact installation lineage for recovery
+  ansible.builtin.assert:
+    that:
+      - cluster_check.status != 404
+      - cluster_receipt.cluster_name | default('') == cluster_name
+      - cluster_receipt.input_fingerprint | default('') == cluster_input_fingerprint
+      - cluster_receipt.phase | default('') == 'SUBMITTED'
+      - cluster_receipt.request_id | default(0) | int > 0
+    fail_msg: >-
+      Existing cluster or submission has no matching durable request receipt.
+      Refusing to infer installation lineage or replay the cluster request.
+  when: cluster_check.status != 404 or cluster_receipt_stat.stat.exists
+  no_log: true
+
+- name: Select the existing cluster request for recovery
+  ansible.builtin.set_fact:
+    cluster_request_id: "{{ cluster_receipt.request_id }}"
+  when: cluster_check.status != 404
+  no_log: true
+
+- name: Report that an installed cluster will not be recreated
+  ansible.builtin.debug:
+    msg: >-
+      Cluster '{{ cluster_name }}' is already installed. Blueprint creation is
+      skipped.
+  when:
+    - cluster_check.status != 404
+    - cluster_check_payload['Clusters']['provisioning_state'] | default('UNKNOWN') == 'INSTALLED'
+
+- name: Generate the cluster static blueprint
+  ansible.builtin.set_fact:
+    cluster_blueprint: "{{ lookup('file', deployment_artifacts_dir + '/blueprint/blueprint.json', convert_data=False) | from_json }}"
+  when: cluster_check.status == 404
+
+- name: Generate the cluster creation template
+  ansible.builtin.set_fact:
+    cluster_template: "{{ lookup('file', deployment_artifacts_dir + '/blueprint/cluster_template.json', convert_data=False) | from_json }}"
+  when: cluster_check.status == 404
+
+- name: Delete any existing blueprint called "{{ blueprint_name }}"
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/blueprints/{{ blueprint_name }}"
+    method: DELETE
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    status_code: [200, 201, 202, 404]
+    return_content: false
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  when: cluster_check.status == 404
+  no_log: true
+
+- name: Upload the blueprint "{{ blueprint_name }}" to the Ambari server
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/blueprints/{{ blueprint_name }}"
+    method: POST
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers:
+      X-Requested-By: "ambari"
+      Content-Type: "application/json"
+    body: "{{ cluster_blueprint }}"
+    body_format: json
+    status_code: [200, 201, 202]
+    timeout: 60
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: blueprint_result
+  when: cluster_check.status == 404
+  no_log: true
+
+- name: Set repo_name based on ansible_os_family
+  ansible.builtin.set_fact:
+    repo_name: "{{ 'jammy' if ansible_os_family | lower == 'debian' else 'bigtop' }}"
+  when: cluster_check.status == 404
+
+- name: Create JSON Template
+  ansible.builtin.set_fact:
+    json_template:
+      Repositories:
+        repo_name: "{{ repo_name }}"
+        base_url: "{{ stack_repo_url }}"
+        verify_base_url: true
+  when: cluster_check.status == 404
+
+- name: "Modify the  base_url repository for bigtop stack"
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/stacks/BIGTOP/versions/{{ stack_version }}/operating_systems/{{ os_family }}/repositories/BIGTOP-{{ stack_version }}"
+    method: PUT
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    body: "{{ json_template }}"
+    body_format: json
+    status_code: [200, 201, 202]
+    return_content: false
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  no_log: true
+  when: cluster_check.status == 404
+
+- name: Persist the cluster submission boundary
+  ansible.builtin.copy:
+    dest: "{{ cluster_receipt_path }}"
+    content: "{{ {'cluster_name': cluster_name, 'input_fingerprint': cluster_input_fingerprint, 'phase': 'SUBMITTING'} | to_json }}"
+    mode: "0600"
+  delegate_to: localhost
+  become: false
+  when: cluster_check.status == 404
+  no_log: true
+
+- name: Launch the create cluster request
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/clusters/{{ cluster_name }}"
+    method: POST
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers:
+      X-Requested-By: "ambari"
+      Content-Type: "application/json"
+    body: "{{ cluster_template }}"
+    body_format: json
+    status_code: [200, 201, 202]
+    timeout: 120
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: cluster_create_task
+  when: cluster_check.status == 404
+  no_log: true
+
+- name: Parse the create cluster response
+  ansible.builtin.set_fact:
+    cluster_create_payload: "{{ cluster_create_task.content | from_json }}"
+  when: cluster_check.status == 404
+  no_log: true
+
+- name: Require an Ambari request ID for synchronous installation
+  ansible.builtin.assert:
+    that:
+      - cluster_create_payload['Requests']['id'] is defined
+      - cluster_create_payload['Requests']['id'] | int > 0
+    fail_msg: >-
+      Ambari accepted the cluster creation request but did not return a request
+      ID, so installation progress cannot be monitored.
+  when:
+    - cluster_check.status == 404
+
+- name: Select the new cluster request for monitoring
+  ansible.builtin.set_fact:
+    cluster_request_id: "{{ cluster_create_payload['Requests']['id'] }}"
+  when:
+    - cluster_check.status == 404
+  no_log: true
+
+- name: Persist the accepted cluster request receipt
+  ansible.builtin.copy:
+    dest: "{{ cluster_receipt_path }}"
+    content: "{{ {'cluster_name': cluster_name, 'input_fingerprint': cluster_input_fingerprint, 'phase': 'SUBMITTED', 'request_id': cluster_request_id | int} | to_json }}"
+    mode: "0600"
+  delegate_to: localhost
+  become: false
+  when: cluster_check.status == 404
+  no_log: true
+
+- name: Monitor the Ambari cluster request
+  when:
+    - wait | bool
+    - cluster_request_id is defined
+  block:
+    - name: Wait for the Ambari cluster request to finish
+      ansible.builtin.uri:
+        url: "{{ ambari_api_base_url }}/clusters/{{ cluster_name }}/requests/{{ cluster_request_id }}"
+        method: GET
+        force_basic_auth: true
+        user: "{{ ambari_options.ambari_admin_user }}"
+        password: "{{ ambari_options.ambari_admin_password }}"
+        headers: '{"X-Requested-By":"ambari"}'
+        status_code: 200
+        return_content: true
+        validate_certs: "{{ ambari_api_validate_certs | bool }}"
+      register: cluster_install_status
+      until: >-
+        (cluster_install_status.content | from_json)['Requests']['request_status']
+        | default('PENDING')
+        in ['COMPLETED', 'FAILED', 'ABORTED', 'TIMEDOUT']
+      retries: "{{ [1, ((wait_timeout | int) / (wait_interval | int)) | round(0, 'ceil') | int] | max }}"
+      delay: "{{ wait_interval | int }}"
+      no_log: true
+  rescue:
+    - name: Report an Ambari cluster request monitoring failure
+      ansible.builtin.fail:
+        msg: >-
+          Ambari request {{ cluster_request_id }} could not be
+          monitored to a terminal state within {{ wait_timeout }} seconds. The
+          API may be unavailable or the request may still be running; inspect
+          the request in Ambari before retrying this deployment.
+
+- name: Parse the final Ambari cluster request response
+  ansible.builtin.set_fact:
+    cluster_install_status_payload: >-
+      {{ cluster_install_status.content | from_json }}
+  when:
+    - wait | bool
+    - cluster_request_id is defined
+    - cluster_install_status is defined
+  no_log: true
+
+- name: Fail when Ambari could not install the cluster
+  ansible.builtin.fail:
+    msg: "Ambari cluster installation ended with status {{ cluster_install_status_payload['Requests']['request_status'] }}."
+  when:
+    - wait | bool
+    - cluster_request_id is defined
+    - cluster_install_status_payload['Requests']['request_status'] | default('UNKNOWN') != 'COMPLETED'
+
+- name: Query Ambari tasks for the completed cluster request
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/clusters/{{ cluster_name }}/requests/{{ cluster_request_id }}/tasks?fields=Tasks/status,Tasks/role,Tasks/host_name"
+    method: GET
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    status_code: 200
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: cluster_request_tasks
+  when:
+    - wait | bool
+    - cluster_request_id is defined
+  no_log: true
+
+- name: Parse Ambari tasks for the completed cluster request
+  ansible.builtin.set_fact:
+    cluster_request_tasks_payload: >-
+      {{ cluster_request_tasks.content | from_json }}
+  when:
+    - wait | bool
+    - cluster_request_id is defined
+  no_log: true
+
+- name: Reject failed or skipped Ambari tasks
+  ansible.builtin.assert:
+    that:
+      - cluster_request_tasks_payload['items'] | length > 0
+      - >-
+        cluster_request_tasks_payload['items']
+        | selectattr('Tasks.status', 'in',
+          ['FAILED', 'ABORTED', 'TIMEDOUT', 'SKIPPED_FAILED'])
+        | list | length == 0
+    fail_msg: >-
+      Ambari request {{ cluster_request_id }} contains failed, timed out, aborted,
+      or skipped-failed tasks. Inspect the request before resuming deployment.
+  when:
+    - wait | bool
+    - cluster_request_id is defined
+
+- name: Query final Ambari service states
+  ansible.builtin.uri:
+    url: >-
+      {{ ambari_api_base_url }}/clusters/{{ cluster_name }}/services?fields=ServiceInfo/service_name,ServiceInfo/state,components/ServiceComponentInfo/category,components/ServiceComponentInfo/component_name,components/ServiceComponentInfo/state
+    method: GET
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    status_code: 200
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: final_cluster_services
+  when: wait | bool
+  no_log: true
+
+- name: Parse final Ambari service states
+  ansible.builtin.set_fact:
+    final_cluster_services_payload: >-
+      {{ final_cluster_services.content | from_json }}
+  when: wait | bool
+  no_log: true
+
+- name: Require every non-client Ambari component to be started
+  ansible.builtin.assert:
+    that:
+      - final_cluster_services_payload['items'] | length > 0
+      - >-
+        final_cluster_services_payload['items']
+        | map(attribute='components') | flatten
+        | rejectattr('ServiceComponentInfo.category', 'equalto', 'CLIENT')
+        | rejectattr('ServiceComponentInfo.state', 'equalto', 'STARTED')
+        | list | length == 0
+    fail_msg: >-
+      Ambari completed the cluster request but one or more non-client
+      components are not STARTED. Inspect service and host-component states
+      before resuming.
+  when: wait | bool
+
+- name: Check Ambari installation progress
+  ansible.builtin.debug:
+    msg: "Check installation progress at {{ ambari_api_protocol }}://{{ ambari_server_host }}:{{ ambari_server_port }}"

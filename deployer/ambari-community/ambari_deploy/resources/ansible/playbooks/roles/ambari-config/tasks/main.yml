@@ -1,0 +1,253 @@
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+- name: Build the Ambari API base URL
+  ansible.builtin.set_fact:
+    ambari_api_base_url: "{{ ambari_api_protocol }}://{{ ambari_server_host }}:{{ ambari_server_port }}/api/v1"
+
+- name: Load variables
+  ansible.builtin.include_vars: "{{ playbook_dir }}/platforms/{{ ambari_deploy_platform }}.yml"
+
+- name: Set the GPL Licensed setting in Ambari
+  ansible.builtin.lineinfile:
+    path: /etc/ambari-server/conf/ambari.properties
+    backup: false
+    state: present
+    regexp: "^gpl.license.accepted.*"
+    line: "gpl.license.accepted={{ (accept_gpl | default(false) | bool) | ternary('true', 'false') }}"
+
+- name: Wait for the Ambari API to become available
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/users/admin"
+    method: GET
+    status_code: [200, 401, 403]
+    return_content: false
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: ambari_api_status
+  until: ambari_api_status.status in [200, 401, 403]
+  retries: "{{ [1, ((wait_timeout | int) / (wait_interval | int)) | round(0, 'ceil') | int] | max }}"
+  delay: "{{ wait_interval | int }}"
+
+- name: Attempt to change the default Ambari admin password
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/users/admin"
+    method: PUT
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_default_password }}"
+    headers:
+      X-Requested-By: ambari
+    body:
+      Users:
+        password: "{{ ambari_options.ambari_admin_password }}"
+        old_password: "{{ ambari_options.ambari_admin_default_password }}"
+    body_format: json
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+    status_code: [200, 201, 202, 401, 403]
+    return_content: false
+  when: ambari_options.ambari_admin_user == 'admin' and ambari_options.ambari_admin_password != ambari_options.ambari_admin_default_password
+  no_log: true
+
+- name: Verify the configured Ambari administrator credentials
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/users/{{ ambari_options.ambari_admin_user }}"
+    method: GET
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers:
+      X-Requested-By: ambari
+    status_code: 200
+    return_content: false
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  no_log: true
+
+- name: Generate the version definition request body
+  ansible.builtin.set_fact:
+    ambari_stack: "BIGTOP-{{ stack_version | string }}"
+
+- name: Register the BIGTOP version definition
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/version_definitions"
+    method: POST
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    body:
+      VersionDefinition:
+        available: "{{ ambari_stack }}"
+    body_format: json
+    status_code: [200, 201, 202, 409]
+    timeout: 120
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  no_log: true
+
+- name: Find the generated BIGTOP repository version
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/stacks/BIGTOP/versions/{{ stack_version }}/repository_versions?RepositoryVersions/repository_version={{ stack_version }}&fields=RepositoryVersions/id"
+    method: GET
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers:
+      X-Requested-By: ambari
+    status_code: 200
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  register: repository_versions
+  no_log: true
+
+- name: Parse the BIGTOP repository versions response
+  ansible.builtin.set_fact:
+    repository_versions_payload: >-
+      {{ repository_versions.content | default('{}') | from_json }}
+
+- name: Require exactly one BIGTOP repository version
+  ansible.builtin.assert:
+    that:
+      - repository_versions_payload is mapping
+      - "'items' in repository_versions_payload"
+      - repository_versions_payload['items'] | length == 1
+    fail_msg: "Ambari did not return exactly one repository version for BIGTOP {{ stack_version }}."
+
+- name: Select the BIGTOP repository version ID
+  ansible.builtin.set_fact:
+    repository_version_id: >-
+      {{ repository_versions_payload['items'][0]['RepositoryVersions']['id'] }}
+
+- name: Generate the repository version update body
+  ansible.builtin.set_fact:
+    repo_version_update_body: "{{ lookup('template', 'repo_version_template.json.j2', convert_data=False) | from_json }}"
+
+- name: Update repo_version model to set ambari_managed_repositories
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/stacks/BIGTOP/versions/{{ stack_version }}/repository_versions/{{ repository_version_id }}"
+    method: PUT
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    body: "{{ repo_version_update_body }}"
+    body_format: json
+    status_code: [200, 201, 202]
+    timeout: 120
+    return_content: true
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  no_log: true
+
+- name: Make sure all of the Ambari Agents have registered
+  ansible.builtin.uri:
+    url: "{{ ambari_api_base_url }}/hosts/{{ hostvars[item]['ansible_fqdn'] | lower }}"
+    method: GET
+    force_basic_auth: true
+    user: "{{ ambari_options.ambari_admin_user }}"
+    password: "{{ ambari_options.ambari_admin_password }}"
+    headers: '{"X-Requested-By":"ambari"}'
+    status_code: [200, 404]
+    return_content: false
+    validate_certs: "{{ ambari_api_validate_certs | bool }}"
+  with_items: "{{ groups['hadoop-cluster'] }}"
+  register: result
+  until: "result.status != 404"
+  retries: "{{ [1, ((wait_timeout | int) / (wait_interval | int)) | round(0, 'ceil') | int] | max }}"
+  delay: "{{ wait_interval | int }}"
+  no_log: true
+
+- name: Install the BIGTOP Ambari mpack package
+  ansible.builtin.package:
+    name: bigtop-ambari-mpack
+    state: present
+  when: should_deploy_ambari_mpack | bool
+
+- name: Find the BIGTOP Ambari mpack archive
+  ansible.builtin.find:
+    paths: /usr/lib/bigtop-ambari-mpack
+    patterns: "ambari-mpack*.tar.gz"
+    file_type: file
+    get_checksum: true
+  register: mpack_files
+  when: should_deploy_ambari_mpack | bool
+
+- name: Require exactly one BIGTOP Ambari mpack archive
+  ansible.builtin.assert:
+    that:
+      - mpack_files.files | length == 1
+      - mpack_files.files[0].checksum | default('') | length > 0
+    fail_msg: >-
+      The bigtop-ambari-mpack package did not provide exactly one readable
+      ambari-mpack archive in /usr/lib/bigtop-ambari-mpack.
+  when: should_deploy_ambari_mpack | bool
+
+- name: Check whether this BIGTOP Ambari mpack is installed
+  ansible.builtin.stat:
+    path: >-
+      /var/lib/ambari-server/resources/mpacks/.ambari-deploy-{{ mpack_files.files[0].checksum }}
+  register: mpack_install_marker
+  when: should_deploy_ambari_mpack | bool
+
+- name: Install the BIGTOP Ambari mpack
+  ansible.builtin.command:
+    argv:
+      - ambari-server
+      - install-mpack
+      - -s
+      - --purge
+      - --verbose
+      - "--mpack={{ mpack_files.files[0].path }}"
+  changed_when: true
+  when:
+    - should_deploy_ambari_mpack | bool
+    - not mpack_install_marker.stat.exists
+  notify: Restart ambari-server
+
+- name: Find stale BIGTOP Ambari mpack state files
+  ansible.builtin.find:
+    paths: /var/lib/ambari-server/resources/mpacks
+    patterns: ".ambari-deploy-*"
+    file_type: file
+    hidden: true
+  register: stale_mpack_markers
+  when:
+    - should_deploy_ambari_mpack | bool
+    - not mpack_install_marker.stat.exists
+
+- name: Remove stale BIGTOP Ambari mpack state files
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ stale_mpack_markers.files }}"
+  when:
+    - should_deploy_ambari_mpack | bool
+    - not mpack_install_marker.stat.exists
+
+- name: Record the installed BIGTOP Ambari mpack
+  ansible.builtin.file:
+    path: >-
+      /var/lib/ambari-server/resources/mpacks/.ambari-deploy-{{ mpack_files.files[0].checksum }}
+    state: touch
+    owner: "{{ ambari_options.ambari_server_run_user }}"
+    group: root
+    mode: "0600"
+    modification_time: preserve
+    access_time: preserve
+  when:
+    - should_deploy_ambari_mpack | bool
+    - not mpack_install_marker.stat.exists

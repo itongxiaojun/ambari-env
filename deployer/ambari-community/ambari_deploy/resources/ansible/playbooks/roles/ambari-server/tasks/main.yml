@@ -1,0 +1,433 @@
+---
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements. See the NOTICE file distributed with this
+# work for additional information regarding copyright ownership. The ASF
+# licenses this file to you under the Apache License, Version 2.0.
+
+- name: Load Ambari Server platform variables
+  ansible.builtin.include_vars: "{{ playbook_dir }}/platforms/{{ ambari_deploy_platform }}.yml"
+
+- name: Install Ambari Server and JDBC packages
+  ansible.builtin.package:
+    name: "{{ ambari_server_packages + jdbc_packages[database] }}"
+    state: present
+
+- name: Verify the Ambari Server Python runtime and native dependencies
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/ambari-python-wrap
+      - -c
+      - >-
+        import sys; import _cffi_backend; import cryptography;
+        import distro; import javaproperties; import jinja2; import yaml;
+        from markupsafe import _speedups; from yaml import _yaml;
+        assert sys.version_info >= (3, 9, 2)
+  environment:
+    PYTHONPATH: /usr/lib/ambari-server/lib
+  changed_when: false
+
+- name: Reload systemd after installing Ambari Server
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: ansible_service_mgr == "systemd"
+
+- name: Configure the planned Ambari Server heap
+  ansible.builtin.lineinfile:
+    path: /var/lib/ambari-server/ambari-env.sh
+    regexp: '^AMBARI_JVM_ARGS\+?=.*-Xms[0-9]+m .*Xmx[0-9]+m'
+    line: >-
+      AMBARI_JVM_ARGS+="-Xms{{ [256, ambari_server_heap_mb | int] | min }}m
+      -Xmx{{ ambari_server_heap_mb | int }}m "
+    state: present
+  when: ambari_server_heap_mb is defined
+
+- name: Discover installed Java executables
+  ansible.builtin.find:
+    paths: /usr/lib/jvm
+    patterns: java
+    file_type: file
+    recurse: true
+  register: discovered_java_executables
+
+- name: Select installed Java 17 executables
+  ansible.builtin.set_fact:
+    ambari_java_executables: >-
+      {{ discovered_java_executables.files
+         | map(attribute='path')
+         | select('match', '^/usr/lib/jvm/[^/]*java-17[^/]*/bin/java$')
+         | sort
+         | list }}
+
+- name: Require one installed Java 17 executable
+  ansible.builtin.assert:
+    that:
+      - ambari_java_executables | length == 1
+    fail_msg: >-
+      Ambari Server requires exactly one Java 17 installation under
+      /usr/lib/jvm, but found {{ ambari_java_executables | length }}.
+
+- name: Select the Ambari Java home
+  ansible.builtin.set_fact:
+    ambari_java_home: "{{ ambari_java_executables[0] | dirname | dirname }}"
+
+- name: Select installed Java 17 executables for stack services
+  ansible.builtin.set_fact:
+    stack_java_executables: "{{ ambari_java_executables }}"
+
+- name: Require one installed Java 17 executable for stack services
+  ansible.builtin.assert:
+    that:
+      - stack_java_executables | length == 1
+    fail_msg: >-
+      BIGTOP stack services require exactly one Java 17 installation under
+      /usr/lib/jvm, but found {{ stack_java_executables | length }}.
+
+- name: Select the stack Java home
+  ansible.builtin.set_fact:
+    stack_java_home: "{{ stack_java_executables[0] | dirname | dirname }}"
+
+- name: Verify the selected Java version
+  ansible.builtin.command:
+    argv:
+      - "{{ ambari_java_executables[0] }}"
+      - -version
+  register: ambari_java_version
+  changed_when: false
+
+- name: Require Java 17 for Ambari Server
+  ansible.builtin.assert:
+    that:
+      - (ambari_java_version.stdout ~ ambari_java_version.stderr) is search('version "17')
+    fail_msg: "The selected Ambari Server Java executable is not Java 17."
+
+- name: Verify the selected stack Java version
+  ansible.builtin.command:
+    argv:
+      - "{{ stack_java_executables[0] }}"
+      - -version
+  register: stack_java_version
+  changed_when: false
+
+- name: Require Java 17 for stack services
+  ansible.builtin.assert:
+    that:
+      - (stack_java_version.stdout ~ stack_java_version.stderr) is search('version "17')
+    fail_msg: "The selected stack Java executable is not Java 17."
+
+- name: Check platform database JDBC driver candidates
+  ansible.builtin.stat:
+    path: "{{ item }}"
+    follow: true
+  loop: "{{ jdbc_locations[database] }}"
+  register: ambari_jdbc_candidates
+  when: database_options.jdbc_driver_path | default('') | length == 0
+
+- name: Select the database JDBC driver
+  ansible.builtin.set_fact:
+    ambari_jdbc_driver_path: >-
+      {{ database_options.jdbc_driver_path
+         if database_options.jdbc_driver_path | default('') | length > 0
+         else (ambari_jdbc_candidates.results
+               | selectattr('stat.isreg', 'defined')
+               | selectattr('stat.isreg')
+               | map(attribute='item')
+               | first
+               | default('')) }}
+
+- name: Check the selected database JDBC driver
+  ansible.builtin.stat:
+    path: "{{ ambari_jdbc_driver_path }}"
+    follow: true
+  register: ambari_jdbc_driver
+  when: ambari_jdbc_driver_path | length > 0
+
+- name: Require a database JDBC driver
+  ansible.builtin.assert:
+    that:
+      - ambari_jdbc_driver_path | length > 0
+      - ambari_jdbc_driver.stat.exists | default(false)
+      - ambari_jdbc_driver.stat.isreg | default(false)
+    fail_msg: >-
+      No {{ database }} JDBC driver was found. Install the platform JDBC
+      package or set database_options.jdbc_driver_path.
+
+- name: Calculate the Ambari Server setup fingerprint
+  ansible.builtin.set_fact:
+    ambari_setup_fingerprint: >-
+      {{ {
+           'database': database,
+           'database_host': database_hostname,
+           'database_port': postgres_port if database == 'postgres' else mysql_port,
+           'database_name': database_options.ambari_db_name,
+           'database_username': database_options.ambari_db_username,
+           'database_password': database_options.ambari_db_password,
+           'java_home': ambari_java_home,
+           'stack_java_home': stack_java_home,
+           'jdbc_driver_path': ambari_jdbc_driver_path,
+           'server_run_user': ambari_options.ambari_server_run_user,
+           'server_heap_mb': ambari_server_heap_mb | default(2048),
+           'server_tls_hostname': ambari_server_host
+         } | to_json | hash('sha256') }}
+  no_log: true
+
+- name: Check the previous Ambari Server setup state
+  ansible.builtin.stat:
+    path: /var/lib/ambari-server/.ambari-deploy-setup-complete
+  register: ambari_setup_marker
+
+- name: Read the previous Ambari Server setup state
+  ansible.builtin.slurp:
+    src: /var/lib/ambari-server/.ambari-deploy-setup-complete
+  register: ambari_setup_state
+  when: ambari_setup_marker.stat.exists
+  no_log: true
+
+- name: Determine whether Ambari Server setup is required
+  ansible.builtin.set_fact:
+    ambari_setup_required: >-
+      {{ not ambari_setup_marker.stat.exists or
+         (ambari_setup_state.content | default('') | b64decode | trim) !=
+         ambari_setup_fingerprint }}
+  no_log: true
+
+- name: Stop Ambari Server before setup
+  ansible.builtin.service:
+    name: ambari-server
+    state: stopped
+  when: ambari_setup_required
+  vars:
+    ansible_command_warnings: false
+
+- name: Configure the Ambari Server service user
+  ansible.builtin.lineinfile:
+    path: /etc/ambari-server/conf/ambari.properties
+    regexp: "^ambari-server.user="
+    line: "ambari-server.user={{ ambari_options.ambari_server_run_user }}"
+    state: present
+  when: ambari_setup_required
+
+- name: Configure the Ambari Server TLS hostname
+  ansible.builtin.lineinfile:
+    path: /etc/ambari-server/conf/ambari.properties
+    regexp: "^bootstrap.master_host_name="
+    line: "bootstrap.master_host_name={{ ambari_server_host }}"
+    state: present
+  when: ambari_setup_required
+
+- name: Install the private Ambari Server setup launcher
+  ansible.builtin.copy:
+    src: ambari_server_setup.py
+    dest: /var/lib/ambari-server/.ambari-deploy-setup.py
+    owner: root
+    group: root
+    mode: "0700"
+  when: ambari_setup_required
+
+- name: Register the database JDBC driver with Ambari
+  ansible.builtin.command:
+    argv:
+      - ambari-server
+      - setup
+      - "--jdbc-db={{ database }}"
+      - "--jdbc-driver={{ ambari_jdbc_driver_path }}"
+  changed_when: true
+  when: ambari_setup_required
+
+- name: Run the initial Ambari Server setup
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/ambari-python-wrap
+      - /var/lib/ambari-server/.ambari-deploy-setup.py
+      - setup
+      - --silent
+      - "--java-home={{ stack_java_home }}"
+      - "--ambari-java-home={{ ambari_java_home }}"
+      - "--stack-java-home={{ stack_java_home }}"
+      - "--database={{ database }}"
+      - "--databasehost={{ database_hostname }}"
+      - "--databaseport={{ postgres_port if database == 'postgres' else mysql_port }}"
+      - "--databasename={{ database_options.ambari_db_name }}"
+      - "--databaseusername={{ database_options.ambari_db_username }}"
+  environment:
+    AMBARI_DEPLOY_DATABASE_PASSWORD: "{{ database_options.ambari_db_password }}"
+  changed_when: true
+  when: ambari_setup_required
+  no_log: true
+
+- name: Create the PostgreSQL Ambari schema
+  community.postgresql.postgresql_schema:
+    login_db: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ postgres_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    name: "{{ database_options.ambari_db_username }}"
+    owner: "{{ database_options.ambari_db_username }}"
+    state: present
+  when: database == "postgres"
+  no_log: true
+
+- name: Inspect the PostgreSQL Ambari schema
+  community.postgresql.postgresql_query:
+    login_db: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ postgres_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    search_path:
+      - "{{ database_options.ambari_db_username }}"
+    query: >-
+      SELECT COUNT(*)::integer AS table_count,
+             to_regclass(current_schema() || '.clusters') IS NOT NULL
+             AND to_regclass(current_schema() || '.idx_qrtz_ft_tg') IS NOT NULL
+               AS initialized
+      FROM information_schema.tables
+      WHERE table_schema = current_schema()
+  register: ambari_postgres_schema
+  changed_when: false
+  when: database == "postgres"
+  no_log: true
+
+- name: Reject a partially initialized PostgreSQL Ambari schema
+  ansible.builtin.assert:
+    that:
+      - >-
+        ambari_postgres_schema.query_result[0].initialized or
+        (ambari_postgres_schema.query_result[0].table_count | int == 0)
+    fail_msg: >-
+      The Ambari PostgreSQL database is partially initialized. Restore a
+      verified backup or recreate the empty database before retrying.
+  when: database == "postgres"
+
+- name: Initialize the PostgreSQL Ambari schema
+  community.postgresql.postgresql_script:
+    login_db: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ postgres_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    path: /var/lib/ambari-server/resources/Ambari-DDL-Postgres-CREATE.sql
+    search_path:
+      - "{{ database_options.ambari_db_username }}"
+  when:
+    - database == "postgres"
+    - not ambari_postgres_schema.query_result[0].initialized
+  no_log: true
+
+- name: Verify the PostgreSQL Ambari schema
+  community.postgresql.postgresql_query:
+    login_db: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ postgres_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    search_path:
+      - "{{ database_options.ambari_db_username }}"
+    query: >-
+      SELECT to_regclass(current_schema() || '.clusters') IS NOT NULL
+             AND to_regclass(current_schema() || '.idx_qrtz_ft_tg') IS NOT NULL
+               AS initialized
+  register: verified_ambari_postgres_schema
+  changed_when: false
+  when: database == "postgres"
+  no_log: true
+
+- name: Require a complete PostgreSQL Ambari schema
+  ansible.builtin.assert:
+    that:
+      - verified_ambari_postgres_schema.query_result[0].initialized
+    fail_msg: "The PostgreSQL Ambari schema did not initialize completely."
+  when: database == "postgres"
+
+- name: Inspect the MySQL Ambari schema
+  community.mysql.mysql_query:
+    login_db: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ mysql_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    config_file: ""
+    query: >-
+      SELECT
+        (SELECT COUNT(*) FROM information_schema.tables
+         WHERE table_schema = DATABASE()) AS table_count,
+        ((SELECT COUNT(*) FROM information_schema.tables
+          WHERE table_schema = DATABASE() AND table_name = 'clusters') = 1
+         AND
+         (SELECT COUNT(*) FROM information_schema.statistics
+          WHERE table_schema = DATABASE()
+            AND index_name = 'idx_qrtz_ft_tg') = 1) AS initialized
+  register: ambari_mysql_schema
+  changed_when: false
+  when: database == "mysql"
+  no_log: true
+
+- name: Reject a partially initialized MySQL Ambari schema
+  ansible.builtin.assert:
+    that:
+      - >-
+        ambari_mysql_schema.query_result[0][0].initialized | bool or
+        (ambari_mysql_schema.query_result[0][0].table_count | int == 0)
+    fail_msg: >-
+      The Ambari MySQL database is partially initialized. Restore a verified
+      backup or recreate the empty database before retrying.
+  when: database == "mysql"
+
+- name: Initialize the MySQL Ambari schema
+  community.mysql.mysql_db:
+    name: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ mysql_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    config_file: ""
+    state: import
+    target: /var/lib/ambari-server/resources/Ambari-DDL-MySQL-CREATE.sql
+  when:
+    - database == "mysql"
+    - not (ambari_mysql_schema.query_result[0][0].initialized | bool)
+  no_log: true
+
+- name: Verify the MySQL Ambari schema
+  community.mysql.mysql_query:
+    login_db: "{{ database_options.ambari_db_name }}"
+    login_host: "{{ database_hostname }}"
+    login_port: "{{ mysql_port }}"
+    login_user: "{{ database_options.ambari_db_username }}"
+    login_password: "{{ database_options.ambari_db_password }}"
+    config_file: ""
+    query: >-
+      SELECT
+        ((SELECT COUNT(*) FROM information_schema.tables
+          WHERE table_schema = DATABASE() AND table_name = 'clusters') = 1
+         AND
+         (SELECT COUNT(*) FROM information_schema.statistics
+          WHERE table_schema = DATABASE()
+            AND index_name = 'idx_qrtz_ft_tg') = 1) AS initialized
+  register: verified_ambari_mysql_schema
+  changed_when: false
+  when: database == "mysql"
+  no_log: true
+
+- name: Require a complete MySQL Ambari schema
+  ansible.builtin.assert:
+    that:
+      - verified_ambari_mysql_schema.query_result[0][0].initialized | bool
+    fail_msg: "The MySQL Ambari schema did not initialize completely."
+  when: database == "mysql"
+
+- name: Record successful Ambari Server setup
+  ansible.builtin.copy:
+    content: "{{ ambari_setup_fingerprint }}\n"
+    dest: /var/lib/ambari-server/.ambari-deploy-setup-complete
+    owner: "{{ ambari_options.ambari_server_run_user }}"
+    group: root
+    mode: "0600"
+  when: ambari_setup_required
+  no_log: true
+
+- name: Enable and start Ambari Server
+  ansible.builtin.service:
+    name: ambari-server
+    enabled: true
+    state: started

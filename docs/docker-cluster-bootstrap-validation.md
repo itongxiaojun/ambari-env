@@ -1,0 +1,97 @@
+# 容器集群启动链路：验证记录
+
+| 项 | 内容 |
+| --- | --- |
+| 日期 | 2026-12-09 |
+| 目标机 | `fireflyer@192.168.100.103`（Docker 27.x，Terraform 1.5.7，125 GiB 内存） |
+| 被测对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
+| 输入 | 5 个：`ssh_target`、`repos`（ambari310/bigtop330）、`image=rockylinux/rockylinux:8.10`、`node_count=3`、`components=["bigtop-utils"]` |
+| 结论 | 通过：3 节点集群从**官方镜像 + 两个 Nexus 仓库**启动成功，Ambari UI 200、3 台 Agent 注册，`plan` 幂等、`destroy` 干净 |
+
+## 1. 验收结果
+
+| 编号 | 检查 | 结果 |
+| --- | --- | --- |
+| A1 | Ansible 归档完整性（54 文件） | 通过：`shasum -a 256 -c MANIFEST.sha256` → 54/54 OK |
+| A2 | 不依赖预装镜像 | 通过：运行中容器镜像均为 `rockylinux/rockylinux:8.10` |
+| A3 | 包来源为 Nexus | 通过：`dnf repolist --enabled` 含 `ambari310`、`bigtop330`；无 `file:///opt/ambari` |
+| A4 | Agent 全部注册 | 通过：`/api/v1/hosts` 返回 node1/node2/node3 |
+| A5 | UI 可达 | 通过：`http://192.168.100.103:28080/` → 200 |
+| A6 | 幂等 | 通过：`terraform plan -detailed-exitcode` → 0（No changes） |
+| A7 | 可销毁 | 通过：`terraform destroy` 后无 `ambari-cluster*` 容器、网络已删除 |
+
+## 2. 关键证据
+
+```text
+# A2
+$ docker ps --filter name=ambari-cluster --format '{{.Names}} {{.Image}}'
+ambari-cluster-node3 rockylinux/rockylinux:8.10
+ambari-cluster-node2 rockylinux/rockylinux:8.10
+ambari-cluster-node1 rockylinux/rockylinux:8.10
+
+# A3
+$ docker exec ambari-cluster-node3 dnf repolist --enabled | grep -E 'ambari310|bigtop330'
+ambari310   Ambari 3.1.0 (Nexus, bigtop-3.3.0)
+bigtop330   Bigtop 3.3.0 (Nexus, ambari-3.1.0)
+
+# A4
+$ curl -s -u admin:admin http://127.0.0.1:28080/api/v1/hosts
+"host_name" : "node1.ambari-cluster.local"
+"host_name" : "node2.ambari-cluster.local"
+"host_name" : "node3.ambari-cluster.local"
+
+# A5
+$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:28080/
+200
+
+# 包与 JDK
+$ docker exec ambari-cluster-node1 rpm -q ambari-server java-17-openjdk-headless
+ambari-server-3.1.0.0-SNAPSHOT.x86_64
+java-17-openjdk-headless-17.0.21.1.2-2.1.el8_10.x86_64
+$ docker exec ambari-cluster-node2 rpm -q ambari-agent
+ambari-agent-3.1.0.0-SNAPSHOT.x86_64
+
+# schema（与 playbook 一致，落在 ambari schema）
+$ runuser -u postgres -- psql -tAc "select table_schema, count(*) from information_schema.tables where table_name in ('clusters','hosts') group by 1" ambari
+ambari|2
+$ grep postgres.schema /etc/ambari-server/conf/ambari.properties
+server.jdbc.postgres.schema=ambari
+```
+
+## 3. 时间
+
+| 项 | 数值 |
+| --- | --- |
+| 3 节点全量 apply（含拉包、装 PostgreSQL、初始化 schema、启动 Server、3 台 Agent 注册） | **6 分 59 秒** |
+| 旧方式（`ambari-community up --nodes 3`）参考值 | 11 分 36 秒 |
+| 二次 `plan` | 无变更 |
+
+## 4. 过程中发现并修复的问题
+
+| # | 现象 | 根因 | 修复 |
+| --- | --- | --- | --- |
+| 1 | `node-prepare.sh` 在断言处“假失败” | `set -o pipefail` + `dnf repolist \| grep -q`：`grep -q` 提前退出使 dnf 收到 SIGPIPE(141) | 先取变量再 `grep -q <<<"$repolist"` |
+| 2 | controller 上 `rpm -q ambari-agent` 失败 | 只给非 controller 节点装 agent；server 包并未真正拉起 agent | 所有节点统一 `dnf install ambari-agent`，controller 再加 server |
+| 3 | `ambari-server setup` 静默失败 | `command -v java` 命中 JDK 8（server 依赖带入），3.1.0 要求 JDK 17 | 显式选择 `/usr/lib/jvm/java-17-*`，`--ambari-java-home/--stack-java-home`，并校验 `java -version` |
+| 4 | `ambari-agent` 启动失败：`ambari-sudo.sh: command not found`、`diff: command not found` | 镜像缺 `diffutils`；`ambari-sudo.sh` 位于 `/var/lib/ambari-agent` 不在 PATH | 安装 `diffutils`；软链到 `/usr/sbin/ambari-sudo.sh` |
+| 5 | Ambari 找不到表（schema 不匹配） | Ambari 默认 `server.jdbc.postgres.schema=<database_name>`（即 `ambari`），DDL 却落在 `public` | 建 `ambari` schema、以 `search_path=ambari` 载入 DDL、setup 传 `--postgresschema=ambari` |
+
+## 5. 复现
+
+```bash
+cd terraform/lab/docker-cluster
+terraform init
+terraform apply -auto-approve -var 'node_count=3'
+
+curl -s -o /dev/null -w '%{http_code}\n' http://192.168.100.103:28080/
+curl -s -u admin:admin http://192.168.100.103:28080/api/v1/hosts
+
+terraform plan -detailed-exitcode -var 'node_count=3'   # 0
+terraform destroy -auto-approve -var 'node_count=3'     # 清理容器与网络
+```
+
+## 6. 未覆盖（本期边界）
+
+- 服务部署（Blueprint / `apply_blueprint`）：只到 Server 起来 + Agent 注册，见需求文档 Q4。
+- 归档 Ansible 直接运行（3a）：变量契约（`group_vars`、`conf/platforms.yml`）尚未生成，见原理分析 5.4。
+- Kerberos / Ranger / 升级等 day-2 场景。

@@ -1,0 +1,114 @@
+#
+# # Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+---
+- name: Load variables
+  ansible.builtin.include_vars: "{{ playbook_dir }}/platforms/{{ ambari_deploy_platform }}.yml"
+
+- name: Install MIT KDC packages
+  ansible.builtin.package:
+    name: "{{ kdc_packages }}"
+    state: present
+
+- name: Upload the KDC configuration file
+  ansible.builtin.template:
+    src: kdc.conf.j2
+    dest: "{{ kdc_config_file }}"
+    mode: "0600"
+    force: true
+  notify: Restart krb5
+
+- name: Install the private Kerberos secret launcher
+  ansible.builtin.copy:
+    src: kerberos_secret.py
+    dest: "{{ ansible_tmp_dir }}/kerberos_secret.py"
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Create the KDC database for realm "{{ security_options.realm | upper }}"
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/python3
+      - "{{ ansible_tmp_dir }}/kerberos_secret.py"
+      - kdc-create
+      - "{{ kdc_init_command }}"
+      - "{{ security_options.realm | upper }}"
+  environment:
+    AMBARI_DEPLOY_KDC_MASTER_KEY: "{{ security_options.kdc_master_key }}"
+  no_log: true
+  args:
+    creates: "{{ kdc_database_file }}"
+  notify: Restart krb5
+
+- name: Apply KDC configuration changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Check the Kerberos admin principal
+  ansible.builtin.command:
+    argv:
+      - "{{ kadmin_command }}"
+      - -q
+      - "get_principal {{ security_options.admin_principal }}@{{ security_options.realm | upper }}"
+  changed_when: false
+  failed_when: false
+  no_log: true
+  register: admin_principal_check
+
+- name: Create the Kerberos admin principal
+  ansible.builtin.command:
+    argv:
+      - /usr/bin/python3
+      - "{{ ansible_tmp_dir }}/kerberos_secret.py"
+      - principal-create
+      - "{{ kadmin_command }}"
+      - "{{ security_options.admin_principal }}@{{ security_options.realm | upper }}"
+  environment:
+    AMBARI_DEPLOY_KDC_ADMIN_PASSWORD: "{{ security_options.admin_password }}"
+  when: >-
+    admin_principal_check.rc != 0 or
+    admin_principal_check.stdout is search('does not exist')
+  changed_when: true
+  no_log: true
+
+- name: Set the ACL for the admin user
+  ansible.builtin.lineinfile:
+    path: "{{ kdc_acl_file }}"
+    regexp: >-
+      ^{{ (security_options.admin_principal ~ '@' ~ (security_options.realm | upper)) | regex_escape }}\s+
+    line: "{{ security_options.admin_principal }}@{{ security_options.realm | upper }} *"
+    insertbefore: EOF
+    state: present
+    create: true
+    mode: "0600"
+  notify: Restart kadmin
+
+- name: Apply KDC access-control changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Make sure the kdc service is started
+  ansible.builtin.service:
+    name: "{{ kdc_service_name }}"
+    state: started
+    enabled: true
+
+- name: Make sure the kadmin service is started
+  ansible.builtin.service:
+    name: "{{ kadmin_service_name }}"
+    state: started
+    enabled: true

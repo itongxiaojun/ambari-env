@@ -1,0 +1,143 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements. See the NOTICE file distributed with this
+# work for additional information regarding copyright ownership. The ASF
+# licenses this file to You under the Apache License, Version 2.0.
+
+ambari_deploy_platform_catalog:
+  schema_version: 1
+  platforms:
+    redhat-8:
+      display_name: Red Hat Enterprise Linux 8
+      operating_system: redhat
+      version: "8"
+      ansible_facts:
+        - centos-8
+        - centos_linux-8
+        - redhat-8
+        - red_hat_enterprise_linux-8
+        - red_hat_enterprise_linux_server-8
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: dnf
+      repository_format: rpm
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: false
+        package_build: false
+        image_build: false
+    rocky-8:
+      display_name: Rocky Linux 8
+      operating_system: rocky
+      version: "8"
+      ansible_facts:
+        - rocky-8
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: dnf
+      repository_format: rpm
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: true
+        package_build: true
+        image_build: true
+      docker:
+        bootstrap_script: setup-env-rocky.sh
+        repository_os: rocky
+    rocky-9:
+      display_name: Rocky Linux 9
+      operating_system: rocky
+      version: "9"
+      ansible_facts:
+        - rocky-9
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: dnf
+      repository_format: rpm
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: true
+        package_build: true
+        image_build: false
+      docker:
+        bootstrap_script: setup-env-rocky.sh
+        repository_os: rocky
+    ubuntu-22:
+      display_name: Ubuntu 22.04
+      operating_system: ubuntu
+      version: "22"
+      ansible_facts:
+        - ubuntu-22
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: apt
+      repository_format: deb
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: true
+        package_build: false
+        image_build: false
+      docker:
+        bootstrap_script: setup-env-ubuntu.sh
+        repository_os: ubuntu
+    kylin-v10:
+      display_name: Kylin Linux Advanced Server V10
+      operating_system: kylin
+      version: v10
+      ansible_facts:
+        - kylin-10
+        - kylin_linux_advanced_server-10
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: dnf
+      repository_format: rpm
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: false
+        package_build: true
+        image_build: false
+    uniontech-20:
+      display_name: UnionTech OS Server 20
+      operating_system: uniontech
+      version: "20"
+      ansible_facts:
+        - uniontech-20
+        - uniontech_os_server-20
+        - uos-20
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: dnf
+      repository_format: rpm
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: false
+        package_build: false
+        image_build: false
+    openeuler-22:
+      display_name: openEuler 22
+      operating_system: openeuler
+      version: "22"
+      ansible_facts:
+        - openeuler-22
+      architectures:
+        - x86_64
+        - aarch64
+      package_manager: dnf
+      repository_format: rpm
+      service_manager: systemd
+      capabilities:
+        existing_host_deployment: true
+        docker_deployment: false
+        package_build: true
+        image_build: false
