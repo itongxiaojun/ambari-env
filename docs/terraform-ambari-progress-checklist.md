@@ -2,11 +2,11 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.8（2026-12-10 00:30 更新，C5 以书面豁免收口） |
+| 文档版本 | v1.9（2026-12-10 00:35 更新，converge 实跑通过） |
 | 对照对象 | 计划文档 vs `fireflyer@192.168.100.103` 上的 `ambari-cluster` |
 | 计划来源 | [启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[需求里程碑](terraform-ambari-cluster-requirements.md#L283)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md) |
 | 现场基线 | 3 节点、56 个 host component、9 个服务；state serial 136，最后 apply 23:20；`plan -detailed-exitcode` = 0 |
-| 总览 | **51 个计划项：33 完成 / 9 部分 / 9 未完成**（按项计 65%；部分项按 0.5 折算约 74%）；另有 11 项代码改进（10 完成 / 1 待办） |
+| 总览 | **51 个计划项：33 完成 / 9 部分 / 9 未完成**（按项计 65%；部分项按 0.5 折算约 74%）；另有 11 项代码改进（11 完成 / 0 待办） |
 
 ## 图例
 
@@ -42,7 +42,7 @@
 - [x] **Tez 运行时改为 Java 8** —— 清理 `tez-site` / `hive-site` 的 `-Xlog` / `--add-opens`，设置 `JAVA_HOME`，修复 `hive.tez.java.opts`，并在配置变更后重装 `TEZ_CLIENT`；`verify-hive.sh` 通过。
 - [x] **MR / HBase 回归** —— `wordcount` 成功（`bigtop 1 / hadoop 1 / hello 4 / world 1 / yarn 1`）；HBase `1 active master, 2 servers`。
 - [x] **新增 `check-plan.sh` 触发器回归** —— 校验默认 plan 0、`node_count` / `ha_enabled` / `components` 变化会 replace；2026-12-10 实跑通过。
-- [ ] **在真实集群实跑 `converge.sh`** —— 目前只做了语法与 plan 验证，未对运行中集群执行。
+- [x] **在真实集群实跑 `converge.sh`** —— 2026-12-10 00:35 对 `ambari-cluster` 执行成功：9 服务、3 主机 HEALTHY、stale 0、`plan` 仍为 0。
 
 ---
 
@@ -141,7 +141,6 @@
 | 脚本未从零验证（clean-room） | 步骤 6、L3、L4 | D1 clean-room 重建 | 新集群 9 服务 + Hive 通过；state 哈希=工作树 |
 | 未启用 Kerberos / Ranger 插件 | 安全 4 项 | D2、D3（或记录不启用决策） | `security_type=KERBEROS` 或决策记录 |
 | FreeIPA 已退出 | 安全 1 项 | D4：重启复验或移出范围 | 容器 Up 或文档明确 |
-| converge.sh 未在真实集群实跑 | M1、L4 | 维护窗口执行 `converge.sh`，确认服务仍 STARTED | 收敛成功且 `plan` 仍为 0 |
 | 无统一测试与门禁 | L4、M4 | E1：按需求 M4 落地 | `make verify` 全绿并归档 |
 | state 仅本地、无 backend | M1、E3 | E3：接入远端 backend + 锁 | 多人/多机可安全协作 |
 
@@ -162,6 +161,7 @@
 | 最近提交 | `6c4d8a4`、`cab23a4`、`b0429dd`、`996d70c` |
 | Provider 验收环境 | `community330_ranger24` 已于 2026-12-10 退役；容器/代理已删，本地 state 已归档 |
 | 告警豁免 | DataNode storage 按 [EX-01](terraform-ambari-alert-exemptions.md) 豁免（2027-01-10 复核） |
+| 最近验证 | `converge.sh` 2026-12-10 00:35 实跑成功；`plan` 仍 0 |
 | stale_configs | 0 |
 | 磁盘 | 938G 中已用 741G（84%），可用 150G |
 

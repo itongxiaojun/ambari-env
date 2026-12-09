@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.8（基于 2026-12-10 00:30 的现场复核） |
+| 文档版本 | v1.9（基于 2026-12-10 00:35 的现场复核） |
 | 日期 | 2026-12-09 |
 | 对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
 | 环境 | `fireflyer@192.168.100.103`，集群 `ambari-cluster`，`BIGTOP-3.3.0` |
@@ -35,9 +35,8 @@
 
 **当前阻塞项（按优先级）**：
 
-1. `converge.sh` 尚未在真实集群完整实跑。
-2. clean-room 重建未做。
-3. 剩余为 P2：Kerberos、Ranger 插件、FreeIPA、生命周期/Provider。
+1. clean-room 重建未做。
+2. 剩余为 P2：Kerberos、Ranger 插件、FreeIPA、生命周期/Provider。
 
 ---
 
