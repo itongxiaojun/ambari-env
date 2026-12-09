@@ -8,6 +8,8 @@ locals {
   subnet      = "192.168.48.0/24"
   domain      = "${local.name}.local"
   ambari_port = 28080
+  # HA 下第二个 ResourceManager 的宿主端口；派生自 Ambari 端口，避免多套集群冲突。
+  ha_rm2_port = local.ambari_port - 2
   db_password = "ambari"
 
   # 由 scripts/ambari-cluster.py 的蓝图部署；两处需保持一致。
@@ -108,6 +110,7 @@ resource "terraform_data" "cluster" {
       CLUSTER_SUBNET     = local.subnet
       CLUSTER_DOMAIN     = local.domain
       AMBARI_PORT        = tostring(local.ambari_port)
+      HA_RM2_PORT        = tostring(local.ha_rm2_port)
       AMBARI_DB_PASSWORD = local.db_password
       EXTRA_PORTS        = join(" ", local.published_ports)
       HA_ENABLED         = tostring(var.ha_enabled)

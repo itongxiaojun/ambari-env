@@ -51,8 +51,8 @@ run_in_node() {
 
 wait_systemd() {
   local container=$1 attempt state
-  # 容器内 systemd 首次启动可能超过 1 分钟（宿主机负载高时更慢），给到 180s。
-  for ((attempt = 1; attempt <= 90; attempt++)); do
+  # 容器内 systemd 首次启动可能超过 1 分钟（宿主机负载高时更慢），给到 600s。
+  for ((attempt = 1; attempt <= 300; attempt++)); do
     state=$(remote "docker exec ${container} systemctl is-system-running 2>/dev/null" || true)
     case $state in
     running | degraded) return 0 ;;
@@ -95,7 +95,7 @@ create_nodes() {
     fi
     # HA 时第二个 master 上也有 ResourceManager，单独映射一个宿主端口便于访问 active RM
     if [[ ${HA_ENABLED:-false} == "true" && $i -eq 2 ]]; then
-      extra+=" -p 28078:8088"
+      extra+=" -p ${HA_RM2_PORT:-28078}:8088"
     fi
     if remote "docker container inspect ${name} >/dev/null 2>&1"; then
       local existing

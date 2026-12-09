@@ -163,7 +163,7 @@ docker exec ambari-cluster-node1 bash -c 'HADOOP_USER_NAME=yarn yarn rmadmin -ge
 docker exec ambari-cluster-node1 hdfs getconf -confKey fs.defaultFS   # hdfs://bigtopcluster
 ```
 
-HA 模式下 YARN 有两个 ResourceManager，`8088` 分别映射到宿主 `28088`（rm1，standby）与 `28078`（rm2，active）；访问 active 用 `http://<docker-host>:28078/cluster`。
+HA 模式下 YARN 有两个 ResourceManager，`8088` 分别映射到宿主 `28088`（rm1，standby）与 `28078`（rm2，active，等于 `ambari_port - 2`）；访问 active 用 `http://<docker-host>:28078/cluster`。
 
 > 两个已知的栈行为（脚本已处理）：`dfs.ha.fencing.methods` 不配会导致 ZKFC 拒绝启动；Ambari 建集群时 `core-site.fs.defaultFS` 仍写 `localhost`，脚本在创建后自动改为 `hdfs://bigtopcluster` 再拉起 YARN。
 

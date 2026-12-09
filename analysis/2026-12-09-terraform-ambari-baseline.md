@@ -57,7 +57,7 @@
 ## 7. 未闭环
 
 - 磁盘 84%（149G 可用）；DataNode 阈值 80% 导致 3 个 CRITICAL 仍存在，按 [EX-01](../docs/terraform-ambari-alert-exemptions.md) 书面豁免（2027-01-10 复核）。
-- 相关代码/文档已提交；`converge.sh` 已于 2026-12-10 00:35 实跑成功；clean-room 重建未做。
+- 相关代码/文档已提交；`converge.sh` 已于 2026-12-10 00:35 实跑成功；clean-room 首轮尝试停在 HA YARN `/ats/done`，临时集群已清理。
 - Kerberos、Ranger 授权插件、FreeIPA（容器 `Exited (137)`）未处理。
 
 ## 8. 复核命令

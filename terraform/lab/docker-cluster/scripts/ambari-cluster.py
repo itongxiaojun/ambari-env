@@ -85,6 +85,7 @@ def call(method, path, body=None, timeout=120):
 
 def ranger_configs(host):
     """Ranger 用 controller 上已有的 PostgreSQL（ambari-server.sh 已给 postgres 设密码）。"""
+    passwords = ranger_credentials()
     jdbc = f"jdbc:postgresql://{host}:5432/ranger"
     return [
         {
@@ -97,8 +98,11 @@ def ranger_configs(host):
                 "db_root_user": "postgres",
                 "db_root_password": "postgres",
                 "create_db_dbuser": "true",
-                "ranger_admin_password": "admin",
-                "admin_password": "admin",
+                "ranger_admin_password": passwords["ranger_admin_password"],
+                "admin_password": passwords["admin_password"],
+                "rangerusersync_user_password": passwords["rangerusersync_user_password"],
+                "rangertagsync_user_password": passwords["rangertagsync_user_password"],
+                "keyadmin_user_password": passwords["keyadmin_user_password"],
                 "ranger_privelege_user_jdbc_url": jdbc,
                 "xasecure.audit.destination.solr": "false",
                 "xasecure.audit.destination.db": "true",

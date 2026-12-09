@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.9（基于 2026-12-10 00:35 的现场复核） |
+| 文档版本 | v2.0（2026-12-10 01:15 的 clean-room 尝试） |
 | 日期 | 2026-12-09 |
 | 对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
 | 环境 | `fireflyer@192.168.100.103`，集群 `ambari-cluster`，`BIGTOP-3.3.0` |
@@ -195,13 +195,14 @@
 ### D1 用当前工作树做一次 clean-room 重建
 
 - [ ] **动作**
-  - 当前 state 脚本哈希 `87045d…`，工作树 `b0453d…`：现有集群不是用当前脚本从零装出来的。
-  - 在独立目录/独立 state 中复制配置，改 `name/subnet/domain/端口`（避免销毁现场），从空 state 执行 `apply`；或安排窗口对现场 `destroy + apply`。
-  - 重点验证：当前 `node-prepare.sh`、`cluster-init.sh`、`ambari-cluster.py` 全链路无人工干预。
+  - 2026-12-10 00:35 在 `.tmp/docker-cluster-cleanroom` 以 `ambari-cleanroom` / `192.168.49.0/24` / `29080` 起了一套独立 3 节点集群。
+  - 发现并修复：systemd 等待 180s → 600s（宿主机负载高）；Ranger 初始口令改为生成口令（原 `admin` 不满足 8 位校验）。
+  - 仍阻塞：HA 初始创建时 YARN RM 报 `DFS directory '/ats/done/' does not exist`，请求停在 85%；clean-room 已销毁，现场集群未动。
 - **验收**
   - 新集群 3 节点 HEALTHY、9 服务、Hive 查询通过；`state` 中的 `scripts` 哈希与工作树一致；`plan` 再跑为 `No changes`。
 - **证据**
-  - 当前 state 与工作树哈希不一致（见上），是当前最大的“不可复现”风险。
+  - 2026-12-10 01:10 clean-room apply 在 85% 停滞，任务 `resourcemanager.py` 报 `/ats/done` 缺失；已 `destroy` 并手动清理容器/网络。
+  - 下一步：在 HA 初始创建阶段先确保 HDFS nameservice 就绪/预建 `/ats/done`，或调整 YARN 启动顺序，再重试。
 
 ### D2 启用 Kerberos（或明确不做）
 

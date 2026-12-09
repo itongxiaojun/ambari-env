@@ -2,11 +2,11 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.9（2026-12-10 00:35 更新，converge 实跑通过） |
+| 文档版本 | v2.0（2026-12-10 01:15 更新，clean-room 首轮尝试） |
 | 对照对象 | 计划文档 vs `fireflyer@192.168.100.103` 上的 `ambari-cluster` |
 | 计划来源 | [启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[需求里程碑](terraform-ambari-cluster-requirements.md#L283)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md) |
 | 现场基线 | 3 节点、56 个 host component、9 个服务；state serial 136，最后 apply 23:20；`plan -detailed-exitcode` = 0 |
-| 总览 | **51 个计划项：33 完成 / 9 部分 / 9 未完成**（按项计 65%；部分项按 0.5 折算约 74%）；另有 11 项代码改进（11 完成 / 0 待办） |
+| 总览 | **51 个计划项：33 完成 / 9 部分 / 9 未完成**（按项计 65%；部分项按 0.5 折算约 74%）；另有 13 项代码改进（13 完成 / 0 待办） |
 
 ## 图例
 
@@ -43,6 +43,8 @@
 - [x] **MR / HBase 回归** —— `wordcount` 成功（`bigtop 1 / hadoop 1 / hello 4 / world 1 / yarn 1`）；HBase `1 active master, 2 servers`。
 - [x] **新增 `check-plan.sh` 触发器回归** —— 校验默认 plan 0、`node_count` / `ha_enabled` / `components` 变化会 replace；2026-12-10 实跑通过。
 - [x] **在真实集群实跑 `converge.sh`** —— 2026-12-10 00:35 对 `ambari-cluster` 执行成功：9 服务、3 主机 HEALTHY、stale 0、`plan` 仍为 0。
+- [x] **clean-room 首轮修复：systemd 等待** —— 180s → 600s，避免高负载下误判。
+- [x] **clean-room 首轮修复：Ranger 初始口令** —— 改用 `ranger_credentials()` 生成口令，满足 8 位校验。
 
 ---
 
@@ -161,7 +163,7 @@
 | 最近提交 | `6c4d8a4`、`cab23a4`、`b0429dd`、`996d70c` |
 | Provider 验收环境 | `community330_ranger24` 已于 2026-12-10 退役；容器/代理已删，本地 state 已归档 |
 | 告警豁免 | DataNode storage 按 [EX-01](terraform-ambari-alert-exemptions.md) 豁免（2027-01-10 复核） |
-| 最近验证 | `converge.sh` 2026-12-10 00:35 实跑成功；`plan` 仍 0 |
+| 最近验证 | `converge.sh` 实跑成功；clean-room 首轮停在 HA YARN `/ats/done`，临时集群已清理 |
 | stale_configs | 0 |
 | 磁盘 | 938G 中已用 741G（84%），可用 150G |
 
