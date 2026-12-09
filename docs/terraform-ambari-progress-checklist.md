@@ -6,7 +6,7 @@
 | 对照对象 | 计划文档 vs `fireflyer@192.168.100.103` 上的 `ambari-cluster` |
 | 计划来源 | [启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[需求里程碑](terraform-ambari-cluster-requirements.md#L283)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md) |
 | 现场基线 | 3 节点、56 个 host component、9 个服务；state serial 136，最后 apply 23:20；`plan -detailed-exitcode` = 0 |
-| 总览 | **51 个计划项：31 完成 / 9 部分 / 11 未完成**（按项计 61%；部分项按 0.5 折算约 70%）；另有 10 项代码改进（9 完成 / 1 待办） |
+| 总览 | **51 个计划项：31 完成 / 9 部分 / 11 未完成**（按项计 61%；部分项按 0.5 折算约 70%）；另有 11 项代码改进（10 完成 / 1 待办） |
 
 ## 图例
 
@@ -41,6 +41,7 @@
 - [x] **提交代码/文档** —— 2026-12-09 23:57 提交 `6c4d8a4`（18 files，+1670/-69）；其他既有改动未纳入。
 - [x] **Tez 运行时改为 Java 8** —— 清理 `tez-site` / `hive-site` 的 `-Xlog` / `--add-opens`，设置 `JAVA_HOME`，修复 `hive.tez.java.opts`，并在配置变更后重装 `TEZ_CLIENT`；`verify-hive.sh` 通过。
 - [x] **MR / HBase 回归** —— `wordcount` 成功（`bigtop 1 / hadoop 1 / hello 4 / world 1 / yarn 1`）；HBase `1 active master, 2 servers`。
+- [x] **新增 `check-plan.sh` 触发器回归** —— 校验默认 plan 0、`node_count` / `ha_enabled` / `components` 变化会 replace；2026-12-10 实跑通过。
 - [ ] **在真实集群实跑 `converge.sh`** —— 目前只做了语法与 plan 验证，未对运行中集群执行。
 
 ---

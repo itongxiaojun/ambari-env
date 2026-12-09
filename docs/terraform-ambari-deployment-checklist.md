@@ -87,6 +87,7 @@
   - 脚本哈希差异（state `87045d…` vs 工作树 `8e544b…`）不再触发替换，`plan` 为 0。
 - **证据**
   - 2026-12-09 22:43 实测：默认 plan exit 0；`node_count=4` / `ha=false` → `3 to add, 3 to destroy`（topology + cluster + recover）。
+  - 2026-12-10：`bash ./check-plan.sh` 通过（默认 0；node_count/ha/components 均触发 replacement）。
 
 ### B3 固定 `ha_enabled` 的传入方式，消除 output 漂移
 

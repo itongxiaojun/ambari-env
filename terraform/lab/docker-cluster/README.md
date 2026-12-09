@@ -77,6 +77,7 @@ docker exec ambari-cluster-node1 rpm -qi ambari-server | head -5
 - 重复 `apply`：已存在的网络/容器复用；`dnf install`、schema 判定、`setup` 指纹与 `systemctl restart` 都做了幂等处理，第二次 `plan` 无变更。
 - 拓扑变化（`node_count`、`ha_enabled`、`components`、镜像、仓库）由独立的 `terraform_data.topology` 触发集群重建；脚本哈希只记录、不触发重建。
 - 从旧版本升级：首次 `apply` 只新增 `terraform_data.topology` 指纹，不会重建已有集群；之后拓扑参数变化才会触发重建。
+- 触发器回归：`bash ./check-plan.sh` 校验默认 `plan` 无变更，`node_count` / `ha_enabled` / `components` 变化会触发 replacement。
 - `terraform destroy`：删除本次创建的容器与网络，不动宿主机其他对象。
 
 ## 脚本变更后的收敛
