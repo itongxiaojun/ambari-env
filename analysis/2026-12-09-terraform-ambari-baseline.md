@@ -38,7 +38,7 @@
 | --- | --- |
 | Ambari 请求 | 66：44 COMPLETED / 19 FAILED / 3 ABORTED |
 | 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
-| CRITICAL | DataNode 所在宿主机 `/` 89% 已用（103G 可用）；DataNode 侧仍报 89% > 阈值 |
+| CRITICAL | DataNode 侧 84%（150G 可用），仍超过默认 critical 80% / warning 75% 阈值 |
 | WARNING | VMAGENT / VICTORIAMETRICS_SERVER 版本 `UNKNOWN` |
 | UNKNOWN | 3 台 `ambari_agent_disk_usage`（缺 `cluster-env` 键，噪声） |
 
@@ -50,13 +50,17 @@
 - Ranger 登录：清理 `x_auth_sess` 失败/锁定记录，通过 `/login` 验证并重启 RANGER 服务（未修改口令）。
 - `endpoints` 去重；`services` 输出修正为 9 个；新增 `converge.sh`。
 
-## 6. 未闭环
+## 6. 环境退役
 
-- 磁盘 89%（103G 可用），3 个 DataNode CRITICAL 告警仍未清除。
+- Provider 验收环境 `community330_ranger24` 已于 2026-12-10 退役：3 个容器、`ranger24-ui-proxy`、`ranger-ui-proxy` 已删除；本地 state 重命名为 `terraform.tfstate.retired-20261210`。
+
+## 7. 未闭环
+
+- 磁盘 84%（150G 可用），DataNode 阈值 80% 导致 3 个 CRITICAL 仍未清除。
 - 相关代码/文档已提交 `6c4d8a4`；`converge.sh` 未在真实集群完整实跑；clean-room 重建未做。
 - Kerberos、Ranger 授权插件、FreeIPA（容器 `Exited (137)`）未处理。
 
-## 7. 复核命令
+## 8. 复核命令
 
 ```bash
 cd terraform/lab/docker-cluster

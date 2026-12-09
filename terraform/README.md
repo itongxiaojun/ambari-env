@@ -7,7 +7,7 @@
 
 ## 执行方式
 
-需要 Terraform 1.4+、本地 Bash、已核对的 SSH 主机密钥和支持非交互登录的 SSH 密钥。目标账户须能运行 Docker、写入实验状态目录。当前配置针对 `community330_ranger24` 及其已有的容器名和 Docker 网络。
+需要 Terraform 1.4+、本地 Bash、已核对的 SSH 主机密钥和支持非交互登录的 SSH 密钥。目标账户须能运行 Docker、写入实验状态目录。当前配置针对 `community330_ranger24` 及其已有的容器名和 Docker 网络；该环境已于 2026-12-10 退役，配置保留为参考。
 
 ```bash
 cd terraform

@@ -27,7 +27,7 @@
 | Ambari Provider | [provider-ambari/](../terraform/provider-ambari/README.md) | P0/P1 已验收：`ambari_cluster`、`ambari_privilege` 与 6 个数据源 | P2 Blueprint、P3 配置/服务、P4 升级未实现 |
 | 部署编排 | 镜像内 `ambari_deploy` | 13 个阶段：`docker_environment`→`apply_blueprint`→`post_install`，单次约 11 分钟 | 声明式外衣下的过程式工具，不可增量、不可漂移检测 |
 | 制品与仓库 | Jenkins `Ambari-3.1.0-rpm`、`scripts/build/*` | 构建 15 个 RPM、createrepo、发布 Nexus、安装验证 | Terraform 侧未锁定构建号与摘要 |
-| 现场环境 | `community330_ranger24` | BIGTOP-3.3.0、3 主机、9 服务、`security_type=NONE` | 未纳入 Terraform 状态 |
+| 现场环境 | `community330_ranger24` | BIGTOP-3.3.0、3 主机、9 服务、`security_type=NONE`；已于 2026-12-10 退役 | 当前主线为 `ambari-cluster`；Provider 验收环境需重建后重新导入 |
 
 ## 3. 分层设计
 

@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.6（基于 2026-12-10 00:10 的现场复核） |
+| 文档版本 | v1.7（基于 2026-12-10 00:20 的现场复核） |
 | 日期 | 2026-12-09 |
 | 对象 | [`terraform/lab/docker-cluster`](../terraform/lab/docker-cluster/README.md) |
 | 环境 | `fireflyer@192.168.100.103`，集群 `ambari-cluster`，`BIGTOP-3.3.0` |
@@ -35,9 +35,9 @@
 
 **当前阻塞项（按优先级）**：
 
-1. 工作树未提交、未从零验证当前脚本。
-2. 宿主机磁盘 89%，3 个 DataNode 告警仍 CRITICAL；Ranger 口令告警已转 OK。
-3. `converge.sh` 尚未在真实集群实跑。
+1. 宿主机磁盘 84%，但 DataNode 阈值（critical 80%）导致 3 个 CRITICAL 仍在。
+2. `converge.sh` 尚未在真实集群完整实跑。
+3. clean-room 重建未做。
 
 ---
 
@@ -162,13 +162,13 @@
 ### C5 清理磁盘并让 DataNode 告警归零
 
 - [ ] **动作**
-  - 现状：宿主机 `/` 938G 已用 788G（89%），可用 103G；已清理 2026-12-07 的旧 Ambari 测试容器与 build cache，释放约 32G。
+  - 现状：宿主机 `/` 938G 已用 741G（84%），可用 150G；已删除 ranger24 容器、未用镜像与 build cache，累计释放约 78G。
   - 先 `docker builder prune`，再 review 后清理停止的容器/旧镜像；不要直接 `docker system prune -a --volumes`。
   - 清理后观察 `datanode_storage`、`datanode_storage_percent` 是否转 OK；不行再评估扩容或调整阈值（YARN 已临时放宽到 95%，只是绕过）。
 - **验收**
   - `df -h /` 使用率 ≤ 85%（或可用 ≥ 100G）；HDFS 相关 CRITICAL 告警消失。
 - **证据**
-  - 当前磁盘相关 3 个 CRITICAL：node2/node3 `datanode_storage` + `datanode_storage_percent`（DataNode 侧 89% > 阈值）；Ranger 口令告警已转 OK。
+  - 当前磁盘相关 3 个 CRITICAL：DataNode 侧 84%，仍超过默认 critical 80% / warning 75% 阈值；Ranger 口令告警已转 OK。
 
 ### C6 文档口径同步
 
@@ -270,8 +270,9 @@
 | 最后失败 | 2026-12-09 21:07:33（Ranger Usersync，keytool 口令 <6 字符） |
 | 最后成功 | 2026-12-09 21:23:05 |
 | 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
-| 磁盘 | `/` 938G，已用 788G（89%），可用 103G |
+| 磁盘 | `/` 938G，已用 741G（84%），可用 150G |
 | 安全 | `security_type=NONE`；Ranger HDFS/Hive 插件 `No` |
+| Provider 验收环境 | `community330_ranger24` 已于 2026-12-10 退役（容器/代理已删，state 已归档） |
 
 ## 附录 B：常用复核命令
 

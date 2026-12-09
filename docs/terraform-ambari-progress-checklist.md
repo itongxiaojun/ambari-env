@@ -2,7 +2,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 文档版本 | v1.6（2026-12-10 00:10 更新，旧测试容器清理） |
+| 文档版本 | v1.7（2026-12-10 00:20 更新，旧容器/镜像清理完成） |
 | 对照对象 | 计划文档 vs `fireflyer@192.168.100.103` 上的 `ambari-cluster` |
 | 计划来源 | [启动链路验证记录](docker-cluster-bootstrap-validation.md)、[Hive/Ranger 方案](docker-cluster-hive-ranger-plan.md)、[全生命周期方案](terraform-ambari-lifecycle.md)、[需求里程碑](terraform-ambari-cluster-requirements.md#L283)、[Provider 规划](../terraform/provider-ambari/ROADMAP.md) |
 | 现场基线 | 3 节点、56 个 host component、9 个服务；state serial 136，最后 apply 23:20；`plan -detailed-exitcode` = 0 |
@@ -129,7 +129,7 @@
 - [x] **Hive 完整冒烟** —— ✅ Tez Java 8 修复后 `verify-hive.sh` 通过（建库/写入/读回/清理）。
 - [x] **Ranger Admin 登录** —— ✅ 2026-12-09 23:45 通过 `/login` 使用 `ranger.json` 口令登录成功，`/service/plugins/policies` 返回 200；RANGER_ADMIN / RANGER_USERSYNC 均 STARTED。
 - [ ] **告警基线** —— ❌ 3 CRITICAL（node2/node3 DataNode storage + storage_percent）；Ranger 口令告警已随登录修复转 OK。
-- [ ] **磁盘** —— ⚠️ 宿主机 `/` 89% 已用、103G 可用；已清理 11 个旧测试容器（约 32G），DataNode 仍报 89% > 阈值。
+- [ ] **磁盘** —— ⚠️ 宿主机 `/` 84% 已用、150G 可用；已删除 ranger24 容器与未用镜像。DataNode 告警阈值为 warning 75% / critical 80%，84% 仍报 CRITICAL。
 - [x] **请求收敛** —— 48 个请求：28 完成 / 17 失败 / 3 中止；最后失败 21:07:33，此后 14 连 `COMPLETED` 至 21:23:05。
 
 ---
@@ -139,7 +139,7 @@
 | 差距 | 影响的计划项 | 行动 | 验收 |
 | --- | --- | --- | --- |
 | 脚本未从零验证（clean-room） | 步骤 6、L3、L4 | D1 clean-room 重建 | 新集群 9 服务 + Hive 通过；state 哈希=工作树 |
-| 磁盘 89%、3 个 DataNode CRITICAL | A8、A9、L4 | C5：继续清理旧 ranger24 容器/未用镜像或扩容 | 使用率 ≤85%，DataNode 告警归零 |
+| 磁盘 84%、3 个 DataNode CRITICAL | A8、A9、L4 | C5：扩容，或评估把 DataNode 阈值调到 85/90（需书面决策） | 告警 OK 或有书面豁免 |
 | 未启用 Kerberos / Ranger 插件 | 安全 4 项 | D2、D3（或记录不启用决策） | `security_type=KERBEROS` 或决策记录 |
 | FreeIPA 已退出 | 安全 1 项 | D4：重启复验或移出范围 | 容器 Up 或文档明确 |
 | converge.sh 未在真实集群实跑 | M1、L4 | 维护窗口执行 `converge.sh`，确认服务仍 STARTED | 收敛成功且 `plan` 仍为 0 |
@@ -160,8 +160,9 @@
 | plan | `terraform plan -detailed-exitcode` = 0（No changes） |
 | 请求 | 66：44 / 19 / 3；最后失败 23:36:16，最后成功 23:44:35 |
 | 告警 | 79 OK / 3 CRITICAL / 1 WARNING / 3 UNKNOWN |
-| 最近提交 | `6c4d8a4`（2026-12-09 23:57） |
+| 最近提交 | `6c4d8a4`、`cab23a4`、`b0429dd`、`996d70c` |
+| Provider 验收环境 | `community330_ranger24` 已于 2026-12-10 退役；容器/代理已删，本地 state 已归档 |
 | stale_configs | 0 |
-| 磁盘 | 938G 中已用 788G（89%），可用 103G |
+| 磁盘 | 938G 中已用 741G（84%），可用 150G |
 
 > 行动项的具体命令与交付门槛见 [交付检查清单](terraform-ambari-deployment-checklist.md)；本清单只回答“计划做到哪、差在哪”。
