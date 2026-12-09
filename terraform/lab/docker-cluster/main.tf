@@ -13,6 +13,14 @@ locals {
   # 由 scripts/ambari-cluster.py 的蓝图部署；两处需保持一致。
   services = ["ZOOKEEPER", "HDFS", "YARN", "MAPREDUCE2", "VICTORIAMETRICS"]
 
+  # 宿主机端口映射（只在 master 节点）：宿主端口 -> 容器端口
+  published_ports = [
+    "28088:8088",  # YARN ResourceManager UI / REST
+    "28070:50070", # HDFS NameNode UI
+    "28098:19888", # MapReduce JobHistory UI
+    "28428:8428",  # VictoriaMetrics
+  ]
+
   nodes = [for index in range(var.node_count) : {
     name      = "node${index + 1}"
     container = "${local.name}-node${index + 1}"
@@ -61,6 +69,7 @@ resource "terraform_data" "cluster" {
       CLUSTER_DOMAIN     = local.domain
       AMBARI_PORT        = tostring(local.ambari_port)
       AMBARI_DB_PASSWORD = local.db_password
+      EXTRA_PORTS        = join(" ", local.published_ports)
     }
   }
 
@@ -81,6 +90,7 @@ resource "terraform_data" "cluster" {
       CLUSTER_DOMAIN     = self.triggers_replace.domain
       AMBARI_PORT        = self.triggers_replace.port
       AMBARI_DB_PASSWORD = ""
+      EXTRA_PORTS        = ""
     }
   }
 }
@@ -107,6 +117,17 @@ output "ambari" {
     url  = "http://<docker-host>:${local.ambari_port}"
     port = local.ambari_port
     user = "admin"
+  }
+}
+
+output "endpoints" {
+  description = "宿主机上可直接访问的 Web 入口。"
+  value = {
+    ambari          = "http://<docker-host>:${local.ambari_port}"
+    yarn            = "http://<docker-host>:28088"
+    hdfs            = "http://<docker-host>:28070"
+    jobhistory      = "http://<docker-host>:28098"
+    victoriametrics = "http://<docker-host>:28428"
   }
 }
 

@@ -86,7 +86,13 @@ create_nodes() {
     local name ip extra=""
     name=$(container_name "$i")
     ip=$(node_ip "$i")
-    [[ $i -eq 1 ]] && extra=" -p ${port}:8080"
+    if [[ $i -eq 1 ]]; then
+      extra=" -p ${port}:8080"
+      local mapping
+      for mapping in ${EXTRA_PORTS:-}; do
+        extra+=" -p ${mapping}"
+      done
+    fi
     if remote "docker container inspect ${name} >/dev/null 2>&1"; then
       local existing
       existing=$(remote "docker inspect --format '{{.Config.Image}}' ${name}")

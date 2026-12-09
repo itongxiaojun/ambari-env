@@ -22,6 +22,8 @@
 | A8 | 服务部署 | 通过：`ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2` 全部 `STARTED` |
 | A9 | 集群健康 | 通过：3 台主机 `HEALTHY` |
 | A10 | VictoriaMetrics | 通过：`VICTORIAMETRICS_SERVER`、`VMAGENT` 均 `STARTED`（single 模式） |
+| A11 | MapReduce 作业 | 通过：`wordcount` 作业 `FINISHED/SUCCEEDED`，输出 `bigtop 2 / hadoop 2 / hello 4 / world 1 / yarn 2` |
+| A12 | Web 入口 | 通过：Ambari `28080`、YARN `28088`、HDFS `28070`、JobHistory `28098`、VM `28428` 均可访问 |
 
 ## 2. 关键证据
 
@@ -98,6 +100,8 @@ server.jdbc.postgres.schema=ambari
 | 6 | 服务部署卡在 INSTALL / 8% | 仓库版本名写成 `3.3.0-nexus`，Ambari 用它拼包名得到 `hadoop_3_3_0_nexus`，Nexus 仓库里只有 `hadoop_3_3_0` | 仓库版本必须是数字形式 `3.3.0` |
 | 7 | 集群创建请求停在 PENDING、`total_hosts=0` | 删除集群后 Agent 仍绑定旧 cluster id，新集群看不到主机 | 重建环境（或先等 `/api/v1/hosts` 全部注册）再创建集群；入口脚本已加 `wait_agents` |
 | 8 | `ambari-cluster-node3 的 systemd 未就绪` | 容器内 systemd 首次启动在负载高时会超过 60s | 等待上限从 60s 提到 180s |
+| 10 | `wordcount` 报 `Permission denied: user=root ... inode="/user"` | 作业 staging 目录在 `/user/<user>`，root 无写权限 | 以 `HADOOP_USER_NAME=hdfs` 建 `/user/root` 并 `chown root` 后再提交 |
+| 11 | NodeManager `UNHEALTHY`（`yarn node -list` 为 0） | 宿主机磁盘使用率 92%，超过 YARN 默认 90% 阈值 | 蓝图加 `yarn-site`：`max-disk-utilization-per-disk-percentage=95` |
 | 9 | 加 VictoriaMetrics 后创建集群 400：`Missing required properties` | 栈把 VM 的路径类配置标成 `require-input`，栈默认值不会被沿用，必须在蓝图 `configurations` 里显式给出 | 蓝图补 `victoriametrics` / `victoriametrics-scrape` / `victoriametrics-env` 三组路径配置 |
 
 ## 5. 复现

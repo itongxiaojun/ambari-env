@@ -18,6 +18,16 @@
 
 以下值由配置推导，不占输入位（改 `main.tf` 的 `locals` 即可）：集群名 `ambari-cluster`、子网 `192.168.48.0/24`、域名 `<cluster>.local`、Ambari 端口 `28080`、DB 口令 `ambari`、容器名与节点 IP。
 
+## 访问入口（宿主机端口已映射）
+
+| 服务 | 地址 |
+| --- | --- |
+| Ambari | `http://<docker-host>:28080` |
+| YARN ResourceManager | `http://<docker-host>:28088/cluster` |
+| HDFS NameNode | `http://<docker-host>:28070` |
+| MapReduce JobHistory | `http://<docker-host>:28098` |
+| VictoriaMetrics | `http://<docker-host>:28428`（`/health`、`/vmui`） |
+
 ## 执行
 
 ```bash
@@ -68,6 +78,29 @@ docker exec ambari-cluster-node1 rpm -qi ambari-server | head -5
 默认部署 `ZOOKEEPER`、`HDFS`、`YARN`、`MAPREDUCE2`、`VICTORIAMETRICS` 五个服务（master 组 1 台、worker 组 N-1 台，ZK 与 VMAGENT 全节点），组件与配置使用 BIGTOP-3.3.0 栈默认值；安装包由 Ambari 从已注册的 Nexus 仓库版本下发。
 
 VictoriaMetrics 走栈默认的 **single 模式**：`VICTORIAMETRICS_SERVER`（全功能单机进程）在 master，`VMAGENT` 在全部节点做抓取；分布式模式的 `VMSTORAGE/VMINSERT/VMSELECT` 在 single 模式下不允许出现。
+
+## MR 冒烟测试
+
+```bash
+# 1) 准备输入（HDFS）
+docker exec ambari-cluster-node1 bash -c '
+  printf "hello world\nhello hadoop\nhello bigtop\nhello yarn\n" > /tmp/input.txt
+  hadoop fs -mkdir -p /tmp/mr/input && hadoop fs -put -f /tmp/input.txt /tmp/mr/input/input.txt
+  # 提交作业的 staging 目录在 /user/<user>，root 用户需要先建好并 chown
+  HADOOP_USER_NAME=hdfs hadoop fs -mkdir -p /user/root
+  HADOOP_USER_NAME=hdfs hadoop fs -chown -R root:root /user/root
+'
+
+# 2) 跑 wordcount（Bigtop 3.3.0 自带 examples jar）
+docker exec ambari-cluster-node1 bash -c '
+  hadoop fs -rm -r -f /tmp/mr/output
+  yarn jar /usr/bigtop/3.3.0/usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar \
+    wordcount /tmp/mr/input /tmp/mr/output
+  hadoop fs -cat /tmp/mr/output/part-r-00000
+'
+```
+
+实测输出：`bigtop 2 / hadoop 2 / hello 4 / world 1 / yarn 2`，作业 `job_…_0001` 状态 `FINISHED/SUCCEEDED`。
 
 ## 已知边界
 

@@ -50,6 +50,12 @@ CONFIGURATIONS = [
         }
     },
     {
+        # 宿主机磁盘使用率较高（>90%）时 NodeManager 会被判为 UNHEALTHY，放宽阈值。
+        "yarn-site": {
+            "yarn.nodemanager.disk-health-checker.max-disk-utilization-per-disk-percentage": "95",
+        }
+    },
+    {
         "victoriametrics-env": {
             "victoriametrics_binary_dir": "/usr/lib/ambari-metrics/providers/victoriametrics/bin",
             "victoriametrics_config_dir": "/etc/ambari-metrics/victoriametrics",
