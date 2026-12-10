@@ -1,0 +1,216 @@
+Project: AMBARI
+Issue Type: Bug
+Summary: BIGTOP stack heap properties are stored without JVM units and break NameNode/DataNode startup
+Priority: Critical
+Affects Version/s: 3.1.0, trunk
+Components: stacks/BIGTOP, ambari-server, ambari-web
+Labels: bigtop hdfs hbase heap startup configuration
+Environment: Ambari 3.1.0.0-SNAPSHOT; BIGTOP 3.2.0/3.6.0 stack resources; Rocky Linux 8.10; HDFS HA enabled.
+
+h2. Description
+
+BIGTOP HDFS/HBase stack templates insert heap properties into JVM options without a unit. When an integer MB value such as {{6144}} is stored through the new Ambari UI, a direct REST config update, or a Blueprint, the generated {{hadoop-env.sh}} contains:
+
+{code:bash}
+-Xms6144 -Xmx6144
+{code}
+
+The JVM interprets this as 6144 bytes and fails:
+
+{code:none}
+Error occurred during initialization of VM
+Too small maximum heap
+{code}
+
+This prevents NameNode and DataNode startup and exposes the same risk for HBase Master/RegionServer.
+
+h3. Observed behavior
+
+On a 3-node BIGTOP 3.3.0 cluster using BIGTOP 3.2.0 stack resources:
+
+# NameNode heap was changed in the new Ambari Web UI to 6 GB.
+# Ambari persisted {{hadoop-env/namenode_heapsize = 6144}}.
+# The generated {{/etc/hadoop/conf/hadoop-env.sh}} contained:
+{code:bash}
+HADOOP_NAMENODE_INIT_HEAPSIZE="-Xms6144"
+HADOOP_NAMENODE_OPTS="... -Xms6144 -Xmx6144 ..."
+{code}
+# Both NameNode processes exited with {{Too small maximum heap}}.
+# Setting {{namenode_heapsize=6144m}} and restarting HDFS succeeds:
+{code:bash}
+-Xms6144m -Xmx6144m
+{code}
+
+h3. Expected behavior
+
+* The generated file contains {{-Xms6144m -Xmx6144m}}.
+* NameNode starts; HA reports one active and one standby.
+* DataNode and HBase heap changes behave the same way.
+* UI, REST, and Blueprint paths all produce valid JVM options.
+
+h2. Steps to Reproduce
+
+# Deploy Ambari 3.1.0 with BIGTOP 3.2.0 or 3.6.0 stack resources.
+# Open *HDFS > Configs > Settings*.
+# Set *NameNode Java heap size* to {{6 GB}}.
+# Save and restart HDFS.
+# Inspect the NameNode log:
+{code:bash}
+tail -20 /var/log/hadoop/hdfs/hadoop-hdfs-namenode-<host>.out
+grep -n 'Xms\|Xmx' /etc/hadoop/conf/hadoop-env.sh
+{code}
+
+Alternative REST reproduction:
+
+{code:bash}
+curl -u admin:admin -H 'X-Requested-By: ambari' \
+  -H 'Content-Type: application/json' -X PUT \
+  -d '{"Clusters":{"desired_config":[{"type":"hadoop-env","tag":"repro","properties":{"namenode_heapsize":"6144"}}]}}' \
+  http://<ambari-host>:8080/api/v1/clusters/<cluster>
+{code}
+
+Then restart HDFS.
+
+h2. Root Cause
+
+# BIGTOP HDFS/HBase templates concatenate the property without {{m}}:
+{code:none}
+-Xms{{namenode_heapsize}} -Xmx{{namenode_heapsize}}
+-Xmx{{dtnode_heapsize}}
+{code}
+# Stack metadata describes the property as integer MB.
+# The new UI {{addM()}} only appends {{m}} when the value is a string; numeric slider values bypass conversion.
+# Direct REST config updates do not run the Blueprint {{UnitUpdater}}.
+# Blueprint cluster creation only normalizes the fixed {{UnitValidatedProperty.ALL}} list, and only on the create path.
+# BIGTOP default values are plain integers, so a fresh cluster can hit the same problem.
+
+This is a recurrence of AMBARI-4933 and is equivalent to the HDP 2.3 regression in AMBARI-15068.
+
+h3. Current behavior by path
+
+||Path||Current handling||Result||
+|Blueprint cluster creation|{{UnitUpdater}} appends the stack unit for listed properties|Partially normalized|
+|Blueprint definition save/export|Raw value is kept|Caller-dependent|
+|Direct REST config update|No unit normalization|Broken if value has no unit|
+|New Ambari UI|{{addM()}} exists but is bypassed for numeric values|Broken in observed case|
+|BIGTOP stack default|Plain integer|Broken unless caller adds {{m}}|
+
+h2. Proposed Solutions
+
+The community can choose one of the following approaches. They are not mutually exclusive.
+
+h3. Option A - Make the Stack template own the unit (recommended root fix)
+
+Append the JVM unit in BIGTOP templates and standardize Ambari values to integer MB.
+
+Files:
+
+{code:none}
+ambari-server/src/main/resources/stacks/BIGTOP/3.2.0/services/HDFS/configuration/hadoop-env.xml
+ambari-server/src/main/resources/stacks/BIGTOP/3.6.0/services/HDFS/configuration/hadoop-env.xml
+ambari-server/src/main/resources/stacks/BIGTOP/3.2.0/services/HBASE/configuration/hbase-env.xml
+{code}
+
+HDFS:
+
+{code:none}
+- HADOOP_NAMENODE_INIT_HEAPSIZE="-Xms{{namenode_heapsize}}"
++ HADOOP_NAMENODE_INIT_HEAPSIZE="-Xms{{namenode_heapsize}}m"
+
+- -Xms{{namenode_heapsize}} -Xmx{{namenode_heapsize}}
++ -Xms{{namenode_heapsize}}m -Xmx{{namenode_heapsize}}m
+
+- -Xmx{{dtnode_heapsize}}
++ -Xmx{{dtnode_heapsize}}m
+{code}
+
+HBase:
+
+{code:none}
+- -Xmx{{master_heapsize}}
++ -Xmx{{master_heapsize}}m
+
+- -Xms{{regionserver_heapsize}} -Xmx{{regionserver_heapsize}}
++ -Xms{{regionserver_heapsize}}m -Xmx{{regionserver_heapsize}}m
+{code}
+
+Normalize existing values so {{6144m}} does not become {{6144mm}}.
+
+*Pros:* fixes UI, REST, Blueprint, defaults, and future clients; Stack definition becomes self-contained.
+*Cons:* requires patching every BIGTOP stack version and rebuilding RPMs/images; needs one-time value normalization.
+*Risk:* medium, because it changes generated JVM options for all BIGTOP clusters.
+
+h3. Option B - Normalize at the Ambari server config layer
+
+Extend the existing {{UnitUpdater}} / {{UnitValidator}} mechanism to all config-update entry points ({{ConfigurationResourceProvider}}, cluster config updates, config groups), not only Blueprint cluster creation.
+
+* Read the unit from stack property metadata.
+* Append {{m}} for MB, {{g}} for GB, or reject unsupported units.
+* Keep templates unchanged.
+
+*Pros:* central fix; covers REST, UI, and Blueprint; can be applied without rebuilding every stack; reuses existing AMBARI-4933 code.
+*Cons:* server must know every heap property and stack version; templates remain invalid if bypassed; requires careful handling of values that already carry a unit; more Java code and tests.
+*Risk:* medium, because config updates are a broad, high-traffic path.
+
+h3. Option C - Fix the clients only (short-term workaround)
+
+* Update the new UI {{addM()}} to accept {{string | number}}.
+* Require REST/Blueprint clients to send {{6144m}} or {{6g}}.
+* Document the unit contract.
+
+*Pros:* smallest code change; matches classic UI behavior; no Stack template changes.
+*Cons:* not enforceable; direct REST users and old Blueprints still break; default values still wrong; repeats the AMBARI-4933 problem.
+*Risk:* low code risk, high recurrence risk.
+*Recommendation:* acceptable only as an immediate UI hotfix, not as the final fix.
+
+h3. Option D - Make heap properties explicit unit-bearing strings
+
+Change the stack property definitions from {{int}} MB to validated strings with an explicit unit, and make the template consume the value as-is.
+
+* Default: {{1024m}}.
+* UI uses a text/regex field instead of a bare numeric slider.
+* API validation rejects values without a recognized unit.
+
+*Pros:* clearest data model; no hidden conversion; works for all clients.
+*Cons:* larger UI/API compatibility change; breaks existing automation that sends integers; migration effort.
+*Risk:* high for compatibility, best as a long-term design.
+
+h2. Recommendation
+
+# *Implement Option A* as the root fix.
+# *Implement Option B* as defense-in-depth so direct REST/config updates cannot regress.
+# *Apply Option C immediately* (new UI numeric handling) as a short-term mitigation.
+# Consider *Option D* only as a future schema redesign.
+
+A combined A+B+C fix gives:
+
+* correct templates;
+* server-side protection for all entry points;
+* correct UI behavior;
+* compatibility with existing Blueprints that already send {{1024m}}.
+
+h2. Acceptance Criteria
+
+* UI sets NameNode heap to 6 GB: generated file contains {{-Xmx6144m}}; NameNode starts; HA reports one active and one standby.
+* Direct REST writes {{6144}}: generated file contains {{-Xmx6144m}}; NameNode starts.
+* Blueprint writes {{6144}}: same result.
+* DataNode and HBase heap changes start successfully.
+* Existing value {{6144m}} remains valid and does not become {{6144mm}}.
+* A regression test fails if a generated {{hadoop-env.sh}} contains a bare {{-Xmx<number>}}.
+
+h2. Workaround
+
+Until a fix is selected:
+
+* Write {{6144m}} or {{6g}} through REST/API.
+* Avoid the new UI heap slider.
+* For a broken cluster, set {{namenode_heapsize=6144m}} and restart HDFS.
+
+h2. References
+
+* [AMBARI-4933|https://issues.apache.org/jira/browse/AMBARI-4933]
+* [AMBARI-15068|https://issues.apache.org/jira/browse/AMBARI-15068]
+* [BIGTOP 3.2.0 hadoop-env.xml|https://github.com/apache/ambari/blob/trunk/ambari-server/src/main/resources/stacks/BIGTOP/3.2.0/services/HDFS/configuration/hadoop-env.xml]
+* [BIGTOP 3.6.0 hadoop-env.xml|https://github.com/apache/ambari/blob/trunk/ambari-server/src/main/resources/stacks/BIGTOP/3.6.0/services/HDFS/configuration/hadoop-env.xml]
+* [UnitUpdater.java|https://github.com/itongxiaojun/ambari/blob/ambari-3.1.0-bigtop-3.6.0/ambari-server/src/main/java/org/apache/ambari/server/controller/internal/UnitUpdater.java]
+* [UnitValidatedProperty.java|https://github.com/itongxiaojun/ambari/blob/ambari-3.1.0-bigtop-3.6.0/ambari-server/src/main/java/org/apache/ambari/server/topology/validators/UnitValidatedProperty.java]
