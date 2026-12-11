@@ -164,7 +164,7 @@ Bigtop-3.6.0-bigtop-groovy Bigtop-3.6.0-bigtop-jsvc
 | `Bigtop-3.6.0-publish-nexus` | 把 `DROP_DIR` 里的 rpm 发布到 Nexus |
 | `Bigtop-3.6.0-rpm` | 参数化单组件（19 选 1），临时验证用 |
 | `Bigtop-3.6.0-rpm-all` | 批量顺序构建，单组件失败不中断 |
-| `Ambari-Plus-3.1.0-rpm` | Ambari 3.1.0 + `BIGTOP/3.6.0` stack 的 rpm |
+| `Ambari-3.1.0-rpm` | Ambari 3.1.0 + `BIGTOP/3.6.0` stack 的 rpm（含 ambari-web 前端编译） |
 | `Ambari-Metrics-3.1.0-rpm` | `-Pmetrics-rpm -pl ambari-metrics` |
 
 根 `Jenkinsfile` 另有一条 S0–S7 整链路流水线，阶段与 `build-all.sh` 一一对应，适合一次性全量构建。
@@ -423,6 +423,7 @@ common/               # Maven、Gradle、YUM repo 等公共配置
 | [analysis/2026-12-06-ci-fix.md](analysis/2026-12-06-ci-fix.md) | CI 故障根因与修复：外网出口、Maven blocker、Ivy resolver、airflow Python 版本 |
 | [jenkins/README.md](jenkins/README.md) | Jenkins 编排：任务映射、部署方式、参数、排错 |
 | [analysis/ambari-env-tasks.md](analysis/ambari-env-tasks.md) | 仓库任务分层与依赖关系分析 |
+| [docs/2026-12-11-bigtop330-component-requirements.md](docs/2026-12-11-bigtop330-component-requirements.md) | 22 项组件需求与 Bigtop 3.3.0 BOM 的逐项对照、缺口分级与落地路径 |
 
 - 官方文档站：<https://doc.janettr.com>
 - GitHub 仓库：<https://github.com/itongxiaojun/ambari-env>
