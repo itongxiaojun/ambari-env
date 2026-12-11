@@ -9,3 +9,6 @@ __pycache__/
 
 # local scratch/terraform copies
 /.tmp/
+
+# 本地交付物（PPT/PDF 等，不入库）
+/deliverables/
