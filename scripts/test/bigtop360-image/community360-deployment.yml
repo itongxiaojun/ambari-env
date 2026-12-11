@@ -1,0 +1,31 @@
+# Ambari Community 部署配置：BIGTOP 3.6.0 stack + 我们自己编译的 Ambari 3.1.0 / Metrics
+# 用法：把 image 换成实际 digest（docker image inspect --format '{{index .RepoDigests 0}}'），
+#      然后 python -m ambari_deploy.cli up --config <本文件> --deployment-id community360-cluster --state-dir <目录>
+schema_version: 1
+cluster:
+  name: community360_cluster
+  stack_version: 3.6.0
+services:
+- ambari
+- zookeeper
+- hdfs
+- yarn
+- hive
+- hbase
+- metrics
+repository:
+  directory: /opt/ambari-community/rpms
+provider:
+  type: docker
+  image: ambari-community-bigtop360@sha256:9f20c6095441755b7cabd51ed49d6af9c58986e47f77fb7328ec7f2e53f26350
+  nodes: 3
+  memory: 8g
+  platform:
+    name: rocky
+    version: 8
+  ports:
+    AMBARI_SERVER: 28081
+sizing:
+  mode: auto
+ambari:
+  recommendation_strategy: ALWAYS_APPLY_DONT_OVERRIDE_CUSTOM_VALUES

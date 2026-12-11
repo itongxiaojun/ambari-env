@@ -1,0 +1,10 @@
+# Ambari 3.1.0（Nexus raw: ambari-env/3.1.0-bigtop-3.6.0/ambari310/）
+# 用法：复制到 /etc/yum.repos.d/ 后 dnf makecache
+# 注：容器内（docker compose 网络）把 192.168.100.103 换成 172.20.0.2
+
+[ambari310]
+name=Ambari 3.1.0 (Nexus, bigtop-3.6.0)
+baseurl=http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.6.0/ambari310/
+enabled=1
+gpgcheck=0
+metadata_expire=300

@@ -1,0 +1,10 @@
+# Bigtop 3.3.0（Nexus raw: ambari-env/3.1.0-bigtop-3.3.0/bigtop330/）
+# 用法：复制到 /etc/yum.repos.d/ 后 dnf makecache
+# 注：容器内（docker compose 网络）把 192.168.100.103 换成 172.20.0.2
+
+[bigtop330]
+name=Bigtop 3.3.0 (Nexus, ambari-3.1.0)
+baseurl=http://192.168.100.103:8081/repository/raw/ambari-env/3.1.0-bigtop-3.3.0/bigtop330/
+enabled=1
+gpgcheck=0
+metadata_expire=300
