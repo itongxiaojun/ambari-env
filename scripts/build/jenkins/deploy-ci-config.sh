@@ -53,17 +53,48 @@ cp -R "${ASSET_DIR}/." "$STAGE/"
 sed -i.bak -e "s|__CI_PROXY_HOST__|${PROXY_HOST}|g" -e "s|__CI_PROXY_PORT__|${PROXY_PORT}|g" \
   "$STAGE/maven-settings.xml"
 rm -f "$STAGE/maven-settings.xml.bak"
+# git 只认 gitconfig，不认 http_proxy 环境变量（bower/npm 的 GitHub 依赖走 git）
+sed -i.bak -e "s|__CI_PROXY__|${PROXY}|g" "$STAGE/gitconfig"
+rm -f "$STAGE/gitconfig.bak"
 chmod 0755 "$STAGE/docker-ci.sh"
+
+# 统一下载函数：先探代理，代理可用就只走代理（CI 主机所在网段直连外网会 TLS 中断，
+# 直连尝试往往"连上但不传数据"，白白等满 --max-time）。代理不可用才退回直连。
+PROXY_OK=0
+if [ -n "${PROXY:-}" ] && curl -sf -m 8 -x "$PROXY" -o /dev/null https://repo1.maven.org/maven2/ 2>/dev/null; then
+  PROXY_OK=1
+fi
+fetch_url() { # fetch_url <url> <out> <max_seconds>
+  if [ "$PROXY_OK" = "1" ]; then
+    curl -fsSL --retry 2 --connect-timeout 10 --max-time "$3" -x "$PROXY" -o "$2" "$1" 2>/dev/null
+  else
+    curl -fsSL --retry 2 --connect-timeout 10 --max-time "$3" -o "$2" "$1" 2>/dev/null
+  fi
+}
+echo "== 外网出口：$([ "$PROXY_OK" = 1 ] && echo "LAN 代理 ${PROXY}" || echo "直连（代理不可用）")"
 # ---- 预置 Maven 种子（Nexus 有模块但缺 artifact / Ivy 不回退的特例）----
 # 只预置"必须"的：solr 的 lucene 构建里 spatial4j-0.7-tests.jar 在 Nexus 是 404，
 # 而 Ivy 只从"模块描述符所在 resolver"取 artifact，不会回退到 central，必须本地命中。
 MAVEN_MIRROR="${CI_MAVEN_MIRROR:-https://repo1.maven.org/maven2}"
+# 注意：SEED_LIST 是用 for 逐词展开的，里面不能放注释行（会被当成 URL 去下载）。
+# hadoop 3.2.4 的条目是给 solr 8.11.4 用的：solr/core/ivy.xml 的 test.DfsMiniCluster
+# 直接依赖 hadoop-minicluster、hadoop-common(tests)、hadoop-hdfs(+tests)。Nexus 只缓存了
+# 这些模块的 pom，jar 全是 404（proxy 抓不到上游）；Ivy 命中 ci-nexus 的描述符后不会为
+# artifact 回退 central —— 只有 pom+jar 一起放进链首 ci-seed，描述符与 artifact 同源才行。
 SEED_LIST="
 org/codehaus/groovy/groovy-all/2.4.17/groovy-all-2.4.17.pom
 org/codehaus/groovy/groovy-all/2.4.17/groovy-all-2.4.17.jar
 org/locationtech/spatial4j/spatial4j/0.7/spatial4j-0.7.pom
 org/locationtech/spatial4j/spatial4j/0.7/spatial4j-0.7.jar
 org/locationtech/spatial4j/spatial4j/0.7/spatial4j-0.7-tests.jar
+org/apache/hadoop/hadoop-common/3.2.4/hadoop-common-3.2.4.pom
+org/apache/hadoop/hadoop-common/3.2.4/hadoop-common-3.2.4.jar
+org/apache/hadoop/hadoop-common/3.2.4/hadoop-common-3.2.4-tests.jar
+org/apache/hadoop/hadoop-hdfs/3.2.4/hadoop-hdfs-3.2.4.pom
+org/apache/hadoop/hadoop-hdfs/3.2.4/hadoop-hdfs-3.2.4.jar
+org/apache/hadoop/hadoop-hdfs/3.2.4/hadoop-hdfs-3.2.4-tests.jar
+org/apache/hadoop/hadoop-minicluster/3.2.4/hadoop-minicluster-3.2.4.pom
+org/apache/hadoop/hadoop-minicluster/3.2.4/hadoop-minicluster-3.2.4.jar
 "
 
 echo "== 下载 Maven 种子（mirror=${MAVEN_MIRROR}）"
@@ -71,16 +102,64 @@ for rel in $SEED_LIST; do
   dst="${STAGE}/m2-seed/${rel}"
   mkdir -p "$(dirname "$dst")"
   if [ -s "$dst" ]; then continue; fi
-  if curl -fsSL --retry 3 --connect-timeout 10 -o "$dst" "${MAVEN_MIRROR}/${rel}" 2>/dev/null; then
-    echo "   ok(direct) ${rel}"
-  elif curl -fsSL --retry 3 --connect-timeout 10 -x "${PROXY}" -o "$dst" "${MAVEN_MIRROR}/${rel}" 2>/dev/null; then
-    echo "   ok(proxy)  ${rel}"
+  if fetch_url "${MAVEN_MIRROR}/${rel}" "$dst" 120; then
+    echo "   ok(maven) ${rel}"
   else
     echo "   !! 下载失败：${rel}" >&2
     rm -f "$dst"
   fi
 done
 ls -lR "${STAGE}/m2-seed" 2>/dev/null | tail -3 || true
+
+# ---- 源码分发包种子（dl-seed）----
+# BIGTOP_APACHE_MIRROR 指向 Nexus 的 apache-archive（proxy 仓库），但 Nexus 自身没有外网出口，
+# 未缓存的分发包一律 404：zeppelin-0.11.2.tgz 就是如此，表现为
+#   :zeppelin-download FAILED (HTTP 404 .../apache-archive//zeppelin/zeppelin-0.11.2//zeppelin-0.11.2.tgz)
+# packages.gradle 的 download 任务在 DOWNLOAD_DST 已存在时会直接跳过下载，所以把分发包预置到
+# dl-seed、构建前拷进 <workspace>/dl/ 即可。
+# 下载结果缓存在 SEED_CACHE，重复部署不再走网络。
+ARCHIVE_MIRROR="${CI_ARCHIVE_MIRROR:-https://archive.apache.org/dist}"
+# 格式：<archive 相对路径>|<dl/ 下的文件名>|<sha256>
+# 第二列必须等于 bigtop.bom 里的 tarball.destination（packages.gradle 用
+#   downloaddst = DL_DIR + "/" + tarball.destination
+# 做存在性判断；zeppelin 的 destination 是 zeppelin-0.11.2.tar.gz，而上游文件名是 .tgz）。
+DL_SEED_LIST="
+zeppelin/zeppelin-0.11.2/zeppelin-0.11.2.tgz|zeppelin-0.11.2.tar.gz|1a9249627a64fb223108120210c4e922532ae98aebf4743925de4418836501d9
+"
+SEED_CACHE="${CI_SEED_CACHE:-${TMPDIR:-/tmp}/ambari-env-ci-seed}"
+mkdir -p "$SEED_CACHE"
+echo "== 下载源码分发包种子（mirror=${ARCHIVE_MIRROR}, cache=${SEED_CACHE}）"
+for entry in $DL_SEED_LIST; do
+  rel="${entry%%|*}"; rest="${entry#*|}"
+  name="${rest%%|*}"; want_sha="${rest##*|}"
+  dst="${STAGE}/dl-seed/${name}"
+  cached="${SEED_CACHE}/${name}"
+  mkdir -p "$(dirname "$dst")" "$(dirname "$cached")"
+  if [ -s "$cached" ] && ! gzip -t "$cached" 2>/dev/null; then
+    echo "   !! 缓存文件损坏，删除重下：${name}" >&2
+    rm -f "$cached"
+  fi
+  if [ ! -s "$cached" ]; then
+    if fetch_url "${ARCHIVE_MIRROR}/${rel}" "$cached" 180; then
+      echo "   ok(archive) ${rel}"
+    else
+      echo "   !! 下载失败：${rel}（该组件的 -download 任务会 404）" >&2
+      rm -f "$cached"
+      continue
+    fi
+  fi
+  # 完整性校验：压缩包必须可读，且 sha256 与钉住值一致（防止"下载被截断但文件存在"被当成成功）
+  if ! gzip -t "$cached" 2>/dev/null; then
+    echo "   !! ${name} 不是完整 gzip，丢弃" >&2
+    rm -f "$cached"; continue
+  fi
+  got_sha="$(sha256sum "$cached" 2>/dev/null | cut -d" " -f1)"
+  if [ "$got_sha" != "$want_sha" ]; then
+    echo "   !! ${name} sha256 不符（got=${got_sha} want=${want_sha}），丢弃" >&2
+    rm -f "$cached"; continue
+  fi
+  cp -f "$cached" "$dst" && echo "   ok(seed)  ${name} ($(du -h "$dst" | cut -f1), sha256 ${got_sha:0:12}…)"
+done
 
 # ---- airflow 2.11.0 官方 constraints（pip 版本回溯慢且不可复现，且不 pin 会装到 cryptography>=45）----
 AIRFLOW_CONSTRAINTS_URL="${CI_AIRFLOW_CONSTRAINTS_URL:-https://raw.githubusercontent.com/apache/airflow/constraints-2.11.0/constraints-3.11.txt}"
@@ -139,6 +218,7 @@ if [ -n "$SSH_TARGET" ]; then
   ssh -o BatchMode=yes "$SSH_TARGET" "
     bash -n '${CONFIG_DIR}/docker-ci.sh' && echo 'docker-ci.sh 语法 OK'
     grep -q '${PROXY_HOST}' '${CONFIG_DIR}/maven-settings.xml' && echo 'maven-settings.xml 代理已注入'
+    grep -q '${PROXY}' '${CONFIG_DIR}/gitconfig' && echo 'gitconfig 代理已注入'
     python3 -c 'import xml.dom.minidom,sys; xml.dom.minidom.parse(sys.argv[1])' '${CONFIG_DIR}/maven-settings.xml' && echo 'maven-settings.xml XML OK'
     python3 -c 'import xml.dom.minidom,sys; xml.dom.minidom.parse(sys.argv[1])' '${CONFIG_DIR}/ivysettings.xml' && echo 'ivysettings.xml XML OK'
   "

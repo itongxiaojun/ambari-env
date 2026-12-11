@@ -14,6 +14,9 @@
     - <proxies>：只在访问非内网地址时生效（nonProxyHosts 覆盖 192.168.100.*），
       保证 Nexus 走直连、外网走代理。
     - snapshots 一律关闭，避免无谓的元数据探测。
+    - 额外兜底 JBoss 公共仓库：老组件（Bigtop 3.3.0 的 ranger 2.4.0）依赖
+      org.glassfish:javax.el:3.0.1-b0x-jbossorg-1，只发布在 JBoss 仓库；
+      ranger 的 pom 里指向的 maven.java.net 已下线（502），Central/Nexus 均 404。
 
   占位符 __CI_PROXY_HOST__ / __CI_PROXY_PORT__ 由 scripts/build/jenkins/deploy-ci-config.sh
   在部署到主机时按 CI_PROXY 变量替换。
@@ -80,6 +83,13 @@
           <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
           <snapshots><enabled>false</enabled></snapshots>
         </repository>
+        <repository>
+          <id>jboss-public</id>
+          <name>JBoss Public (fallback for javax.el jbossorg / old deps)</name>
+          <url>https://repository.jboss.org/nexus/content/groups/public/</url>
+          <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </repository>
       </repositories>
       <pluginRepositories>
         <pluginRepository>
@@ -93,6 +103,13 @@
           <id>central</id>
           <name>Maven Central (via LAN proxy)</name>
           <url>https://repo.maven.apache.org/maven2</url>
+          <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
+          <snapshots><enabled>false</enabled></snapshots>
+        </pluginRepository>
+        <pluginRepository>
+          <id>jboss-public</id>
+          <name>JBoss Public (fallback)</name>
+          <url>https://repository.jboss.org/nexus/content/groups/public/</url>
           <releases><enabled>true</enabled><updatePolicy>never</updatePolicy></releases>
           <snapshots><enabled>false</enabled></snapshots>
         </pluginRepository>

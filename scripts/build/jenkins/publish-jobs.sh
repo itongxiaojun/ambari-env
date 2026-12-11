@@ -48,12 +48,52 @@ JOBS="bigtop-360-sync-source:Bigtop-3.6.0-sync-source
 bigtop-360-publish-nexus:Bigtop-3.6.0-publish-nexus
 bigtop-360-rpm:Bigtop-3.6.0-rpm
 bigtop-360-rpm-all:Bigtop-3.6.0-rpm-all
-ambari-plus-310-rpm:Ambari-Plus-3.1.0-rpm
-ambari-310-metrics-rpm:Ambari-Metrics-3.1.0-rpm"
+ambari-310-rpm:Ambari-3.1.0-rpm
+ambari-310-metrics-rpm:Ambari-Metrics-3.1.0-rpm
+bigtop-330-ranger:Bigtop-3.3.0-ranger"
 
 # 参数定义（与各 pipeline 里的 parameters 块保持一致；Jenkins 要求 Job 本身带参数才能 buildWithParameters）
 params_xml() {
   case "$1" in
+    bigtop-330-ranger)
+      # Bigtop 3.3.0 的 ranger（2.4.0）；参数与 3.6.0 组件 Job 一致，去掉 3.3.0 线不存在的 PUBLISH_NEXUS
+      cat <<'XML'
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition>
+          <name>PARENT_DIR</name><defaultValue>/usr/bigtop</defaultValue>
+          <description>安装前缀（/usr/bigtop → /usr/bigtop/3.3.0/...），须与已编译依赖一致</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>WITH_DEPS</name><defaultValue>true</defaultValue><description>先确保依赖组件已编译（DROP_DIR 已有同前缀 rpm 则跳过）</description>
+        </hudson.model.BooleanParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>FORCE_DEPS</name><defaultValue>false</defaultValue><description>依赖组件即使已编译也强制重编</description>
+        </hudson.model.BooleanParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>SOURCE_CACHE</name><defaultValue>/opt/ci-cache/src/bigtop330</defaultValue>
+          <description>3.3.0 源码缓存目录（rel/3.3.0 浅克隆，不访问 GitHub）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>DROP_DIR</name><defaultValue>/opt/ci-cache/artifacts/bigtop330</defaultValue>
+          <description>产物投放目录（同时作为“依赖已编译”的判据）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>IMAGE</name><defaultValue>bigtop360-rpm-builder:el8</defaultValue>
+          <description>构建镜像（与 3.6.0 共用：JDK8 + Gradle 5.6.4 + Maven）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>CI_CONFIG</name><defaultValue>/opt/ci-cache/ci-config</defaultValue>
+          <description>CI 构建配置目录（Maven/Ivy/Gradle 仓库与 LAN 代理）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>CI_PROXY</name><defaultValue>http://192.168.100.107:7890</defaultValue>
+          <description>构建容器访问外网用的 HTTP 代理（内网 Nexus 直连，不走代理）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+XML
+      ;;
     bigtop-component-job)
       cat <<'XML'
     <hudson.model.ParametersDefinitionProperty>
@@ -242,7 +282,7 @@ XML
     </hudson.model.ParametersDefinitionProperty>
 XML
       ;;
-    ambari-plus-310-rpm)
+    ambari-310-rpm)
       cat <<'XML'
     <hudson.model.ParametersDefinitionProperty>
       <parameterDefinitions>
@@ -253,6 +293,22 @@ XML
         <hudson.model.StringParameterDefinition>
           <name>STACK_VERSION</name><defaultValue>3.6.0</defaultValue>
           <description>校验 BIGTOP/&lt;version&gt; stack 存在</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>IMAGE</name><defaultValue>ambari310-rpm-builder:el8</defaultValue>
+          <description>构建镜像</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>CI_CONFIG</name><defaultValue>/opt/ci-cache/ci-config</defaultValue>
+          <description>CI 构建配置目录（代理 / Maven / Ivy / 缓存入口）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>CI_PROXY</name><defaultValue>http://192.168.100.107:7890</defaultValue>
+          <description>构建容器访问外网用的 HTTP 代理（内网 Nexus 直连）</description><trim>false</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.StringParameterDefinition>
+          <name>M2_CACHE</name><defaultValue>/opt/jenkins_home/.m2/repository</defaultValue>
+          <description>持久化 Maven 本地仓库（沿用已有缓存）</description><trim>false</trim>
         </hudson.model.StringParameterDefinition>
       </parameterDefinitions>
     </hudson.model.ParametersDefinitionProperty>
@@ -302,7 +358,11 @@ while IFS=: read -r key job; do
   {
     printf '<?xml version="1.1" encoding="UTF-8"?>\n'
     printf '<flow-definition plugin="workflow-job">\n'
-    printf '  <description>ambari-env: %s（源码/镜像/版本组合见 analysis/new-version-3.1.0-3.6.0.md）</description>\n' "$key"
+    case "$key" in
+      bigtop-330-ranger) desc='Bigtop 3.3.0 组件 ranger 的 rpm 构建（/usr/bigtop 前缀，el8；ranger 2.4.0，先确保依赖已编译，已编译则跳过）' ;;
+      *) desc="ambari-env: $key（源码/镜像/版本组合见 analysis/new-version-3.1.0-3.6.0.md）" ;;
+    esac
+    printf '  <description>%s</description>\n' "$desc"
     printf '  <keepDependencies>false</keepDependencies>\n'
     printf '  <properties>\n'
     params_xml "$key"

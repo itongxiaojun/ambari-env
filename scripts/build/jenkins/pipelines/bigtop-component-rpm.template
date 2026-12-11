@@ -153,14 +153,17 @@ pipeline {
               -e ANT_ARGS="-Divysettings.xml=/ci-config/ivysettings.xml" \
               -v "$WS_HOST":/bigtop -w /bigtop \
               "$IMAGE" /bin/bash -lc \
-              "mkdir -p /root/.m2/repository && cp -a /ci-config/m2-seed/. /root/.m2/repository/ 2>/dev/null || true; gradle --no-daemon -PparentDir=${PARENT_DIR} -PpkgSuffix -Dbuildwithdeps=false ${c}-rpm"
+              "mkdir -p /bigtop/dl /root/.m2/repository && cp -a /ci-config/m2-seed/. /root/.m2/repository/ 2>/dev/null || true; cp -a /ci-config/dl-seed/. /bigtop/dl/ 2>/dev/null || true; gradle --no-daemon -PparentDir=${PARENT_DIR} -PpkgSuffix -Dbuildwithdeps=false ${c}-rpm"
             mkdir -p "$DROP_DIR"
             n=$(find "output/$c" -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' 2>/dev/null | wc -l || true)
             find "output/$c" -name '*.rpm' -not -name '*.src.rpm' -not -name '*debug*' -print0 2>/dev/null \
               | xargs -0 -r -I{} cp -f {} "$DROP_DIR"/ || true
             echo "== 依赖 $c 产出 ${n:-0} 个 rpm，已投放 $DROP_DIR"
-            # 及时清掉 build 目录，避免多个重组件叠加把磁盘吃满
-            rm -rf "build/$c"
+            # 及时清掉 build 目录，避免多个重组件叠加把磁盘吃满。
+            # build/ 由构建容器以 root 写入，Jenkins 的 sh 用户删不掉（rm: Permission denied，
+            # set -e 会把整个 stage 判失败），必须回到同一个容器里用 root 删。
+            docker run --rm -v "$WS_HOST":/bigtop "$IMAGE" \
+              /bin/bash -lc "rm -rf /bigtop/build/$c" || true
           }
 
           if [ "${WITH_DEPS:-true}" != "true" ]; then
@@ -208,7 +211,7 @@ pipeline {
             -e ANT_ARGS="-Divysettings.xml=/ci-config/ivysettings.xml" \
             -v "$WS_HOST":/bigtop -w /bigtop \
             "$IMAGE" /bin/bash -lc \
-            "mkdir -p /root/.m2/repository && cp -a /ci-config/m2-seed/. /root/.m2/repository/ 2>/dev/null || true; gradle --no-daemon -PparentDir=${PARENT_DIR} -PpkgSuffix -Dbuildwithdeps=false @@COMPONENT@@-rpm"
+            "mkdir -p /bigtop/dl /root/.m2/repository && cp -a /ci-config/m2-seed/. /root/.m2/repository/ 2>/dev/null || true; cp -a /ci-config/dl-seed/. /bigtop/dl/ 2>/dev/null || true; gradle --no-daemon -PparentDir=${PARENT_DIR} -PpkgSuffix -Dbuildwithdeps=false @@COMPONENT@@-rpm"
         '''
       }
     }

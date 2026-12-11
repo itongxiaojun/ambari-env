@@ -336,7 +336,7 @@ Bigtop-3.6.0-bigtop-groovy Bigtop-3.6.0-bigtop-jsvc
 | --- | --- |
 | `Bigtop-3.6.0-rpm` | 参数化单组件（COMPONENT 下拉，19 选 1），临时验证用 |
 | `Bigtop-3.6.0-rpm-all` | 批量顺序构建（默认 `hive hbase phoenix tez spark ranger`），单组件失败不中断，统一归档 |
-| `Ambari-Plus-3.1.0-rpm` | Ambari 3.1.0 + BIGTOP/3.6.0 stack 的 rpm |
+| `Ambari-3.1.0-rpm` | Ambari 3.1.0 + BIGTOP/3.6.0 stack 的 rpm |
 | `Ambari-Metrics-3.1.0-rpm` | `-Pmetrics-rpm -pl ambari-metrics` |
 
 发布方式（幂等，创建/更新）：
@@ -556,7 +556,22 @@ RPM build errors: error: Bad exit status from /var/tmp/rpm-tmp.PYP6qw (%build)
 `rmarkdown` + `e1071` + `pandoc 3.1.11`，并去掉原来“降级 knitr 1.40 / evaluate 0.20”的错误处理。
 重建镜像后核对：`knitr 1.52 / rmarkdown 2.32 / e1071 1.7.17 / pandoc 3.1.11`；在容器内用同一份
 `spark-3.5.8/R/pkg` 源码跑 `R CMD build` 已通过（`* creating vignettes ... OK` → `SparkR_3.5.8.tar.gz`）。
-对应流水线 Job：`Bigtop-3.6.0-livy`，触发参数 `COMPONENT=livy PARENT_DIR=/usr/bigtop WITH_DEPS=true`。
+
+验证（2026-12-06 18:15 起）：
+
+- spark 侧：修复后的镜像上 `Bigtop-3.6.0-spark` 已能跑过 `R CMD build`，日志出现
+  `* building 'SparkR_3.5.8.tar.gz'`（vignette 重建通过），随后进入 `R CMD check --as-cran`；
+  `/opt/ci-cache/artifacts/bigtop360` 中已有 `spark_3_6_0-*.rpm`（含 `spark_3_6_0-sparkr-3.5.8`）。
+- livy 侧：`Bigtop-3.6.0-livy`
+  [#9](http://192.168.100.103:8089/job/Bigtop-3.6.0-livy/9/console) **SUCCESS**
+  （`BUILD SUCCESSFUL in 26m 46s`，产出 `livy_3_6_0-0.9.0-1.el8.noarch.rpm`，84MB）。
+  日志显示依赖 `bigtop-utils / zookeeper / hadoop / spark` 全部命中 `DROP_DIR`
+  已编译 rpm 后跳过，只编 livy 本身。
+
+流水线随后调整为：目标组件固定 `-Dbuildwithdeps=false`；`WITH_DEPS=true` 时依赖优先复用
+`DROP_DIR` 里已编译的 rpm（缺了才补编），因此 livy Job 变绿是两件事共同作用的结果——
+本节的 SparkR 镜像依赖修复（spark rpm 能产出）+ `analysis/2026-12-06-ci-fix.md` 里的
+网络 / 仓库 / Ivy 配置修复（依赖能下载）。
 
 Nexus 作为统一来源的配置（`http://192.168.100.103:8081/`）：
 

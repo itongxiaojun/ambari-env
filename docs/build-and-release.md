@@ -194,7 +194,7 @@ JENKINS_PASS="$(ssh fireflyer-0003 cat /opt/bigtop-ci/jenkins-admin-password)" \
 | `Bigtop-3.6.0-sync-source` | 同步 `/opt/ci-cache/src/bigtop`（唯一访问 GitHub 的 Job） |
 | `Bigtop-3.6.0-<component>` | 19 个组件：hadoop hive hbase phoenix tez spark ranger solr flink alluxio zeppelin livy airflow zookeeper kafka bigtop-utils bigtop-select bigtop-groovy bigtop-jsvc |
 | `Bigtop-3.6.0-publish-nexus` | 把 `/opt/ci-cache/artifacts/bigtop360` 发布到 Nexus |
-| `Ambari-Plus-3.1.0-rpm` | Ambari Plus rpm |
+| `Ambari-3.1.0-rpm` | Ambari 3.1.0 + `BIGTOP/3.6.0` stack 的 rpm（含 ambari-web 前端编译） |
 | `Ambari-Metrics-3.1.0-rpm` | ambari-metrics rpm |
 | `Bigtop-3.6.0-rpm` / `-rpm-all` | 临时验证用（指定组件/批量） |
 

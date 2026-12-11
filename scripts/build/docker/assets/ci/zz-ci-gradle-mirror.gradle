@@ -1,10 +1,14 @@
 // CI 环境 Gradle 仓库与代理设置（覆盖镜像内的同名 init 脚本）
 //
 // 与镜像里的 /root/.gradle/init.d/zz-ci-gradle-mirror.gradle 相比，多了一条回退：
-//   - 插件：本地插件仓库 -> Nexus -> Maven Central
+//   - 插件：本地插件仓库 -> Nexus -> Maven Central -> Gradle Plugin Portal
 //   - 项目依赖：本地插件仓库 -> Nexus -> Maven Central
 // Nexus 只有缓存（自身无外网出口），缓存缺失时必须能回退到 Central；
 // Central 由 GRADLE_OPTS 里的 -Dhttps.proxyHost/-Dhttp.proxyHost 经 LAN 代理访问。
+//
+// Plugin Portal 是最后一条回退：Bigtop 3.3.0 的 build.gradle 需要
+// org.nosphere.apache.rat:0.2.0，镜像内置插件仓库（/opt/gradle-plugin-repo）只有 0.6.0，
+// 而且该插件只发布在 Plugin Portal（Central 上没有）。3.6.0 的 0.6.0 走本地仓库，不受影响。
 //
 // 由流水线以 -v <ci-config>/zz-ci-gradle-mirror.gradle:/root/.gradle/init.d/zz-ci-gradle-mirror.gradle:ro
 // 挂载进构建容器，不需要重建镜像。
@@ -12,6 +16,7 @@
 def NEXUS = "http://192.168.100.103:8081/repository/maven-public/"
 def PLUGIN_REPO = "file:///opt/gradle-plugin-repo"
 def CENTRAL = "https://repo.maven.apache.org/maven2"
+def PORTAL = "https://plugins.gradle.org/m2"
 
 settingsEvaluated { settings ->
   settings.pluginManagement {
@@ -19,6 +24,7 @@ settingsEvaluated { settings ->
       maven { url PLUGIN_REPO }
       maven { url NEXUS }
       maven { url CENTRAL }
+      maven { url PORTAL }
     }
   }
 }
@@ -28,6 +34,7 @@ gradle.beforeProject { p ->
     maven { url PLUGIN_REPO }
     maven { url NEXUS }
     maven { url CENTRAL }
+    maven { url PORTAL }
   }
   p.repositories {
     maven { url PLUGIN_REPO }
