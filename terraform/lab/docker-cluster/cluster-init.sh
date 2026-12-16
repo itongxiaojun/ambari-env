@@ -115,6 +115,24 @@ create_nodes() {
   done
 }
 
+# Existing containers keep the --add-host set they were created with.  When
+# NODE_COUNT grows, Docker's per-container /etc/hosts is therefore incomplete
+# on the older nodes.  Install an idempotent boot-time reconciler (and run it
+# now) so every node can resolve every other node's FQDN.  This must happen on
+# each `up`: Docker regenerates /etc/hosts from --add-host on container restart.
+sync_node_hosts() {
+  local i entries=() name
+  for ((i = 1; i <= NODE_COUNT; i++)); do
+    entries+=("$(node_ip "$i"):$(node_fqdn "$i")")
+    entries+=("$(node_ip "$i"):node${i}")
+  done
+  for ((i = 1; i <= NODE_COUNT; i++)); do
+    name=$(container_name "$i")
+    run_in_node "$name" scripts/ensure-node-hosts.sh "${entries[@]}"
+  done
+  log "已同步 ${NODE_COUNT} 台节点的 /etc/hosts 主机名映射"
+}
+
 prepare_nodes() {
   local i role
   for ((i = 1; i <= NODE_COUNT; i++)); do
@@ -200,6 +218,7 @@ up)
   remote "command -v docker >/dev/null 2>&1" || die "目标主机没有 docker"
   create_network
   create_nodes
+  sync_node_hosts
   prepare_nodes
   install_server
   enroll_agents

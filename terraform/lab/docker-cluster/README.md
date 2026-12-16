@@ -54,6 +54,7 @@ terraform output ambari      # UI 端口与账号（admin/admin）
 | --- | --- | --- |
 | 网络 | 宿主机 | 创建 bridge 网络（固定子网） |
 | 节点 | 宿主机 | 用官方镜像创建容器：`--hostname nodeN`、`--domainname`、固定 IP、`/etc/hosts` 短名 + FQDN、`--privileged`、`/sbin/init` 作 PID 1、第 1 台发布 8080 |
+| 主机名同步 | 容器内 | `scripts/ensure-node-hosts.sh`：Docker 只在创建容器时注入 `--add-host`；`NODE_COUNT` 增长后旧容器的 `/etc/hosts` 不含新节点。每次 `up` 都在每台节点写入全部节点的 IP/短名/FQDN 列表，并安装 `ambari-cluster-hosts.service` 在容器重启后重新补齐，无需重建容器 |
 | 节点准备 | 容器内 | `scripts/node-prepare.sh`：写入两个 `.repo`、装 `python39`/JDK17、sysctl 与 limits、`ambari-server`（controller）或 `ambari-agent`、可选组件；断言来源只有 Nexus |
 | Ambari Server | 容器内 | `scripts/ambari-server.sh`：PostgreSQL 初始化与 pg_hba、角色/库、`Ambari-DDL-Postgres-CREATE.sql`、`ambari-server setup --silent`、启动并等待 API |
 | Agent 入网 | 容器内 | `scripts/ambari-agent.sh`：写 `hostname`、下发 `ca.crt` 与 `AMBARI_PASSPHRASE`、启动 |
