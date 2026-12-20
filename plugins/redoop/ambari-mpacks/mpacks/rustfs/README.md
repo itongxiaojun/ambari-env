@@ -13,9 +13,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# RustFS 1.0.7 Service Extension for BIGTOP 3.3.0
+# RustFS 1.0.7 Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `RUSTFS` service to a compatible BIGTOP
+This schema-1 management pack adds a `RUSTFS` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It manages RustFS Server and its embedded web
 Console in both single-node mode (SNSD, or SNMD with multiple local data
 directories) and multi-node mode (MNMD, at least four `RUSTFS_SERVER` hosts,
@@ -38,7 +38,7 @@ change or remove them.
 | Release asset | `rustfs-linux-x86_64-musl-v1.0.7.zip` |
 | Source tag / commit | `1.0.7` / `03c8a1733d57a6ffc3095f63f765d396f5d04a3a` |
 | Runtime platform | Rocky Linux 8, x86_64, glibc 2.28, systemd |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated by this pack |
+| Initial target | REDOOP/9.2.0; other stack versions are not validated by this pack |
 | Topology | single server, or four-or-more-server MNMD; fixed host/data-directory layout |
 
 The release archive is verified against SHA-256
@@ -238,7 +238,7 @@ does not validate disk-failure tolerance.
 RustFS 1.0.7 is Apache-2.0. The management pack does not change or remove
 MinIO, HDFS, Hive, Ranger or any other cluster service and does not claim MinIO
 on-disk migration compatibility, which is a preview feature upstream. The
-package is source-compatible only with the selected BIGTOP/3.3.0 and Rocky
+package is source-compatible only with the selected REDOOP/9.2.0 and Rocky
 Linux 8 x86_64 platform; no ARM64 or generic-stack support is claimed.
 
 The live acceptance record is in

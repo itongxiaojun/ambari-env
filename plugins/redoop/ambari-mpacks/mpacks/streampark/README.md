@@ -15,10 +15,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Apache StreamPark 2.1.7 Service Extension for BIGTOP 3.3.0
+# Apache StreamPark 2.1.7 Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a `STREAMPARK` service to a compatible
-BIGTOP cluster on Rocky Linux 8 x86_64. It installs the official Apache
+REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It installs the official Apache
 StreamPark 2.1.7 Scala 2.12 console distribution, renders the native
 `config.yaml`, and manages each console with systemd.
 
@@ -61,7 +61,7 @@ upstream HA work.
 | JDK | JDK 17 (`java-17-openjdk-headless`) |
 | Single-server database | Embedded H2 under `/var/lib/ambari-streampark/h2-data` |
 | Multi-server database | External MySQL-compatible database, database name `streampark` |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated by this pack |
+| Initial target | REDOOP/9.2.0; other stack versions are not validated by this pack |
 
 The StreamPark archive is verified against SHA-512
 `29757587579b40a29b5f96c4f59be39e18075fc096f494071ec4e7a9b61b4864c346bdae4a59951374b0238a1a7c77139cc4e0fc1e3ab709de45c823e03088be`.

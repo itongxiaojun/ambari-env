@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "clickhouse",
   "version": "1.1.0.2",
-  "description": "Multi-server ClickHouse 26.8.66.20 LTS service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64; one shard per assigned host with ZooKeeper-backed distributed DDL.",
+  "description": "Multi-server ClickHouse 26.8.66.20 LTS service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64; one shard per assigned host with ZooKeeper-backed distributed DDL.",
   "artifacts": [
     {
       "name": "clickhouse-definitions",

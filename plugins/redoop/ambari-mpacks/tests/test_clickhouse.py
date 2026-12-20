@@ -167,9 +167,9 @@ class ClickHouseMetadataTests(unittest.TestCase):
         self.assertIn("python3-dbus", packages)
         extension = ElementTree.parse(PACK / "extensions/CLICKHOUSE/1.0/metainfo.xml").getroot()
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/name"), "BIGTOP")
+            "prerequisites/min-stack-versions/stack/name"), "REDOOP")
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/version"), "3.3.0")
+            "prerequisites/min-stack-versions/stack/version"), "9.2.0")
         order = json.loads((BASE / "role_command_order.json").read_text())["general_deps"]
         self.assertEqual(order["CLICKHOUSE_SERVER-START"], ["ZOOKEEPER_SERVER-START"])
         self.assertEqual(order["ZOOKEEPER_SERVER-STOP"], ["CLICKHOUSE_SERVER-STOP"])

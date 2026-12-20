@@ -13,9 +13,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Milvus 2.6.3 Service Extension for BIGTOP 3.3.0
+# Milvus 2.6.3 Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `MILVUS` service to a compatible BIGTOP
+This schema-1 management pack adds a `MILVUS` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It manages one `MILVUS_STANDALONE` component
 from the official Milvus 2.6.3 amd64 RPM and systemd. The package is an
 independent extension; it does not replace or upgrade another service pack.
@@ -31,7 +31,7 @@ independent extension; it does not replace or upgrade another service pack.
 | Software license | Apache-2.0 |
 | Source | official release asset `milvus_2.6.3-1_amd64.rpm` |
 | Runtime platform | Rocky Linux 8, x86_64, systemd |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 and ARM64 are not validated |
+| Initial target | REDOOP/9.2.0; other stack versions and ARM64 are not validated |
 | Topology | one `MILVUS_STANDALONE`; not Distributed, multi-node or HA |
 | SDK used by the service check | pymilvus 2.6.3 in a managed virtual environment |
 
@@ -85,7 +85,7 @@ defaults because `common.storageType` is forced to `local`.
 This package implements only the single-host Standalone topology. It does not
 implement Milvus Distributed, the proxy/coordinator/node roles, Kubernetes,
 multi-node HA, sharding or failover. Do not describe this package as a
-Distributed or production-ready cluster. BIGTOP/3.6.0, Ubuntu, ARM64 and other
+Distributed or production-ready cluster. other stack versions, Ubuntu, ARM64 and other
 architectures are not selected or validated.
 
 ## Install And Dependencies
@@ -146,7 +146,7 @@ managed `embedEtcd.yaml` uses the same port for its
 still contains the literal `127.0.0.1:2379` is accepted and rewritten to the
 configured endpoint at configure time. The embedded etcd port is therefore
 safe to change without editing the native content. The default 12379 avoids
-the 2379 port that a BIGTOP `ETCD` service commonly occupies on the same
+the 2379 port that a REDOOP 9.2.0 `ETCD` service commonly occupies on the same
 node.
 
 An empty `listen_address` makes the Ambari agent resolve the IPv4 address of the

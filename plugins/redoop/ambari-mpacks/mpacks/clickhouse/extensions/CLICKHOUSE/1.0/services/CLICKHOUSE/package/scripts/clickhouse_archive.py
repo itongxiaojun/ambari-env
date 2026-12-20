@@ -13,7 +13,7 @@ import clickhouse_config as cfg
 
 def require_x86_64():
     if platform.system() != "Linux" or platform.machine() not in {"x86_64", "amd64"}:
-        raise ValueError("This ClickHouse BIGTOP package requires Linux x86_64")
+        raise ValueError("This ClickHouse REDOOP package requires Linux x86_64")
 
 
 def _digest(path, algorithm):

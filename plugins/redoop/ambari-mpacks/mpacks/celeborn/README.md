@@ -15,7 +15,7 @@ limitations under the License.
 
 # Apache Celeborn Basic Package
 
-Celeborn 0.7.0 official binary, JDK 17, Rocky 8, BIGTOP/3.3.0. Select exactly one
+Celeborn 0.7.0 official binary, JDK 17, Rocky 8, REDOOP/9.2.0. Select exactly one
 CELEBORN_MASTER and one or more CELEBORN_WORKER components. HA is disabled.
 Hostnames derive from actual component assignments; explicit overrides must
 match placement. Default RPC and HTTP ports are distinct and editable.

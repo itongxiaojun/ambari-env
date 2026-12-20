@@ -15,9 +15,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Presto 0.300 Service Extension for BIGTOP 3.3.0
+# Presto 0.300 Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `PRESTO` service to a compatible BIGTOP
+This schema-1 management pack adds a `PRESTO` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It installs the official Presto 0.300 server
 distribution and runs one coordinator plus optional workers under systemd.
 
@@ -41,7 +41,7 @@ implements a small, verifiable first release.
 | Runtime version reported by Presto | `0.300-01f660f` (exact value checked by the service check) |
 | Platform | Rocky Linux 8 x86_64, systemd |
 | JDK | Java 17; auto-discovered under `/usr/lib/jvm` or set explicitly through `java_home`; other major versions are rejected |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated by this pack |
+| Initial target | REDOOP/9.2.0; other stack versions are not validated by this pack |
 
 1.0.0.3 is the final accepted release. 1.0.0.0 was imported and started during
 development to expose a worker-discovery issue: the applied-configuration digest

@@ -37,7 +37,7 @@ MAXIMUM_BINARY = 400 * 1024 ** 2
 
 def require_platform():
     if platform.system() != "Linux" or platform.machine() not in {"x86_64", "amd64"}:
-        raise ValueError("This RustFS BIGTOP package requires Linux x86_64")
+        raise ValueError("This RustFS REDOOP package requires Linux x86_64")
 
 
 def digest_file(path, algorithm):

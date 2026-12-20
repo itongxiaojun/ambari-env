@@ -15,10 +15,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Apache Gravitino 1.3.0 Service Extension for BIGTOP 3.3.0
+# Apache Gravitino 1.3.0 Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a `GRAVITINO` service to a compatible
-BIGTOP cluster on Rocky Linux 8 x86_64. It installs and manages one Apache
+REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It installs and manages one Apache
 Gravitino 1.3.0 metadata lake server (`GRAVITINO_SERVER`), including the
 native web UI and REST API.
 
@@ -35,7 +35,7 @@ native web UI and REST API.
 | Archive SHA-512 | `96f53b7dbbc95a80e29d6878be145f8de6d76c84f037f00668d24074a932f1e7bafcf9d147733743de38359b1da2af32e5ed259b1819b5c0f6bde8164cd9fe6e` |
 | Runtime platform | Rocky Linux 8, x86_64, systemd |
 | JDK | JDK 17 (`java-17-openjdk-headless`) |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated by this pack |
+| Initial target | REDOOP/9.2.0; other stack versions are not validated by this pack |
 | Topology | one `GRAVITINO_SERVER`; no HA and no multi-server support |
 
 The archive digest is also held in `source.json` and in

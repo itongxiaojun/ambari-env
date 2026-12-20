@@ -15,7 +15,7 @@ limitations under the License.
 
 # DolphinScheduler 3.1.9 Basic Package
 
-This pack adds a single-host pseudo-cluster to BIGTOP/3.3.0. One Ambari
+This pack adds a single-host pseudo-cluster to REDOOP/9.2.0. One Ambari
 component supervises DolphinScheduler's master, worker, API and alert servers
 as four separate foreground systemd processes. It requires an empty dedicated
 PostgreSQL 14-18 database, external ZooKeeper, and Java 11 or 17. The upstream

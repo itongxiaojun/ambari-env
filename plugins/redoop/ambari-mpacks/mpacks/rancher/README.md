@@ -1,6 +1,6 @@
-# Rancher v2.16.0 Service Extension for BIGTOP 3.3.0
+# Rancher v2.16.0 Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `RANCHER` service to a compatible BIGTOP
+This schema-1 management pack adds a `RANCHER` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It installs Rancher v2.16.0 with its official
 Helm chart into the Kubernetes cluster that is already owned by the `K8S`
 Ambari service. It also installs a dedicated Traefik ingress controller and a

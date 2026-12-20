@@ -13,9 +13,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# DBX Web Service Extension for BIGTOP 3.3.0
+# DBX Web Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `DBX` service to a compatible BIGTOP
+This schema-1 management pack adds a `DBX` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It installs the official DBX 0.6.81
 browser-static archive and runs one DBX Web server. It does not configure
 database connections, install DBX `.dbxp` plugins, enable MCP, or change any
@@ -35,7 +35,7 @@ existing service.
 | Archive SHA-256 / size | `cea7eeddb65cd189eda66e348250ca9d088d5d672ddb9d0352d2832217ec88a2` / 51,807,374 bytes |
 | Binary SHA-256 | `bin/dbx-web-bin`: `46f50c6d7103f6949af520bb47a4e068d1378a09c59bd4b900449eb192b45394` |
 | Runtime platform | Rocky Linux 8, x86_64, systemd |
-| Initial target | `BIGTOP/3.3.0`; `BIGTOP/3.6.0` is not validated by this pack |
+| Initial target | `REDOOP/9.2.0`; `other stack versions` is not validated by this pack |
 | Topology | one `DBX_SERVER`; no HA, no active/active, no multi-node support |
 | Installed software path | `/opt/ambari-dbx/0.6.81` (with `/opt/ambari-dbx/current`) |
 | Persistent data path | `/var/lib/ambari-dbx/data` |

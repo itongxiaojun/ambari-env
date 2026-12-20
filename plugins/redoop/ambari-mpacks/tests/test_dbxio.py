@@ -332,8 +332,8 @@ class DbxMetadataTests(unittest.TestCase):
             str(ROOT / "mpacks/dbxio/extensions/DBX/1.0/metainfo.xml")
         ).getroot()
         stack = extension.find(".//min-stack-versions/stack")
-        self.assertEqual(stack.findtext("name"), "BIGTOP")
-        self.assertEqual(stack.findtext("version"), "3.3.0")
+        self.assertEqual(stack.findtext("name"), "REDOOP")
+        self.assertEqual(stack.findtext("version"), "9.2.0")
 
     def test_quicklink_uses_the_managed_port_and_component(self):
         quicklinks = json.loads((SERVICE / "quicklinks/quicklinks.json").read_text())

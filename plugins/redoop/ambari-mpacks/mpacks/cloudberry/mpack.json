@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "cloudberry",
   "version": "1.0.0.3",
-  "description": "Apache CloudBerry (Incubating) 2.2.0 coordinator, standby coordinator and segment/mirror service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64.",
+  "description": "Apache CloudBerry (Incubating) 2.2.0 coordinator, standby coordinator and segment/mirror service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64.",
   "artifacts": [
     {
       "name": "cloudberry-definitions",

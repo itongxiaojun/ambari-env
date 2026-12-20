@@ -22,7 +22,7 @@ limitations under the License.
       <name>JUMPSERVER</name>
       <displayName>JumpServer</displayName>
       <version>5.2.1</version>
-      <comment>JumpServer Community Edition v5.2.1 (GPL-3.0) on BIGTOP 3.3.0 / Rocky Linux 8 x86_64. JUMPSERVER_DATA runs the shared PostgreSQL and Redis containers on one host; JUMPSERVER_SERVER runs one or more JumpServer application nodes against it, with session data on a shared volume (for example JuiceFS or NFS). Each node uses a private Docker daemon and the pinned official JumpServer installer. The service is configured through its native config.txt, checked through every application node's public health and web endpoints, and never exposes credentials in structured results. Load balancing, TLS, SSO and automatic administrator password rotation are not provided by this definition.</comment>
+      <comment>JumpServer Community Edition v5.2.1 (GPL-3.0) on REDOOP 9.2.0 / Rocky Linux 8 x86_64. JUMPSERVER_DATA runs the shared PostgreSQL and Redis containers on one host; JUMPSERVER_SERVER runs one or more JumpServer application nodes against it, with session data on a shared volume (for example JuiceFS or NFS). Each node uses a private Docker daemon and the pinned official JumpServer installer. The service is configured through its native config.txt, checked through every application node's public health and web endpoints, and never exposes credentials in structured results. Load balancing, TLS, SSO and automatic administrator password rotation are not provided by this definition.</comment>
       <components>
         <component>
           <name>JUMPSERVER_SERVER</name>

@@ -22,7 +22,7 @@ limitations under the License.
       <name>OPENBAO</name>
       <displayName>OpenBao</displayName>
       <version>2.7.4</version>
-      <comment>Pinned OpenBao 2.7.4 Linux amd64 release managed as an independent BIGTOP 3.3.0 extension. This package version supports one OPENBAO_SERVER instance with integrated Raft storage, Shamir initialization and HTTPS-free lab listener. Service checks verify the assigned host's API health, seal state, applied-configuration marker, KV read/write probe and installed version.</comment>
+      <comment>Pinned OpenBao 2.7.4 Linux amd64 release managed as an independent REDOOP 9.2.0 extension. This package version supports one OPENBAO_SERVER instance with integrated Raft storage, Shamir initialization and HTTPS-free lab listener. Service checks verify the assigned host's API health, seal state, applied-configuration marker, KV read/write probe and installed version.</comment>
       <components>
         <component>
           <name>OPENBAO_SERVER</name>

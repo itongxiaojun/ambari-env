@@ -116,8 +116,8 @@ class RancherMetadataTests(unittest.TestCase):
         self.assertEqual(metadata.findtext("services/service/quickLinksConfigurations/quickLinksConfiguration/fileName"), "quicklinks.json")
         self.assertEqual(metadata.findtext("services/service/themes/theme/fileName"), "theme.json")
         extension = ElementTree.parse(PACK / "extensions/RANCHER/1.0/metainfo.xml").getroot()
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "BIGTOP")
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "3.3.0")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "REDOOP")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "9.2.0")
         quicklink = json.loads((BASE / "quicklinks/quicklinks.json").read_text())
         link = quicklink["configuration"]["links"][0]
         self.assertEqual(quicklink["configuration"]["protocol"]["type"], "https")

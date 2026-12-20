@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "skywalking",
   "version": "1.1.0.1",
-  "description": "Apache SkyWalking 11.1.0 OAP service extension with an independently managed Horizon UI 1.1.0 component for Apache Ambari BIGTOP 3.3.0 clusters.",
+  "description": "Apache SkyWalking 11.1.0 OAP service extension with an independently managed Horizon UI 1.1.0 component for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "skywalking-definitions",

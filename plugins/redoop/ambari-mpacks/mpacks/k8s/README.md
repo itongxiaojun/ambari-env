@@ -13,9 +13,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Kubernetes 1.37.4 Service Extension for BIGTOP 3.3.0
+# Kubernetes 1.37.4 Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `K8S` service to a compatible BIGTOP
+This schema-1 management pack adds a `K8S` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It installs a real single-control-plane
 Kubernetes cluster with kubeadm, a pinned containerd runtime and the default
 Flannel CNI. Worker nodes are optional at the Ambari service level and join
@@ -37,7 +37,7 @@ The `K8S` service owns the Kubernetes installation it creates.
 | Runtime | containerd `2.4.3` static build (Rocky 8 glibc 2.28 compatible), runc `1.6.0` |
 | CNI | Flannel `0.28.11` with the Flannel CNI plugin `1.10.0-flannel1`; CNI plugins `1.10.0` |
 | Runtime platform | Rocky Linux 8, x86_64, systemd, cgroup v2 |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated by this pack |
+| Initial target | REDOOP/9.2.0; other stack versions are not validated by this pack |
 | Topology | One `KUBE_MASTER`, optional `KUBE_NODE` workers, one `KUBE_CLIENT` co-located with the master |
 | Local etcd | Data under `/var/lib/k8s-etcd`; client `12379` and peer `12380` by default, configurable in `k8s-env` |
 

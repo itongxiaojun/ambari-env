@@ -22,7 +22,7 @@ limitations under the License.
       <name>DBX</name>
       <displayName>DBX Web</displayName>
       <version>0.6.81</version>
-      <comment>DBX 0.6.81 browser-static Web workbench managed as an independent BIGTOP 3.3.0 extension on Rocky Linux 8 x86_64. One DBX_SERVER instance serves the embedded Web UI on HTTP with a required Ambari-managed login password. The package never provisions database connections, drivers, DBX .dbxp plugins or MCP automatically; data lives under /var/lib/ambari-dbx/data and is never removed by stop or uninstall.</comment>
+      <comment>DBX 0.6.81 browser-static Web workbench managed as an independent REDOOP 9.2.0 extension on Rocky Linux 8 x86_64. One DBX_SERVER instance serves the embedded Web UI on HTTP with a required Ambari-managed login password. The package never provisions database connections, drivers, DBX .dbxp plugins or MCP automatically; data lives under /var/lib/ambari-dbx/data and is never removed by stop or uninstall.</comment>
       <components>
         <component>
           <name>DBX_SERVER</name>

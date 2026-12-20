@@ -169,8 +169,8 @@ class HAIplatformMetadataTests(unittest.TestCase):
         extension = ElementTree.parse(
             str(PACK / "extensions/HAIPLATFORM/1.0/metainfo.xml")).getroot()
         stack = extension.find("prerequisites/min-stack-versions/stack")
-        self.assertEqual(stack.findtext("name"), "BIGTOP")
-        self.assertEqual(stack.findtext("version"), "3.3.0")
+        self.assertEqual(stack.findtext("name"), "REDOOP")
+        self.assertEqual(stack.findtext("version"), "9.2.0")
 
     def test_environment_theme_and_quicklinks(self):
         props = property_values("haiplatform-env")

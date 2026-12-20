@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "openbao",
   "version": "1.0.0.1",
-  "description": "OpenBao 2.7.4 secrets management service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64.",
+  "description": "OpenBao 2.7.4 secrets management service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64.",
   "artifacts": [
     {
       "name": "openbao-definitions",

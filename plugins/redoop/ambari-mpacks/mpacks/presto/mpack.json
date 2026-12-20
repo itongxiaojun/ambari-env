@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "presto",
   "version": "1.0.0.3",
-  "description": "Presto 0.300 coordinator and optional workers on BIGTOP (Linux x86_64)",
+  "description": "Presto 0.300 coordinator and optional workers on REDOOP 9.2.0 (Linux x86_64)",
   "artifacts": [{"name": "presto-definitions", "type": "extension-definitions", "source_dir": "extensions"}],
   "dependencies": []
 }

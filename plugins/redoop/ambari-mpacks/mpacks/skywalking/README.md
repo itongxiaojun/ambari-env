@@ -1,7 +1,7 @@
 # Apache SkyWalking Ambari Management Pack
 
 Apache SkyWalking 11.1.0 OAP and Horizon UI 1.1.0 components for Apache Ambari
-on `BIGTOP/3.3.0` clusters, packaged as `skywalking` 1.1.0.1.
+on `REDOOP/9.2.0` clusters, packaged as `skywalking` 1.1.0.1.
 
 - Extension: `SKYWALKING/1.0`
 - Service: `SKYWALKING`

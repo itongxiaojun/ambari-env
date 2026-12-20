@@ -15,10 +15,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Apache SeaTunnel 3.1.0 Service Extension for BIGTOP 3.3.0
+# Apache SeaTunnel 3.1.0 Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a `SEATUNNEL` service to a compatible
-BIGTOP cluster on Rocky Linux 8 x86_64. It installs the official Apache
+REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It installs the official Apache
 SeaTunnel 3.1.0 binary distribution and runs a Zeta engine **hybrid cluster**
 (`master_and_worker`) as one `SEATUNNEL_SERVER` component per assigned host.
 
@@ -51,7 +51,7 @@ The first release intentionally keeps a small supported scope:
 | Runtime platform | Rocky Linux 8, x86_64, systemd |
 | JDK | JDK 17 (`java-17-openjdk-headless`) |
 | Cluster mode | Zeta `master_and_worker` hybrid cluster |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated by this pack |
+| Initial target | REDOOP/9.2.0; other stack versions are not validated by this pack |
 
 The archive is verified against SHA-512
 `ca855b7934c375146cdaec9ff0f86e030350210b1391c4fbebea10d472008046b4ca7d05bc4decd5fd2e5f8e57bcde22de79f26ad21bf2d00efbc018c5b613d8`

@@ -242,7 +242,7 @@ def _stack_values(parameters):
         # Some Ambari task types (for example SERVICE_CHECK) omit stack_name and
         # stack_version from the command configuration. The agent cache keeps
         # them in metadata.json per cluster; this package only targets the
-        # BIGTOP 3.3.0 stack, so prefer that pair when several are cached.
+        # REDOOP 9.2.0 stack, so prefer that pair when several are cached.
         try:
             data = json.loads(Path("/var/lib/ambari-agent/cache/cluster_cache/metadata.json").read_text(encoding="utf-8"))
             found = set()
@@ -253,8 +253,8 @@ def _stack_values(parameters):
                     number = level.get("stack_version")
                     if isinstance(name, str) and name and isinstance(number, str) and number:
                         found.add((name, number))
-            if ("BIGTOP", "3.3.0") in found:
-                stack, version = "BIGTOP", "3.3.0"
+            if ("REDOOP", "9.2.0") in found:
+                stack, version = "REDOOP", "9.2.0"
             elif len(found) == 1:
                 stack, version = next(iter(found))
             else:

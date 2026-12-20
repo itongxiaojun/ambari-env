@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "oracle",
   "version": "1.0.0.3",
-  "description": "Oracle AI Database 26ai 23.26.4 (Free edition) single-instance service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64.",
+  "description": "Oracle AI Database 26ai 23.26.4 (Free edition) single-instance service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64.",
   "artifacts": [
     {
       "name": "oracle-definitions",

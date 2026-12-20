@@ -7,10 +7,11 @@ Date: 2026-12-20
 - Source snapshot: `plugins/ambari-mpacks` in `ambari-env`.
 - REDOOP copy: `plugins/redoop/ambari-mpacks`.
 - Branch: `redoop/9.2.0-mpacks`.
-- The copy keeps the shared runtime, tools, tests, and all packs; ten packs were
-  rebound from `BIGTOP/3.3.0` to `REDOOP/9.2.0`:
-  `doris`, `elasticsearch`, `etcd`, `juicefs`, `minio`, `nebula`,
-  `onlyoffice`, `seata`, `tidb`, and `trino`.
+- The copy keeps the shared runtime, tools, tests, and all packs. Thirty-six
+  service packs that previously declared `BIGTOP/3.3.0` now declare
+  `REDOOP/9.2.0`; the first ten migrated were `doris`, `elasticsearch`,
+  `etcd`, `juicefs`, `minio`, `nebula`, `onlyoffice`, `seata`, `tidb`, and
+  `trino`.
 
 Each target pack's extension `metainfo.xml` now declares:
 
@@ -22,9 +23,10 @@ Each target pack's extension `metainfo.xml` now declares:
 
 The corresponding `mpack.json` descriptions, component READMEs, service
 comments, Nebula `source.json` `target_stack`, and target tests were updated.
-Versions were incremented because Ambari retains old release identities and
-rejects reusing an identity with different archive bytes; the new versions also
-avoid overwriting the inherited `BIGTOP/3.3.0` mpack paths in Nexus.
+The first ten versions were incremented because Ambari retains old release
+identities and rejects reusing an identity with different archive bytes; the
+new versions also avoid overwriting the inherited `BIGTOP/3.3.0` mpack paths
+in Nexus.
 
 | Pack | REDOOP version | Archive SHA-256 |
 | --- | --- | --- |
@@ -38,6 +40,23 @@ avoid overwriting the inherited `BIGTOP/3.3.0` mpack paths in Nexus.
 | seata | 1.0.0.2 | `8551d95e892237282c960b65c46663c7dffc6961d06f756ee17074c0df87ad2f` |
 | tidb | 1.0.0.4 | `f6a68d6c4eeff5bd722f6a7c2df049f7c1bec2c61f9ab8ee505418f4be057878` |
 | trino | 1.0.2.2 | `3c16ed0c8e5882bf284ac843a3f8c519bfcd59f0a1fb18c65d0a0440b3b1e468` |
+
+## Follow-up: remaining 26 packs
+
+The remaining 26 packs that previously declared `BIGTOP/3.3.0` were rebound to
+`REDOOP/9.2.0` without changing their versions:
+
+`celeborn`, `clickhouse`, `cloudberry`, `cloudeon`, `dbxio`,
+`dolphinscheduler`, `duckdb`, `gravitino`, `haiplatform`, `haproxy`,
+`jumpserver`, `k8s`, `kerberos`, `kyuubi`, `maxkey`, `milvus`, `oceanbase`,
+`openbao`, `openldap`, `oracle`, `presto`, `rancher`, `rustfs`, `seatunnel`,
+`skywalking`, and `streampark`.
+
+All 26 passed `ambari-mpack --json validate` and built successfully. The
+affected stack-declaration test modules passed: 369 tests OK. HAProxy's stack
+cache fallback now prefers `REDOOP`/`9.2.0`. Kyuubi's RPM name and default
+`/usr/bigtop/3.3.0/...` paths are runtime inputs and were left unchanged by
+this declaration-only migration.
 
 ## Static validation and tests
 

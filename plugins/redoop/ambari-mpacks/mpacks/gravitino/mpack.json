@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "gravitino",
   "version": "1.0.0.5",
-  "description": "Apache Gravitino 1.3.0 metadata lake service extension for Apache Ambari BIGTOP 3.3.0 clusters.",
+  "description": "Apache Gravitino 1.3.0 metadata lake service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "gravitino-definitions",

@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "oceanbase",
   "version": "1.0.0.2",
-  "description": "OceanBase Database Community Edition 4.4.2.3 LTS observer service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64; one observer per assigned host, sys tenant bootstrap and MySQL-protocol service check.",
+  "description": "OceanBase Database Community Edition 4.4.2.3 LTS observer service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64; one observer per assigned host, sys tenant bootstrap and MySQL-protocol service check.",
   "artifacts": [
     {
       "name": "oceanbase-definitions",

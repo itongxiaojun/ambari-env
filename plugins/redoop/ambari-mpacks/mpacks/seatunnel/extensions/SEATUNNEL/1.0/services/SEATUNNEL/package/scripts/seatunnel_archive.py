@@ -13,7 +13,7 @@ import seatunnel_config as cfg
 
 def require_x86_64():
     if platform.system() != "Linux" or platform.machine() not in ("x86_64", "amd64"):
-        raise ValueError("This SeaTunnel BIGTOP package requires Linux x86_64")
+        raise ValueError("This SeaTunnel REDOOP package requires Linux x86_64")
 
 
 def _digest(path, algorithm):

@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "haproxy",
   "version": "1.0.0.10",
-  "description": "HAProxy 3.4.9 service extension for Apache Ambari BIGTOP 3.3.0 clusters. Includes optional Ambari service URL proxy generation and a unified service portal that embeds proxied UIs with Wujie.",
+  "description": "HAProxy 3.4.9 service extension for Apache Ambari REDOOP 9.2.0 clusters. Includes optional Ambari service URL proxy generation and a unified service portal that embeds proxied UIs with Wujie.",
   "artifacts": [
     {
       "name": "haproxy-definitions",

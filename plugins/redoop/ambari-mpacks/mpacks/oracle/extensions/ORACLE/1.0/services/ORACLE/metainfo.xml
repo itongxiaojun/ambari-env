@@ -22,7 +22,7 @@ limitations under the License.
       <name>ORACLE</name>
       <displayName>Oracle AI Database 26ai</displayName>
       <version>23.26.4</version>
-      <comment>Pinned Oracle AI Database 26ai 23.26.4 (Free edition) for BIGTOP 3.3.0 on Rocky Linux 8. One ORACLE_SERVER component installs the signed Oracle RPMs after SHA-256 verification and creates the default FREE container database with the FREEPDB1 pluggable database. The Free edition is limited to 2 CPUs, 2 GB of RAM and 12 GB of user data; it is not a RAC, Data Guard, TLS or production-supported deployment.</comment>
+      <comment>Pinned Oracle AI Database 26ai 23.26.4 (Free edition) for REDOOP 9.2.0 on Rocky Linux 8. One ORACLE_SERVER component installs the signed Oracle RPMs after SHA-256 verification and creates the default FREE container database with the FREEPDB1 pluggable database. The Free edition is limited to 2 CPUs, 2 GB of RAM and 12 GB of user data; it is not a RAC, Data Guard, TLS or production-supported deployment.</comment>
       <components>
         <component>
           <name>ORACLE_SERVER</name>

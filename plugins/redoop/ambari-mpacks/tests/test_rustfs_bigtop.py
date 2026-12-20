@@ -589,8 +589,8 @@ class RustfsBigtopTests(unittest.TestCase):
         self.assertEqual(metadata.findtext("services/service/components/component/name"), "RUSTFS_SERVER")
         self.assertEqual(metadata.findtext("services/service/components/component/cardinality"), "1+")
         extension = ElementTree.parse(str(base.parent.parent / "metainfo.xml"))
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "BIGTOP")
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "3.3.0")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "REDOOP")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "9.2.0")
         types = {path.stem: ElementTree.parse(str(path)).getroot() for path in (base / "configuration").glob("*.xml")}
         properties = {item.findtext("name"): item for root in types.values() for item in root.findall("property")}
         self.assertEqual(properties["secret_key"].findtext("property-type"), "PASSWORD")

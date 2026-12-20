@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "jumpserver",
   "version": "1.1.0.3",
-  "description": "JumpServer Community Edition v5.2.1 multi-node service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64. A dedicated JUMPSERVER_DATA node provides shared PostgreSQL and Redis, while one or more JUMPSERVER_SERVER nodes use a shared session volume and each run a private Docker daemon and the official JumpServer installer.",
+  "description": "JumpServer Community Edition v5.2.1 multi-node service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64. A dedicated JUMPSERVER_DATA node provides shared PostgreSQL and Redis, while one or more JUMPSERVER_SERVER nodes use a shared session volume and each run a private Docker daemon and the official JumpServer installer.",
   "artifacts": [
     {
       "name": "jumpserver-definitions",

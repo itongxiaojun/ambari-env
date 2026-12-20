@@ -128,8 +128,8 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(release["packs"]["k8s"], {"path": "mpacks/k8s", "version": "1.0.0.25"})
         self.assertEqual(k8s.PACKAGE_VERSION, manifest["version"])
         extension = ElementTree.parse(PACK / "extensions/K8S/1.0/metainfo.xml")
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "BIGTOP")
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "3.3.0")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "REDOOP")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "9.2.0")
 
     def test_headlamp_quick_link_is_declared(self):
         metadata = ElementTree.parse(SERVICE / "metainfo.xml")

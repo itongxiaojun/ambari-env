@@ -1,7 +1,7 @@
-# JumpServer Service Extension for BIGTOP 3.3.0
+# JumpServer Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a `JUMPSERVER` service to a compatible
-BIGTOP cluster on Rocky Linux 8 x86_64. It deploys JumpServer Community
+REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It deploys JumpServer Community
 Edition v5.2.1 as a small multi-node service: one dedicated
 `JUMPSERVER_DATA` host provides PostgreSQL and Redis, and one or more
 `JUMPSERVER_SERVER` hosts run the JumpServer application stack against that
@@ -17,7 +17,7 @@ shared database/cache and a shared session volume.
 | Management pack | `jumpserver` version `1.1.0.3` |
 | Extension / service definition | `JUMPSERVER/1.0`; service version `5.2.1` |
 | Service / components | `JUMPSERVER` / `JUMPSERVER_SERVER` (1+), `JUMPSERVER_DATA` (1) |
-| Initial target | Rocky Linux 8, x86_64, BIGTOP/3.3.0, systemd |
+| Initial target | Rocky Linux 8, x86_64, REDOOP/9.2.0, systemd |
 | Topology | one `JUMPSERVER_DATA` master and one or more `JUMPSERVER_SERVER` masters; the data host must be separate from every server host |
 | Runtime | private Docker daemon on every host; PostgreSQL 18.7 and Redis 8.10.3 on the data host; JumpServer CE application containers on every server host |
 | Shared storage | `volume_dir` on a shared filesystem such as JuiceFS or NFS for all `JUMPSERVER_SERVER` hosts |
@@ -286,5 +286,5 @@ deployment and the remaining limitations.
   version does not rotate it and does not use it for health checks.
 - The pack downloads GPL-3.0 JumpServer software and images at install time;
   it does not bundle or relicense them.
-- Only Rocky Linux 8 x86_64 with systemd/BIGTOP 3.3.0 is selected. Do not
+- Only Rocky Linux 8 x86_64 with systemd/REDOOP 9.2.0 is selected. Do not
   claim other stacks, architectures or operating systems without testing.

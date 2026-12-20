@@ -1,7 +1,7 @@
-# OpenLDAP Service Extension for BIGTOP 3.3.0
+# OpenLDAP Service Extension for REDOOP 9.2.0
 
-This schema-1 mpack adds `OPENLDAP_SERVER` to a compatible BIGTOP stack (target:
-BIGTOP/3.3.0). Import through Ambari's management pack API or the complete
+This schema-1 mpack adds `OPENLDAP_SERVER` to a compatible REDOOP 9.2.0 stack (target:
+REDOOP/9.2.0). Import through Ambari's management pack API or the complete
 mpackstore bundle; import only registers definitions. It does not install
 software or activate the binding.
 
@@ -13,7 +13,7 @@ software or activate the binding.
 | Official archive | https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz |
 | Definition release | openldap/1.0.0.1 |
 | Extension and service definition | OPENLDAP/1.0 |
-| Initial target | Rocky Linux 8, x86_64, BIGTOP/3.3.0 |
+| Initial target | Rocky Linux 8, x86_64, REDOOP/9.2.0 |
 | Topology | one `OPENLDAP_SERVER` master component |
 | Verification | see the core and store acceptance records; update this section with the actual run before distribution |
 
@@ -132,7 +132,7 @@ ambari-mpack --json build --packs openldap --repository . \
 python3 -m unittest tests.test_openldap -v
 ```
 
-The definition has no `generic-base` dependency because it is a BIGTOP extension,
+The definition has no `generic-base` dependency because it is a REDOOP 9.2.0 extension,
 like the Kyuubi package; installing the `openldap` bundle alone is sufficient.
 For the live store flow, upload the bundle through **Management Packs** or:
 
@@ -142,6 +142,6 @@ ambari-mpack --server "$AMBARI_SERVER_URL" services
 ambari-mpack --server "$AMBARI_SERVER_URL" enable <OPENLDAP_SERVICE_ID> --cluster-id <ID>
 ```
 
-Then add `OPENLDAP` to the compatible BIGTOP cluster through the Add Service
+Then add `OPENLDAP` to the compatible REDOOP 9.2.0 cluster through the Add Service
 workflow, assign `OPENLDAP_SERVER` to one host, install and start it. See the
 store README for `--store-only`, maintenance and operation recovery details.

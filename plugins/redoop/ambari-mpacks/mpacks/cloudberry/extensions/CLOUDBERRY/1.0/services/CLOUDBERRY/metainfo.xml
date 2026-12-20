@@ -20,7 +20,7 @@ limitations under the License.
       <name>CLOUDBERRY</name>
       <displayName>Apache CloudBerry</displayName>
       <version>2.2.0</version>
-      <comment>Apache CloudBerry (Incubating) 2.2.0 coordinator, optional standby coordinator and primary/mirror segment service for BIGTOP/3.3.0 on Rocky Linux 8 x86_64. This extension uses the official CloudBerry RPM and gpinitsystem. FTS/ETCD, TLS, Kerberos, backup and online expansion are out of scope; the package does not claim production HA.</comment>
+      <comment>Apache CloudBerry (Incubating) 2.2.0 coordinator, optional standby coordinator and primary/mirror segment service for REDOOP/9.2.0 on Rocky Linux 8 x86_64. This extension uses the official CloudBerry RPM and gpinitsystem. FTS/ETCD, TLS, Kerberos, backup and online expansion are out of scope; the package does not claim production HA.</comment>
       <components>
         <component>
           <name>CLOUDBERRY_COORDINATOR</name>

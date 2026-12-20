@@ -35,7 +35,7 @@ CACHE = Path("/var/cache/ambari-mpacks")
 
 def require_x86_64():
     if platform.system() != "Linux" or platform.machine() not in {"x86_64", "amd64"}:
-        raise ValueError("This OPENBAO BIGTOP package requires Linux x86_64")
+        raise ValueError("This OPENBAO REDOOP package requires Linux x86_64")
 
 
 def digest_file(path, algorithm):

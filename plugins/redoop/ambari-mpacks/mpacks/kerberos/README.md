@@ -1,11 +1,11 @@
-# Kerberos KDC Service Extension for BIGTOP 3.3.0
+# Kerberos KDC Service Extension for REDOOP 9.2.0
 
 This schema-1 mpack adds a single-master MIT Kerberos Key Distribution Center
-(KDC) to a compatible BIGTOP stack. The definition release is
+(KDC) to a compatible REDOOP 9.2.0 stack. The definition release is
 `kerberos/1.0.1.0`; the extension and service definition are `KRB5/1.0`, and the
 service `KRB5` contains one `KRB5_MASTER` component.
 
-The pack implements only the KDC and administration server. The BIGTOP
+The pack implements only the KDC and administration server. The REDOOP 9.2.0
 `KERBEROS`/`KERBEROS_CLIENT` service and its `krb5.conf` management remain
 provided by the stack. Importing this pack does not install software, change
 cluster security, or enable the Ambari Kerberos workflow.
@@ -18,7 +18,7 @@ cluster security, or enable the Ambari Kerberos workflow.
 | Verified packages | `krb5-server`, `krb5-workstation`, `krb5-libs`, `krb5-server-ldap` 1.18.2-34.el8_10.1; `openldap-clients` 2.4.46-21.el8_10 |
 | Definition release | `kerberos/1.0.1.0` |
 | Extension, service, component | `KRB5/1.0`, `KRB5`, `KRB5_MASTER` |
-| Initial target | Rocky Linux 8, x86_64, BIGTOP/3.3.0 |
+| Initial target | Rocky Linux 8, x86_64, REDOOP/9.2.0 |
 | Topology | One `KRB5_MASTER`; no KDC replicas or HA |
 | Backend | Service-owned local KDB (default) under `/var/lib/ambari-kdc`, or OpenLDAP through the MIT Kerberos `kldap` module (opt-in) |
 | Default ports | KDC 88 TCP/UDP, kadmin 749 TCP, kpasswd 464 TCP/UDP |
@@ -36,7 +36,7 @@ The pack deliberately differs from the referenced legacy Redoop KDC definition:
 - It does not manage `/etc/krb5.conf`; that file belongs to the built-in
   `KERBEROS` client service. The KDC host's local tooling uses
   `/etc/ambari-kdc/krb5.conf`.
-- It does not redefine `KERBEROS`, because the BIGTOP stack already provides that
+- It does not redefine `KERBEROS`, because the REDOOP 9.2.0 stack already provides that
   service and an extension with the same name would conflict with the built-in
   definition.
 - KDC INSTALL/START are ordered after `OPENLDAP_SERVER` when that service is
@@ -199,7 +199,7 @@ or root-only files. OpenLDAP administrator and service passwords pass to
 Single-master operation is the entire current scope. There is no KDC
 replication, automatic backup/restore workflow, nginx front-end, multi-master
 topology, local/OpenLDAP data migration, or Ambari security-mode automation.
-The pack neither installs nor rewrites the built-in BIGTOP `KERBEROS_CLIENT`.
+The pack neither installs nor rewrites the built-in REDOOP 9.2.0 `KERBEROS_CLIENT`.
 OpenLDAP schema and ACL preparation is an explicit prerequisite, not performed
 by this pack in this release. The distribution and version of MIT Kerberos are
 supplied by the operating system repositories; the verified package build is
@@ -227,7 +227,7 @@ ambari-mpack --json build --packs kerberos --repository . \
 python3 -m unittest tests.test_kerberos -v
 ```
 
-The pack has no `generic-base` dependency because it is a BIGTOP extension. The
+The pack has no `generic-base` dependency because it is a REDOOP 9.2.0 extension. The
 build archive is `dist-kerberos/kerberos.bundle.tar.gz`. Import and selection use
 the normal store flow:
 

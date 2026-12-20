@@ -22,7 +22,7 @@ limitations under the License.
       <name>HAIPLATFORM</name>
       <displayName>HAI Platform</displayName>
       <version>1.0.0</version>
-      <comment>HAI Platform AI training scheduling platform (LGPL-3.0) on BIGTOP 3.3.0 / Rocky Linux 8 x86_64. One HAIPLATFORM_SERVER host runs the pinned all-in-one image with a private Docker daemon and connects to an external multi-node Kubernetes cluster through a supplied kubeconfig and a shared filesystem; multiple training, Jupyter and task-manager nodes are configured and validated. The pack does not install Kubernetes, create GPU drivers or provide high availability; it exposes the Studio UI and API on the configured host ports.</comment>
+      <comment>HAI Platform AI training scheduling platform (LGPL-3.0) on REDOOP 9.2.0 / Rocky Linux 8 x86_64. One HAIPLATFORM_SERVER host runs the pinned all-in-one image with a private Docker daemon and connects to an external multi-node Kubernetes cluster through a supplied kubeconfig and a shared filesystem; multiple training, Jupyter and task-manager nodes are configured and validated. The pack does not install Kubernetes, create GPU drivers or provide high availability; it exposes the Studio UI and API on the configured host ports.</comment>
       <components>
         <component>
           <name>HAIPLATFORM_SERVER</name>

@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "duckdb",
   "version": "1.0.0.2",
-  "description": "DuckDB 2.0.1 multi-node independent Quack database service for BIGTOP 3.3.0 on Rocky Linux 8 x86_64",
+  "description": "DuckDB 2.0.1 multi-node independent Quack database service for REDOOP 9.2.0 on Rocky Linux 8 x86_64",
   "artifacts": [
     {
       "name": "duckdb-definitions",

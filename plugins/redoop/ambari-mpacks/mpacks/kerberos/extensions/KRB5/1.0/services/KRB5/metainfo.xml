@@ -22,7 +22,7 @@ limitations under the License.
       <name>KRB5</name>
       <displayName>Kerberos KDC</displayName>
       <version>1.0.0</version>
-      <comment>Kerberos Key Distribution Center (KDC) and administration server. The database backend is either a service-owned local KDB or the service-owned MIT Kerberos kldap module against OpenLDAP. The KERBEROS client service and /etc/krb5.conf remain managed by the BIGTOP KERBEROS stack service.</comment>
+      <comment>Kerberos Key Distribution Center (KDC) and administration server. The database backend is either a service-owned local KDB or the service-owned MIT Kerberos kldap module against OpenLDAP. The KERBEROS client service and /etc/krb5.conf remain managed by the REDOOP 9.2.0 KERBEROS stack service.</comment>
       <components>
         <component>
           <name>KRB5_MASTER</name>

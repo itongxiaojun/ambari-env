@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "milvus",
   "version": "1.0.0.5",
-  "description": "Milvus 2.6.3 standalone service extension for Apache Ambari BIGTOP 3.3.0 clusters.",
+  "description": "Milvus 2.6.3 standalone service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "milvus-definitions",

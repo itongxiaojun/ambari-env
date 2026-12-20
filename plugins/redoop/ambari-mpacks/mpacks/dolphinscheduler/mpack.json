@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "dolphinscheduler",
   "version": "1.0.1.0",
-  "description": "DolphinScheduler 3.1.9 persistent pseudo-cluster on BIGTOP",
+  "description": "DolphinScheduler 3.1.9 persistent pseudo-cluster on REDOOP 9.2.0",
   "artifacts": [{"name": "dolphinscheduler-definitions", "type": "extension-definitions", "source_dir": "extensions"}],
   "dependencies": []
 }

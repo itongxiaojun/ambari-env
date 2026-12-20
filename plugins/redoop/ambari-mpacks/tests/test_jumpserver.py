@@ -251,8 +251,8 @@ class JumpServerMetadataTests(unittest.TestCase):
         root = ElementTree.parse(
             str(PACK / "extensions/JUMPSERVER/1.0/metainfo.xml")).getroot()
         stack = root.find("prerequisites/min-stack-versions/stack")
-        self.assertEqual(stack.findtext("name"), "BIGTOP")
-        self.assertEqual(stack.findtext("version"), "3.3.0")
+        self.assertEqual(stack.findtext("name"), "REDOOP")
+        self.assertEqual(stack.findtext("version"), "9.2.0")
 
     def test_theme_and_environment_properties(self):
         theme = json.loads((BASE / "themes/theme.json").read_text())

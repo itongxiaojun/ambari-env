@@ -15,9 +15,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# DuckDB 2.0.1 Multi-Node Service Extension for BIGTOP 3.3.0
+# DuckDB 2.0.1 Multi-Node Service Extension for REDOOP 9.2.0
 
-This schema-1 management pack adds a `DUCKDB` service to a compatible BIGTOP
+This schema-1 management pack adds a `DUCKDB` service to a compatible REDOOP 9.2.0
 cluster on Rocky Linux 8 x86_64. It installs the official DuckDB 2.0.1 Linux
 x86_64 CLI, the matching signed `quack` and `httpfs` extensions and a systemd
 supervisor on every assigned `DUCKDB_SERVER` host, then serves one persistent
@@ -46,7 +46,7 @@ inside the immutable package artifact.
 | Binary source | `duckdb-cli-linux-amd64.tar.gz` from `install.duckdb.org`, SHA-512 `e7ea23dc…49a77` |
 | Extensions | `quack.duckdb_extension` SHA-256 `3b6d81cb…91a5d` and `httpfs.duckdb_extension` SHA-256 `b66f800b…8f7b0`, both from `extensions.duckdb.org` |
 | Platform | Rocky Linux 8 x86_64, systemd, Python 3.6+ (target nodes use 3.6.8) |
-| Initial target | BIGTOP/3.3.0; BIGTOP/3.6.0 is not declared or validated |
+| Initial target | REDOOP/9.2.0; other stack versions are not declared or validated |
 | Default protocol/port | Quack over plain HTTP, `9494` |
 
 The archives are downloaded from the official HTTPS endpoints, verified against

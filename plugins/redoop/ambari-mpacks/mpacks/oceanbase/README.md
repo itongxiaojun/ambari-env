@@ -13,10 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# OceanBase Community Edition 4.4.2.3 Observer Service Extension for BIGTOP 3.3.0
+# OceanBase Community Edition 4.4.2.3 Observer Service Extension for REDOOP 9.2.0
 
 This management pack adds an `OCEANBASE` service to a compatible
-BIGTOP/3.3.0 cluster on Rocky Linux 8 x86_64. It installs the pinned OceanBase
+REDOOP/9.2.0 cluster on Rocky Linux 8 x86_64. It installs the pinned OceanBase
 Community Edition 4.4.2.3 LTS EL8 x86_64 RPM payload on every assigned host,
 bootstraps the sys tenant with the observer MySQL-protocol interface, runs one
 observer per host under systemd, and checks every assigned host with a real SQL
@@ -25,7 +25,7 @@ connection and live parameter comparison.
 **Current package status: `DEPLOYED / ACCEPTED_WITH_LIMITATIONS`.** The final
 release `oceanbase/1.0.0.2` is active in Ambari and deployed as a three-node,
 three-zone `OCEANBASE` service on `node2`, `node3` and `node4` of
-`ambari-cluster` (BIGTOP/3.3.0). Static validation, 15 package tests, the 628
+`ambari-cluster` (REDOOP/9.2.0). Static validation, 15 package tests, the 628
 test repository suite, deterministic builds, successful API/CLI
 `SERVICE_CHECK`/`VERSION_CHECK` on every assigned host, saved-configuration
 drift failure, stop/start recovery and user-data retention are recorded in
@@ -48,7 +48,7 @@ verified-Nexus-mirror update with the same runtime.
 | Source RPM / default source | `oceanbase-ce-4.4.2.3-103000052026090811.el8.x86_64.rpm`, 178,018,816 bytes, SHA-256 `bbdb9d3887fee13a8d93da8b6c588babebfa5c9a44a814e3a6d51c27be59161e`; default internal Nexus mirror `http://192.168.100.103:8081/repository/raw/ambari-env/oceanbase/1.0.0.2/`, upstream official OceanBase mirror |
 | Observer binary pin | `bin/observer`, 871,526,336 bytes, SHA-256 `626ee6592a8afb1e477c28430f341131c984b6b652ee9ba0ebacab913a3691fb` |
 | Runtime platform | Rocky Linux 8.10, x86_64, systemd |
-| Target stack | BIGTOP/3.3.0; BIGTOP/3.6.0 is not declared by this pack |
+| Target stack | REDOOP/9.2.0; other stack versions are not declared by this pack |
 | Topology | one observer per assigned host; zone assignment is derived from the sorted assigned host list as `zone1`, `zone2`, ... |
 | Config types | `oceanbase-env` (topology, ports, capacities, paths, credential, source) and `oceanbase-observer-conf` (complete native observer `-o` options content with managed placeholders) |
 | Default ports | MySQL protocol `2881` (`-p`), RPC `2882` (`-P`) |

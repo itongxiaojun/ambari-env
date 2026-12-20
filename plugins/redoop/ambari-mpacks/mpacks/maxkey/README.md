@@ -19,7 +19,7 @@ limitations under the License.
 # MaxKey 4.2.0 Multi-Node Management Pack
 
 MaxKey 4.2.0 (Apache-2.0) IAM/SSO service extension for Apache Ambari
-BIGTOP/3.3.0 on Rocky Linux 8 x86_64. The package is `maxkey/1.1.0.2`, the
+REDOOP/9.2.0 on Rocky Linux 8 x86_64. The package is `maxkey/1.1.0.2`, the
 extension is `MAXKEY/1.0`, the service definition version is `1.0`, the service
 is `MAXKEY`, and its component `MAXKEY_SERVER` has cardinality `1+`.
 

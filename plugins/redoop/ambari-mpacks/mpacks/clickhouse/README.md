@@ -13,10 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# ClickHouse 26.8.66.20 Multi-Server Service Extension for BIGTOP 3.3.0
+# ClickHouse 26.8.66.20 Multi-Server Service Extension for REDOOP 9.2.0
 
 This management pack adds a ClickHouse `CLICKHOUSE` service to a compatible
-BIGTOP/3.3.0 cluster on Rocky Linux 8 x86_64. It installs the pinned official
+REDOOP/9.2.0 cluster on Rocky Linux 8 x86_64. It installs the pinned official
 ClickHouse 26.8.66.20 LTS common-static archive on every assigned host, renders
 native `config.xml`/`users.xml` with a ZooKeeper-backed multi-node topology,
 supervises one server per host with its own systemd unit and runs a real
@@ -46,7 +46,7 @@ The earlier single-server `1.0.0.0` draft was never imported or deployed.
 | Source archive SHA-256 | `6da3a7fe3ce9cc023ee0a2566a6194b0e31d67996deaad7e323092ba8093b467` |
 | Source archive size | 238,215,630 bytes |
 | Runtime platform | Rocky Linux 8.10, x86_64, systemd |
-| Target stack | BIGTOP/3.3.0; BIGTOP/3.6.0 is not declared by this pack |
+| Target stack | REDOOP/9.2.0; other stack versions are not declared by this pack |
 | Dependency service | required `ZOOKEEPER`; current lab uses `zookeeper_server_hosts` on port 2181 |
 | Topology | one shard per assigned ClickHouse host, one replica per shard (`internal_replication=false`), distributed DDL through ZooKeeper. This is a sharded cluster, not a high-availability/replicated cluster. |
 | Config types | `clickhouse-env` (ports, paths, limits, credentials, dependency ports), `clickhouse-conf` (complete native `config.xml`), `clickhouse-users` (complete native `users.xml`) |

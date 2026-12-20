@@ -145,9 +145,9 @@ class StreamParkMetadataTests(unittest.TestCase):
         self.assertIn("mariadb", packages)
         extension = ElementTree.parse(PACK / "extensions/STREAMPARK/1.0/metainfo.xml").getroot()
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/name"), "BIGTOP")
+            "prerequisites/min-stack-versions/stack/name"), "REDOOP")
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/version"), "3.3.0")
+            "prerequisites/min-stack-versions/stack/version"), "9.2.0")
 
         config = ElementTree.parse(BASE / "configuration/streampark-env.xml").getroot()
         properties = {item.findtext("name"): item for item in config.findall("property")}

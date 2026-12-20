@@ -1,7 +1,7 @@
-# HAProxy service for Apache Ambari BIGTOP/3.3.0
+# HAProxy service for Apache Ambari REDOOP/9.2.0
 
 This management pack adds an `HAPROXY` service to Ambari clusters running the
-`BIGTOP/3.3.0` stack on Rocky Linux 8 x86_64. It installs HAProxy 3.4.9 from
+`REDOOP/9.2.0` stack on Rocky Linux 8 x86_64. It installs HAProxy 3.4.9 from
 the pinned official source archive, manages it with systemd, can generate
 reverse-proxy routes for any Ambari service that publishes Quick Links, and can
 serve a unified service portal that embeds those routes with
@@ -199,11 +199,11 @@ Sources:
 
 - `local` (default when no API credentials are configured): reads the Ambari
   agent stack cache, including the parent-stack inheritance chain
-  (`BIGTOP/3.3.0` extends `3.2.0`), plus `cluster_cache/topology.json`. It also
+  (`REDOOP/9.2.0` extends `3.2.0`), plus `cluster_cache/topology.json`. It also
   reads bound **extension** quicklinks from the Ambari server's effective
   definition snapshot (`/var/lib/ambari-server/mpack-store/snapshots/<snapshot>`)
   when the service runs on the Ambari server host; the snapshot id comes from
-  the task's `mpack_definition_snapshot`. The BIGTOP `MAPREDUCE2` alias
+  the task's `mpack_definition_snapshot`. The REDOOP 9.2.0 `MAPREDUCE2` alias
   (`YARN/quicklinks-mapred`) is handled as well.
 - `api`: reads the stack quicklinks API and cluster components with Ambari
   credentials (`ambari_url`, `ambari_user`, `ambari_password`). Use this when

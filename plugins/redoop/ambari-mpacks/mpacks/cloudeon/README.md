@@ -1,7 +1,7 @@
-# Cloudeon Service Extension for BIGTOP 3.3.0
+# Cloudeon Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a `CLOUDEON` service to a compatible
-BIGTOP cluster on Rocky Linux 8 x86_64. It installs the CloudEon platform
+REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It installs the CloudEon platform
 server (with its embedded UI/API) as an Ambari-managed host process. It is an
 **Ambari service extension**, not a CloudEon `cloudeon-stack` component plugin.
 
@@ -15,7 +15,7 @@ server (with its embedded UI/API) as an Ambari-managed host process. It is an
 | Management pack | `cloudeon` version `1.0.0.2` |
 | Extension / service definition | `CLOUDEON/1.0`; service version `2.0.0-beta.2` |
 | Service / component | `CLOUDEON` / `CLOUDEON_SERVER` |
-| Initial target | Rocky Linux 8, x86_64, BIGTOP/3.3.0, systemd |
+| Initial target | Rocky Linux 8, x86_64, REDOOP/9.2.0, systemd |
 | Topology | one `CLOUDEON_SERVER` master component |
 | Database | embedded H2 (single server) or external MySQL |
 | Kubernetes | required for CloudEon's managed workloads, but **not provisioned or registered by this package** |

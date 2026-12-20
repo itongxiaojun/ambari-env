@@ -1,7 +1,7 @@
-# OpenBao 2.7.4 Service Extension for BIGTOP 3.3.0
+# OpenBao 2.7.4 Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a standalone `OPENBAO` service to a
-compatible Apache Ambari `BIGTOP/3.3.0` cluster on Rocky Linux 8 x86_64. It
+compatible Apache Ambari `REDOOP/9.2.0` cluster on Rocky Linux 8 x86_64. It
 installs the pinned official OpenBao 2.7.4 Linux amd64 release, manages an
 integrated Raft single-server instance with systemd, initializes and unseals
 Shamir shares, and provides service/version checks that verify the assigned
@@ -21,7 +21,7 @@ host.
 | Source archive size | 75,120,019 bytes |
 | `bao` binary SHA-256 | `5c89a3f9548bcde54f33f2c55b7eb378814d100c63a7ce8f332ba9330f9ec04a` |
 | Runtime platform | Rocky Linux 8, x86_64, systemd |
-| Target stack | BIGTOP/3.3.0 (BIGTOP/3.6.0 not validated by this pack) |
+| Target stack | REDOOP/9.2.0 (other stack versions not validated by this pack) |
 | Topology | exactly one `OPENBAO_SERVER` host in this package version |
 | Config types | `openbao-env` (Basic Settings), `openbao-conf` (complete HCL) |
 

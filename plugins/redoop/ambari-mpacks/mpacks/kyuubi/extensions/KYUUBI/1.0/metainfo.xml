@@ -15,6 +15,6 @@ limitations under the License.
 -->
 <metainfo>
   <versions><active>true</active></versions>
-  <prerequisites><min-stack-versions><stack><name>BIGTOP</name><version>3.3.0</version></stack></min-stack-versions></prerequisites>
+  <prerequisites><min-stack-versions><stack><name>REDOOP</name><version>9.2.0</version></stack></min-stack-versions></prerequisites>
   <auto-link>false</auto-link>
 </metainfo>

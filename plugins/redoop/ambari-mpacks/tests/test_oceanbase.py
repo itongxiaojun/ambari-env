@@ -179,8 +179,8 @@ class OceanBaseMetadataTests(unittest.TestCase):
         self.assertIn("cpio", packages)
         self.assertIsNone(service.find("requiredServices"))
         extension = ElementTree.parse(PACK / "extensions/OCEANBASE/1.0/metainfo.xml").getroot()
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "BIGTOP")
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "3.3.0")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "REDOOP")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "9.2.0")
 
     def test_theme_covers_every_declared_property(self):
         types = {}

@@ -1163,9 +1163,9 @@ class MilvusMetadataTests(unittest.TestCase):
             "services/service/commandScript/script"), "scripts/service_check.py")
         extension = ElementTree.parse(str(service.parent.parent / "metainfo.xml"))
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/name"), "BIGTOP")
+            "prerequisites/min-stack-versions/stack/name"), "REDOOP")
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/version"), "3.3.0")
+            "prerequisites/min-stack-versions/stack/version"), "9.2.0")
         self.assertEqual(extension.findtext("auto-link"), "false")
         packages = [item.findtext("name") for item in metadata.findall(
             "services/service/osSpecifics/osSpecific/packages/package")]

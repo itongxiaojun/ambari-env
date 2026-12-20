@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "haiplatform",
   "version": "1.0.0.4",
-  "description": "HAI Platform AI training scheduling service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64. A single HAIPLATFORM_SERVER host runs the pinned HAI Platform all-in-one Docker image against an external multi-node Kubernetes cluster and shared filesystem; multiple training, Jupyter and task-manager Kubernetes nodes are configured and validated by the pack.",
+  "description": "HAI Platform AI training scheduling service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64. A single HAIPLATFORM_SERVER host runs the pinned HAI Platform all-in-one Docker image against an external multi-node Kubernetes cluster and shared filesystem; multiple training, Jupyter and task-manager Kubernetes nodes are configured and validated by the pack.",
   "artifacts": [
     {
       "name": "haiplatform-definitions",

@@ -15,7 +15,7 @@ limitations under the License.
 
 # Apache Kyuubi Reference Package
 
-This schema-1 mpack adds KYUUBI_SERVER and KYUUBI_CLIENT to a compatible BIGTOP
+This schema-1 mpack adds KYUUBI_SERVER and KYUUBI_CLIENT to a compatible REDOOP 9.2.0
 stack. Import it through Ambari's mpack HTTP API or the complete mpackstore
 bundle. Import does not install software or activate bindings.
 
@@ -27,7 +27,7 @@ bundle. Import does not install software or activate bindings.
 | Commit | 5f48f2ef5b2532383a1e21984eec94ac451caf85 |
 | Definition release | kyuubi/1.0.0.7 |
 | Extension and service definition | KYUUBI/1.0 |
-| Initial target | Rocky Linux 8, aarch64, BIGTOP/3.3.0 |
+| Initial target | Rocky Linux 8, aarch64, REDOOP/9.2.0 |
 | Engine | Spark SQL, Scala 2.12, Spark 3.5 family |
 | JDK | 17 |
 | Verification | Runtime results and remaining coverage are recorded in the core acceptance ledger |

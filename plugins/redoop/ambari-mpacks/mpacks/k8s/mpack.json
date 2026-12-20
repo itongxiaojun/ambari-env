@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "k8s",
   "version": "1.0.0.25",
-  "description": "Kubernetes 1.37.4 service extension for Apache Ambari BIGTOP 3.3.0 clusters (single control plane, optional workers).",
+  "description": "Kubernetes 1.37.4 service extension for Apache Ambari REDOOP 9.2.0 clusters (single control plane, optional workers).",
   "artifacts": [
     {
       "name": "k8s-definitions",

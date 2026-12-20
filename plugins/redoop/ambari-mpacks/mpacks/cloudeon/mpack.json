@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "cloudeon",
   "version": "1.0.0.2",
-  "description": "Cloudeon (CloudEon) platform service extension for Apache Ambari BIGTOP clusters.",
+  "description": "Cloudeon (CloudEon) platform service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "cloudeon-definitions",

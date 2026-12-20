@@ -176,9 +176,9 @@ class MetadataTests(unittest.TestCase):
     def test_extension_and_metadata_files_are_valid(self):
         extension = ElementTree.parse(
             str(PACK / "extensions/CLOUDBERRY/1.0/metainfo.xml")).getroot()
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "BIGTOP")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "REDOOP")
         self.assertEqual(
-            extension.findtext("prerequisites/min-stack-versions/stack/version"), "3.3.0")
+            extension.findtext("prerequisites/min-stack-versions/stack/version"), "9.2.0")
         json.loads((PACK / "extensions/CLOUDBERRY/1.0/services/CLOUDBERRY/"
                     "role_command_order.json").read_text())
         json.loads((PACK / "extensions/CLOUDBERRY/1.0/services/CLOUDBERRY/"

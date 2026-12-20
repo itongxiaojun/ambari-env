@@ -112,8 +112,8 @@ class KerberosTests(unittest.TestCase):
         self.assertEqual(role_order["OPENLDAP_SERVER-STOP"], ["KRB5_MASTER-STOP"])
         extension = ElementTree.parse(
             ROOT / "mpacks/kerberos/extensions/KRB5/1.0/metainfo.xml").getroot()
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "BIGTOP")
-        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "3.3.0")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/name"), "REDOOP")
+        self.assertEqual(extension.findtext("prerequisites/min-stack-versions/stack/version"), "9.2.0")
 
     def test_configuration_metadata_and_theme(self):
         types = {path.stem: ElementTree.parse(path).getroot()

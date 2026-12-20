@@ -13,10 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-# Oracle AI Database 26ai 23.26.4 Service Extension for BIGTOP 3.3.0
+# Oracle AI Database 26ai 23.26.4 Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a single-instance `ORACLE` service to a
-compatible BIGTOP 3.3.0 cluster on Rocky Linux 8 x86_64. It installs the pinned
+compatible REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It installs the pinned
 Oracle AI Database 26ai 23.26.4 Free edition EL8 RPMs after SHA-256
 verification, creates the vendor `FREE` container database and `FREEPDB1`
 pluggable database, and checks the database with Oracle's listener and SQL
@@ -28,7 +28,7 @@ Oracle Free Use Terms and Conditions and the Free-edition limits below still
 apply.
 
 This is a **single-instance, lab-scoped Free edition service** on the
-`BIGTOP/3.3.0` / Rocky Linux 8 x86_64 / systemd baseline. RAC, Data Guard,
+`REDOOP/9.2.0` / Rocky Linux 8 x86_64 / systemd baseline. RAC, Data Guard,
 multiple instances, client load balancing, TLS/TCPS, wallets, APEX, ORDS,
 Enterprise Manager and production support are not implemented.
 
@@ -46,7 +46,7 @@ Enterprise Manager and production support are not implemented.
 | Preinstall RPM | `oracle-ai-database-preinstall-26ai-1.0-1.el8.x86_64.rpm`, 30,036 bytes, SHA-256 `050f1c3f3214f5979519147d08661d5670317288bd9a09d0863f3419206158e4` |
 | Source pages | <https://www.oracle.com/database/free/get-started/>, <https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/> |
 | Runtime platform | Rocky Linux 8, x86_64, systemd; RHEL 8/OL8 are upstream-supported; this pack targets Rocky 8 and records its live validation separately |
-| Target stack | BIGTOP/3.3.0; BIGTOP/3.6.0 is not validated |
+| Target stack | REDOOP/9.2.0; other stack versions is not validated |
 | Topology | one `ORACLE_SERVER` on one host; no RAC or multi-instance topology |
 | Config types | `oracle-env` (protected initialization inputs) and `oracle-conf` (complete native sysconfig content) |
 

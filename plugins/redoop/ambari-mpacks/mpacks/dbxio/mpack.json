@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "dbxio",
   "version": "1.0.0.0",
-  "description": "DBX Web 0.6.81 service extension for Apache Ambari BIGTOP 3.3.0 clusters on Rocky Linux 8 x86_64.",
+  "description": "DBX Web 0.6.81 service extension for Apache Ambari REDOOP 9.2.0 clusters on Rocky Linux 8 x86_64.",
   "artifacts": [
     {
       "name": "dbxio-definitions",

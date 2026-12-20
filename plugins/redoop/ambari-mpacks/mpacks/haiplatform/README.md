@@ -1,7 +1,7 @@
-# HAI Platform Service Extension for BIGTOP 3.3.0
+# HAI Platform Service Extension for REDOOP 9.2.0
 
 This schema-1 management pack adds a `HAIPLATFORM` service to a compatible
-BIGTOP 3.3.0 cluster on Rocky Linux 8 x86_64. It runs the pinned official HAI
+REDOOP 9.2.0 cluster on Rocky Linux 8 x86_64. It runs the pinned official HAI
 Platform all-in-one image on one `HAIPLATFORM_SERVER` host with a private
 Docker daemon, and uses an existing Kubernetes cluster through a supplied
 kubeconfig for task pods.
@@ -24,7 +24,7 @@ been imported or deployed to the Ambari cluster yet.
 | Service / component / cardinality | `HAIPLATFORM` / `HAIPLATFORM_SERVER` / `1` |
 | Image (Nexus mirror) | `192.168.100.103:8083/opendeepinfra/hai-platform@sha256:cd68706dd9718d432f2f27c38f01faf2b8d9623bd13b577af4bd4dfad84e102c` (tag `7589fb1`; source `registry.cn-hangzhou.aliyuncs.com/opendeepinfra/hai-platform`) |
 | Docker / Compose | static Docker `29.7.2`, Compose plugin `v2.40.3` (pinned by size and SHA-256) |
-| Target platform | Rocky Linux 8.10 x86_64, systemd; BIGTOP/3.3.0 |
+| Target platform | Rocky Linux 8.10 x86_64, systemd; REDOOP/9.2.0 |
 | Runtime | private containerd daemon + private Docker daemon (containerd snapshotter, native) + one all-in-one HAI Platform container |
 | External prerequisites | a Kubernetes cluster plus live kubeconfig; a shared filesystem mounted at the same path on the server host and every Kubernetes node |
 

@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "rustfs",
   "version": "1.2.0.3",
-  "description": "RustFS 1.0.7 service extension for Apache Ambari BIGTOP 3.3.0 clusters with single-node and multi-node (MNMD) modes.",
+  "description": "RustFS 1.0.7 service extension for Apache Ambari REDOOP 9.2.0 clusters with single-node and multi-node (MNMD) modes.",
   "artifacts": [
     {
       "name": "rustfs-definitions",

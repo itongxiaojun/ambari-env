@@ -86,9 +86,9 @@ class CloudeonTests(unittest.TestCase):
             "services/service/components/component/name"), "CLOUDEON_SERVER")
         extension = ElementTree.parse(SCRIPTS.parent.parent.parent.parent / "metainfo.xml").getroot()
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/name"), "BIGTOP")
+            "prerequisites/min-stack-versions/stack/name"), "REDOOP")
         self.assertEqual(extension.findtext(
-            "prerequisites/min-stack-versions/stack/version"), "3.3.0")
+            "prerequisites/min-stack-versions/stack/version"), "9.2.0")
 
     def test_configuration_metadata_theme_and_quicklinks(self):
         base = SCRIPTS.parent.parent

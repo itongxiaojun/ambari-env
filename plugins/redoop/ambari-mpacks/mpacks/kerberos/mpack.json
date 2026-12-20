@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "kerberos",
   "version": "1.0.1.0",
-  "description": "Kerberos Key Distribution Center (KDC) service extension for Apache Ambari BIGTOP clusters.",
+  "description": "Kerberos Key Distribution Center (KDC) service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "kerberos-definitions",

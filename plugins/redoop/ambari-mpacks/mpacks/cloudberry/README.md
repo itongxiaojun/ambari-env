@@ -15,7 +15,7 @@ limitations under the License.
 
 # Apache CloudBerry 2.2.0 Management Pack
 
-This pack adds Apache CloudBerry (Incubating) 2.2.0 to `BIGTOP/3.3.0` on
+This pack adds Apache CloudBerry (Incubating) 2.2.0 to `REDOOP/9.2.0` on
 Rocky Linux 8 x86_64. It manages one coordinator, an optional standby
 coordinator and one or more segment hosts with optional primary/mirror
 segments. Management-pack version `1.0.0.3` is the current release; it adds an optional `CLOUDBERRY_PXF` component. The initial
@@ -38,7 +38,7 @@ placeholder process.
 | RPM SHA-512 | `8b4027ce9e226fecb597d9a88f4aee6d3f9b8236413142fe8d287efc6d8ee7d3ad423ff40a39e7fab66b938ca215a78bed5feb57e6473d66bbbc041ba0a5f765` |
 | License | Apache-2.0 (the management-pack code remains Apache-2.0; the upstream software is not relicensed) |
 | Platform | Rocky Linux 8.10 x86_64 with systemd |
-| Stack | `BIGTOP/3.3.0` |
+| Stack | `REDOOP/9.2.0` |
 
 `install` downloads the tar archive to
 `/var/cache/ambari-mpacks/cloudberry-2.2.0-el8-x86_64.tar.gz`, verifies its

@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "openldap",
   "version": "1.0.0.1",
-  "description": "OpenLDAP service extension for Apache Ambari BIGTOP clusters.",
+  "description": "OpenLDAP service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "openldap-definitions",

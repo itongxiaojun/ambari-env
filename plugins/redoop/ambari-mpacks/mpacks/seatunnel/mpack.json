@@ -4,7 +4,7 @@
   "type": "full-release",
   "name": "seatunnel",
   "version": "1.0.0.1",
-  "description": "Apache SeaTunnel 3.1.0 Zeta hybrid-cluster service extension for Apache Ambari BIGTOP 3.3.0 clusters.",
+  "description": "Apache SeaTunnel 3.1.0 Zeta hybrid-cluster service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
       "name": "seatunnel-definitions",
