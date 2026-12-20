@@ -130,3 +130,10 @@ mpack paths were not overwritten.
 bumped to `1.0.2.3` and the live `redoop92` service was migrated to coordinator
 node4 plus workers node2/node3. Details and evidence are in
 `docs/trino-worker-1.0.2.3-validation.md`.
+
+## Component test pass (2026-12-20)
+
+JuiceFS, Doris, Elasticsearch, etcd, NebulaGraph and Seata were installed,
+started, and service-checked on `redoop92`; TiDB failed during TiDB bootstrap
+with TiKV request timeouts; OnlyOffice was blocked by missing external
+prerequisites. See `docs/redoop-9.2.0-mpack-component-testing.md`.
