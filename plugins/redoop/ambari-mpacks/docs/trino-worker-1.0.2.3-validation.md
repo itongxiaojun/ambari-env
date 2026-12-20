@@ -71,5 +71,13 @@ Final state:
 | `/v1/info` | node4 `coordinator=true`; node2/node3 `coordinator=false`; all `ACTIVE`, version `483` |
 | Cluster HostComponents | 74 total: 42 `STARTED`, 32 `INSTALLED` |
 
-The Trino UI URL from the report now has a non-empty Worker component. The new
-Trino mpack version has not been uploaded to Nexus in this change.
+The Trino UI URL from the report now has a non-empty Worker component.
+
+## Nexus publication
+
+Published under
+`http://192.168.100.103:8081/repository/raw/redoop/9.2.0/mpacks/trino/1.0.2.3/`:
+archive, bundle, README, INSTALL, acceptance, this validation record, LICENSE,
+NOTICE, and SHA256SUMS. All files were fetched anonymously after upload and
+their SHA-256 values matched the staged files. Existing `trino/1.0.2.2` assets
+were not overwritten.
