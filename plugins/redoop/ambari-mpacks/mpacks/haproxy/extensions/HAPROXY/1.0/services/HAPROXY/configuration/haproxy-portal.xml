@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>enabled</name>
+    <value>false</value>
+    <description>Serve the static service portal. The portal lists generated public URLs and embeds selected UIs with Wujie, iframe or a new tab.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>title</name>
+    <value>Ambari Service Portal</value>
+    <description>Portal page title.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>portal_vhost</name>
+    <value></value>
+    <description>Portal host name in vhost mode. Empty derives portal.&lt;base_domain&gt;.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>portal_host</name>
+    <value></value>
+    <description>Portal host for portal_origin in port mode. Required when mode is port and portal is enabled.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>portal_port</name>
+    <value>18081</value>
+    <description>Portal listener port in port mode. Ignored in vhost mode, where the portal uses public_port and portal_vhost.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>portal_backend_port</name>
+    <value>18090</value>
+    <description>Loopback port of the small static helper that serves portal assets. HAProxy proxies the portal vhost to it; the port is not exposed outside the host.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>portal_origin</name>
+    <value></value>
+    <description>Public origin of the portal, for example http://portal.proxy.example.com:18080. Empty derives it in vhost mode from portal_vhost and public_port. CORS and frame-ancestors rules use this exact origin.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>default_embed</name>
+    <value>auto</value>
+    <description>Default embed mode for links without an override. auto falls back to tab until a link is explicitly marked verified. Overrides can be set in haproxy-links.</description>
+    <value-attributes><type>string</type><enum-values><enum-value>auto</enum-value><enum-value>wujie</enum-value><enum-value>iframe</enum-value><enum-value>tab</enum-value></enum-values></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>allow_iframe_fallback</name>
+    <value>false</value>
+    <description>Allow plain iframe embedding for links in iframing_allowlist. This removes X-Frame-Options and adds frame-ancestors for those hosts; leave false unless approved.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>iframing_allowlist</name>
+    <value></value>
+    <description>Comma-separated link ids permitted to use iframe fallback. Only used when allow_iframe_fallback is true.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cors_for_wujie</name>
+    <value>true</value>
+    <description>Add CORS response headers for links embedded with Wujie. Only the portal origin is echoed; credentials are allowed.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

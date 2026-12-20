@@ -1,0 +1,9 @@
+{"event": "state_submitted", "http": 200, "request_id": null, "state": "STARTED"}
+Traceback (most recent call last):
+  File "/home/fireflyer/work/duckdb-deploy/duckdb_deploy.py", line 300, in <module>
+    main()
+  File "/home/fireflyer/work/duckdb-deploy/duckdb_deploy.py", line 271, in main
+    status, unused = put_state("STARTED", "START")
+  File "/home/fireflyer/work/duckdb-deploy/duckdb_deploy.py", line 155, in put_state
+    raise RuntimeError("no request id from Ambari state update")
+RuntimeError: no request id from Ambari state update

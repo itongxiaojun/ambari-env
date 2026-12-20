@@ -1,0 +1,3 @@
+duckdb [{"comment": null, "name": "identity", "parent_name": null, "parent_schema": null, "table_type": "TABLE"}]
+temp [{"comment": null, "name": "identity", "parent_name": null, "parent_schema": null, "table_type": "TABLE"}]
+system []

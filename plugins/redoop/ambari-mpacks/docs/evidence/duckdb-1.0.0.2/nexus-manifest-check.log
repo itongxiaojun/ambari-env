@@ -1,0 +1,17 @@
+duckdb-1.0.0.2.tar.gz: 成功
+duckdb.bundle.tar.gz: 成功
+README.md: 成功
+INSTALL.md: 成功
+LICENSE: 成功
+NOTICE: 成功
+duckdb-acceptance.md: 成功
+duckdb-cli-linux-amd64.tar.gz: 成功
+quack.duckdb_extension.gz: 成功
+httpfs.duckdb_extension.gz: 成功
+README.md: 成功
+LICENSE: 成功
+NOTICE: 成功
+duckdb-cli-linux-amd64.tar.gz: 成功
+quack.duckdb_extension.gz: 成功
+httpfs.duckdb_extension.gz: 成功
+plugin_files=8 program_files=14

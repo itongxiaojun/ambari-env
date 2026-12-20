@@ -1,0 +1,33 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "CLICKHOUSE/1.0",
+  "service": "CLICKHOUSE",
+  "component": "CLICKHOUSE_SERVER",
+  "software": "ClickHouse",
+  "software_version": "26.8.66.20",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/ClickHouse/ClickHouse",
+  "tag": "v26.8.66.20-lts",
+  "source": {
+    "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.66.20-lts/clickhouse-common-static-26.8.66.20-amd64.tgz",
+    "sha256": "6da3a7fe3ce9cc023ee0a2566a6194b0e31d67996deaad7e323092ba8093b467",
+    "sha512": "28d76fd2ae59ac5f6fa86c6e513c0a32a969342169d7dc82bca1dcc3b5b9fbe42e9b1241af6f112c743111b38ac26180a11d3416876be6f2e8d897fd98f64fb6",
+    "size_bytes": 238215630,
+    "archive_prefix": "clickhouse-common-static-26.8.66.20",
+    "required_files": [
+      "usr/bin/clickhouse"
+    ],
+    "mirror_url": "http://192.168.100.103:8081/repository/raw/ambari-env/clickhouse/1.1.0.0/clickhouse-common-static-26.8.66.20-amd64.tgz"
+  },
+  "topology": "SHARDED_MULTI_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

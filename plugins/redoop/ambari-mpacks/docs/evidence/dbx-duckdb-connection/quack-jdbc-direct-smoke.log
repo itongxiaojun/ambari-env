@@ -1,0 +1,20 @@
+node1.ambari-cluster.local version=v2.0.1 database=duckdb
+node1.ambari-cluster.local identity_rows=1
+node1.ambari-cluster.local catalogs=[duckdb, system, temp]
+node1.ambari-cluster.local schemas=[ambari_duckdb_runtime, main, information_schema, main, pg_catalog, main]
+node1.ambari-cluster.local runtime_tables=[duckdb.ambari_duckdb_runtime.identity]
+node2.ambari-cluster.local version=v2.0.1 database=duckdb
+node2.ambari-cluster.local identity_rows=1
+node2.ambari-cluster.local catalogs=[duckdb, system, temp]
+node2.ambari-cluster.local schemas=[ambari_duckdb_runtime, main, information_schema, main, pg_catalog, main]
+node2.ambari-cluster.local runtime_tables=[duckdb.ambari_duckdb_runtime.identity]
+node3.ambari-cluster.local version=v2.0.1 database=duckdb
+node3.ambari-cluster.local identity_rows=1
+node3.ambari-cluster.local catalogs=[duckdb, system, temp]
+node3.ambari-cluster.local schemas=[ambari_duckdb_runtime, main, information_schema, main, pg_catalog, main]
+node3.ambari-cluster.local runtime_tables=[duckdb.ambari_duckdb_runtime.identity]
+node4.ambari-cluster.local version=v2.0.1 database=duckdb
+node4.ambari-cluster.local identity_rows=1
+node4.ambari-cluster.local catalogs=[duckdb, system, temp]
+node4.ambari-cluster.local schemas=[ambari_duckdb_runtime, main, information_schema, main, pg_catalog, main]
+node4.ambari-cluster.local runtime_tables=[duckdb.ambari_duckdb_runtime.identity]

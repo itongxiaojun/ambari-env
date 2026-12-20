@@ -1,0 +1,236 @@
+[
+  {
+    "app_id": "1330768296605380608",
+    "appname": "Cloudeon UI",
+    "component": "CLOUDEON_SERVER",
+    "loginurl": "http://192.168.100.103:18100/",
+    "icon_file": "maxkey-haproxy-logos/cloudeon-ui.png",
+    "sha256": "3b0d5388633f84e905e0e6ac9785e209bc46a3caad0f164d9fccb3cf668871d2",
+    "source": "CloudEon logo mark, dromara/CloudEon"
+  },
+  {
+    "app_id": "1330768296605380610",
+    "appname": "DBX Web",
+    "component": "DBX_SERVER",
+    "loginurl": "http://192.168.100.103:18101/",
+    "icon_file": "maxkey-haproxy-logos/dbx-web.png",
+    "sha256": "5de73227baa8180dc5b7ab9b13f70f4152203946e863bd3e457e9991c1c74bc9",
+    "source": "DBX web favicon (http://192.168.100.103:18101/favicon.png)"
+  },
+  {
+    "app_id": "1330768296605380612",
+    "appname": "Doris FE UI",
+    "component": "DORIS_FE",
+    "loginurl": "http://192.168.100.103:18102/",
+    "icon_file": "maxkey-haproxy-logos/doris-fe-ui.png",
+    "sha256": "dc90b3da388b2d304a611d58ee7eecf61688df435e415652dcc7940237497e95",
+    "source": "Iconify thesvg-color:apache-doris"
+  },
+  {
+    "app_id": "1330768296605380614",
+    "appname": "Elasticsearch API",
+    "component": "ELASTICSEARCH_NODE",
+    "loginurl": "http://192.168.100.103:18103/",
+    "icon_file": "maxkey-haproxy-logos/elasticsearch-api.png",
+    "sha256": "5f66d695a538f4c616c5e8ced385b86bafcfd0d3747d5b39a1d50669cf7bb31c",
+    "source": "Iconify thesvg-color:elasticsearch"
+  },
+  {
+    "app_id": "1330768296605380616",
+    "appname": "etcd Health",
+    "component": "ETCD",
+    "loginurl": "http://192.168.100.103:18104/health",
+    "icon_file": "maxkey-haproxy-logos/etcd-health.png",
+    "sha256": "84066532284833af1ecf6c1bda6c3c671504e74f56ff4ca6d18156d2eb60d564",
+    "source": "Iconify thesvg-color:etcd"
+  },
+  {
+    "app_id": "1330768296605380618",
+    "appname": "HBase Master UI",
+    "component": "HBASE_MASTER",
+    "loginurl": "http://192.168.100.103:18105/master-status",
+    "icon_file": "maxkey-haproxy-logos/hbase-master-ui.png",
+    "sha256": "beeb64e1e36939128deb7c8d32f52b09a20c9600dcfb83081f2ca126848f8847",
+    "source": "Iconify thesvg-color:apache-hbase"
+  },
+  {
+    "app_id": "1330768296605380620",
+    "appname": "NameNode UI",
+    "component": "NAMENODE",
+    "loginurl": "http://192.168.100.103:18106/",
+    "icon_file": "maxkey-haproxy-logos/namenode-ui.png",
+    "sha256": "61733f0896425bc9d2898c40af5afa4eb5d451d5b211f7de00d74c0cfe2bfc90",
+    "source": "CloudEon HDFS stack icon, dromara/CloudEon"
+  },
+  {
+    "app_id": "1330768296605380622",
+    "appname": "HiveServer2 UI",
+    "component": "HIVE_SERVER",
+    "loginurl": "http://192.168.100.103:18107/",
+    "icon_file": "maxkey-haproxy-logos/hiveserver2-ui.png",
+    "sha256": "3755e17f572a3dad7ef491acda218071ed8c6d5f9eb53e04be0916ca44279daa",
+    "source": "Iconify thesvg-color:apache-hive"
+  },
+  {
+    "app_id": "1330768296605380624",
+    "appname": "Headlamp Web UI",
+    "component": "KUBE_MASTER",
+    "loginurl": "http://192.168.100.103:18108/",
+    "icon_file": "maxkey-haproxy-logos/headlamp-web-ui.png",
+    "sha256": "5a0ea0a43cec83a35418c2bfcbd72087dd2a3b5ba971cd901a91b107c3b4976b",
+    "source": "Headlamp logo, homarr-labs/dashboard-icons"
+  },
+  {
+    "app_id": "1330768296605380626",
+    "appname": "JobHistory UI",
+    "component": "HISTORYSERVER",
+    "loginurl": "http://192.168.100.103:18109/",
+    "icon_file": "maxkey-haproxy-logos/jobhistory-ui.png",
+    "sha256": "14624b689e96e9fb3c0a33b7fa683e14e10c23983a0539f40e5ffc8ed0709e52",
+    "source": "Iconify thesvg-color:apache-hadoop, MR badge added"
+  },
+  {
+    "app_id": "1330768296605380628",
+    "appname": "MaxKey Login",
+    "component": "MAXKEY_SERVER",
+    "loginurl": "http://192.168.100.103:18110/maxkey/",
+    "icon_file": "maxkey-haproxy-logos/maxkey-login.png",
+    "sha256": "194152d6a47b685aff655201d6ec3b4e8688575b56fc34ca4adb15cf2a620d02",
+    "source": "MaxKey 4.2.0 frontend logo-color.svg"
+  },
+  {
+    "app_id": "1330768296605380630",
+    "appname": "Milvus WebUI",
+    "component": "MILVUS_STANDALONE",
+    "loginurl": "http://192.168.100.103:18111/webui/",
+    "icon_file": "maxkey-haproxy-logos/milvus-webui.png",
+    "sha256": "fb00426f171c5898f44b6b908640144a2a57685c0635b9b5a1e463ded9281581",
+    "source": "Iconify thesvg-color:milvus"
+  },
+  {
+    "app_id": "1330768296605380632",
+    "appname": "MinIO Browser",
+    "component": "MINIO_SERVER",
+    "loginurl": "http://192.168.100.103:18112/minio/",
+    "icon_file": "maxkey-haproxy-logos/minio-browser.png",
+    "sha256": "0ef548debc1dd8a451504eca4e0a1e5ce282c4315494674e0fa638da46bfb005",
+    "source": "Iconify thesvg-color:minio"
+  },
+  {
+    "app_id": "1330768296605380634",
+    "appname": "OnlyOffice Editor",
+    "component": "ONLYOFFICE_DOCUMENTSERVER",
+    "loginurl": "http://192.168.100.103:18113/",
+    "icon_file": "maxkey-haproxy-logos/onlyoffice-editor.png",
+    "sha256": "7dfc3f7e485a3f32de93acfffc43200c09ea8999feb7f6a594cdd6c73cfb504d",
+    "source": "Iconify thesvg-color:onlyoffice"
+  },
+  {
+    "app_id": "1330768296605380636",
+    "appname": "Ranger Admin UI",
+    "component": "RANGER_ADMIN",
+    "loginurl": "http://192.168.100.103:18114/",
+    "icon_file": "maxkey-haproxy-logos/ranger-admin-ui.png",
+    "sha256": "bb69bd8b1376a359dd59e5f4118d5296b37df142b7b592ead6e3de86e7815b31",
+    "source": "Apache Ranger logo shield, ranger.apache.org/ranger-logo.svg"
+  },
+  {
+    "app_id": "1330768296605380638",
+    "appname": "RustFS S3 API Health",
+    "component": "RUSTFS_SERVER",
+    "loginurl": "http://192.168.100.103:18115/health",
+    "icon_file": "maxkey-haproxy-logos/rustfs-s3-api-health.png",
+    "sha256": "40017f3cc55a085264c55b12e02d46a5b22ef208e56d97fe8c7415677f0fe804",
+    "source": "RustFS symbol, design.rustfs.com"
+  },
+  {
+    "app_id": "1330768296605380640",
+    "appname": "RustFS Console",
+    "component": "RUSTFS_SERVER",
+    "loginurl": "http://192.168.100.103:18116/",
+    "icon_file": "maxkey-haproxy-logos/rustfs-console.png",
+    "sha256": "39d9a7885752713eaedf4403af4fca8824bcc1ae8400f3f0391986a658864ccb",
+    "source": "RustFS app icon, design.rustfs.com"
+  },
+  {
+    "app_id": "1330768296605380642",
+    "appname": "SeaTunnel Web UI",
+    "component": "SEATUNNEL_SERVER",
+    "loginurl": "http://192.168.100.103:18117/",
+    "icon_file": "maxkey-haproxy-logos/seatunnel-web-ui.png",
+    "sha256": "45000a76ec25f1bc82968bcce31c5fa007ef2f65f7a4473d483155ce158aa595",
+    "source": "Apache SeaTunnel logo, seatunnel.apache.org"
+  },
+  {
+    "app_id": "1330768296605380644",
+    "appname": "StreamPark UI",
+    "component": "STREAMPARK_SERVER",
+    "loginurl": "http://192.168.100.103:18118/",
+    "icon_file": "maxkey-haproxy-logos/streampark-ui.png",
+    "sha256": "dcc90f8dbd08f49fb5d343389f5c3f405c09eaea7b166ffa07852c5bd96fe522",
+    "source": "Apache StreamPark logo, streampark.apache.org"
+  },
+  {
+    "app_id": "1330768296605380646",
+    "appname": "TiDB Status",
+    "component": "TIDB",
+    "loginurl": "http://192.168.100.103:18119/status",
+    "icon_file": "maxkey-haproxy-logos/tidb-status.png",
+    "sha256": "8c28c134b27a6a279a69a693f6881e585c8d8302f044094155656c1a2640d7ed",
+    "source": "Iconify thesvg-color:tidb"
+  },
+  {
+    "app_id": "1330768296605380648",
+    "appname": "PD Members API",
+    "component": "TIDB_PD",
+    "loginurl": "http://192.168.100.103:18120/pd/api/v1/members",
+    "icon_file": "maxkey-haproxy-logos/pd-members-api.png",
+    "sha256": "83774b8a51217538032994ba173679698398098b12c1dc1c42e9f883a802716f",
+    "source": "Iconify thesvg-color:tidb, PD badge added"
+  },
+  {
+    "app_id": "1330768296605380650",
+    "appname": "TiKV Status",
+    "component": "TIKV",
+    "loginurl": "http://192.168.100.103:18121/status",
+    "icon_file": "maxkey-haproxy-logos/tikv-status.png",
+    "sha256": "1cbeb713d5fa60eb5e226e3a1f9027213f4e4a2d892baffdda363fc339abc1e0",
+    "source": "Iconify thesvg-color:tikv, TiKV badge added"
+  },
+  {
+    "app_id": "1330768296605380652",
+    "appname": "VictoriaMetrics Single-node VMUI",
+    "component": "VICTORIAMETRICS_SERVER",
+    "loginurl": "http://192.168.100.103:18122/vmui/",
+    "icon_file": "maxkey-haproxy-logos/victoriametrics-vmui.png",
+    "sha256": "77d0557261dfaf177045a3d137cfa4e0149c433422d698e3bce7a9cd5e9ee795",
+    "source": "Iconify thesvg-color:victoriametrics"
+  },
+  {
+    "app_id": "1330768296605380654",
+    "appname": "VMAGENT Targets",
+    "component": "VMAGENT",
+    "loginurl": "http://192.168.100.103:18123/targets",
+    "icon_file": "maxkey-haproxy-logos/vmagent-targets.png",
+    "sha256": "d09e32a44d2726773517a8d68e1a0570ee71515c565e958218ba63f99750e3f7",
+    "source": "Iconify thesvg-color:victoriametrics, AGENT badge added"
+  },
+  {
+    "app_id": "1330768296605380656",
+    "appname": "ResourceManager UI",
+    "component": "RESOURCEMANAGER",
+    "loginurl": "http://192.168.100.103:18124/ui2",
+    "icon_file": "maxkey-haproxy-logos/resourcemanager-ui.png",
+    "sha256": "c3de891bdf8bd88f04452ace133aae4cbbf4a7d21ecb69b94f3aa1e2acf4e364",
+    "source": "CloudEon YARN stack icon, dromara/CloudEon"
+  },
+  {
+    "app_id": "1330768296605380658",
+    "appname": "ZooKeeper AdminServer",
+    "component": "ZOOKEEPER_SERVER",
+    "loginurl": "http://192.168.100.103:18125/commands/",
+    "icon_file": "maxkey-haproxy-logos/zookeeper-adminserver.png",
+    "sha256": "57a041999fa60a7bd7e314fb9a90b334318f217ec71b3ce40059f11e14664927",
+    "source": "Iconify thesvg-color:apache-zookeeper"
+  }
+]

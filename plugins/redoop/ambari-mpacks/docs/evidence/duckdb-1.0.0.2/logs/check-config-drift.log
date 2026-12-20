@@ -1,0 +1,7 @@
+{"command": "DUCKDB_SERVICE_CHECK", "context": "DUCKDB Service Check", "event": "submitting", "filters": [{"service_name": "DUCKDB"}]}
+{"event": "submitted", "http": 202, "request_id": 1029}
+{"context": "DUCKDB Service Check", "event": "poll", "label": "SERVICE_CHECK", "request_id": 1029, "status": "PENDING"}
+{"context": "DUCKDB Service Check", "event": "poll", "label": "SERVICE_CHECK", "request_id": 1029, "status": "IN_PROGRESS"}
+{"context": "DUCKDB Service Check", "event": "poll", "label": "SERVICE_CHECK", "request_id": 1029, "status": "FAILED"}
+{"command": "SERVICE_CHECK", "event": "task", "host": "node4.ambari-cluster.local", "id": 2355, "request_id": 1029, "role": "DUCKDB_SERVICE_CHECK", "status": "FAILED", "structured_out": {"software_observation": {"action": "check", "definition_snapshot": "b52f01604564f63383652464173f21f7b42bfe9aaa1d7dc9e21ba95b520a17bb", "execution_id": "c1178a77-47bb-4bf7-bb33-31210a277566", "observations": {"configuration_error": "DuckDB on node1.ambari-cluster.local:9494 has saved configuration that has not been applied; restart the service", "error_type": "ConfigurationError"}, "outcome": "UNRESOLVED", "schema_version": 1, "task_id": 2355}}}
+{"event": "check_result", "status": "FAILED", "task_statuses": ["FAILED"]}

@@ -1,0 +1,21 @@
+Apache Ambari OceanBase Community Edition Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, OceanBase Database
+Community Edition 4.4.2.3 LTS from the official OceanBase Community mirror
+RPM oceanbase-ce-4.4.2.3-103000052026090811.el8.x86_64.rpm. The RPM is
+downloaded at installation time on the target host and verified against the
+pinned SHA-256 and byte size. OceanBase is a trademark of Ant Group and
+OceanBase. The OceanBase software is licensed under the Mulan Public License
+v2 (MulanPubL-2.0), not the Apache License, Version 2.0.
+
+The service scripts, configuration definitions, documentation and other
+original work in this management pack are licensed to the Apache Software
+Foundation under the Apache License, Version 2.0. The Apache-2.0 LICENSE file
+in this package applies to that original work; it does not relicense OceanBase
+software.
+
+This management pack manages only the OceanBase observer process for the sys
+tenant. It does not include OBProxy, OBAgent, OCP, ODC, backup, TLS,
+multi-tenant management, scale-out/scale-in or production HA support, and it
+does not redistribute OceanBase software or credentials.

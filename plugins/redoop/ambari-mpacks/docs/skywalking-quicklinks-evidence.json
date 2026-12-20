@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "service": "SKYWALKING",
+  "extension": "SKYWALKING/1.0",
+  "current_package_version": "1.0.0.1",
+  "baseline_package_version": "1.0.0.0",
+  "cluster": "ambari-cluster",
+  "stack": "BIGTOP/3.3.0",
+  "validation": {
+    "static": {
+      "files": 16,
+      "validation": "STATIC",
+      "version": "1.0.0.1"
+    },
+    "package_tests": {
+      "count": 15,
+      "python_3_14_3": "OK",
+      "python_3_6_8": "OK"
+    },
+    "full_suite": {
+      "tests": 865,
+      "failures": 9,
+      "errors": 6,
+      "same_failure_and_error_test_names_as_850_test_baseline": true
+    },
+    "deterministic_build": true
+  },
+  "artifacts": {
+    "plugin": {
+      "name": "skywalking-1.0.0.1.tar.gz",
+      "sha256": "6fac62a805351cf0e2e577c64d2a2f7e84b8ae76a815c27c196091b05343a4f3"
+    },
+    "bundle": {
+      "name": "skywalking-mpackstore.bundle.tar.gz",
+      "sha256": "b6b983188b7689a08b3a6de83d46a1c7dd4438b565f96e043fe6228a0b26db2c"
+    },
+    "program": {
+      "name": "apache-skywalking-apm-11.1.0-bin.tar.gz",
+      "sha256": "c9c3593ee38bc6c1a0f576e4f064f6c9f62a1214a37e0e6584cad994e9ad2156",
+      "unchanged_from_baseline": true
+    }
+  },
+  "import": {
+    "operation_id": "444d9894-7d53-4edb-95e5-bf89c12542bc",
+    "plan_digest": "2677d89faaa58a994c9b47eee91e7e9b829590cb4aa15a3a115af128ab812bb7",
+    "effective_snapshot": "c77680561384d25a190cfa7c637bb43e3e8b3ec10a98ab87e949aa4e0594fc80",
+    "phase": "SUCCEEDED"
+  },
+  "update": {
+    "plan_id": "5f49fd5c-b5be-4bff-af6b-d5f89d74b24e",
+    "plan_digest": "5af8cd29002cc26440a1a1fdeefa65a7963e528e83dd6c3a730efaed5d779f28",
+    "operation_id": "0d5ac934-aec9-4162-ae13-9b6beadc9332",
+    "action": "UPDATE",
+    "old_release": "skywalking/1.0.0.0",
+    "initializing_release": "skywalking/1.0.0.1",
+    "binding": {
+      "stack_name": "BIGTOP",
+      "stack_version": "3.3.0",
+      "extension_name": "SKYWALKING",
+      "extension_version": "1.0"
+    },
+    "maintenance": true,
+    "phase": "SUCCEEDED",
+    "effective_snapshot": "7ddd7624493689283c4a03e25dfddf33d00f6c8e8cc358d556a7bc07855f91c0",
+    "generation": 277
+  },
+  "active_release": "skywalking/1.0.0.1",
+  "quicklink": {
+    "file": "extensions/SKYWALKING/1.0/services/SKYWALKING/quicklinks/quicklinks.json",
+    "default": true,
+    "name": "skywalking-health",
+    "label": "SkyWalking OAP Health",
+    "component_name": "SKYWALKING_SERVER",
+    "url_template": "%@://%@:%@/healthcheck",
+    "port_property": "rest_port",
+    "port_site": "skywalking-env",
+    "default_port": 12800,
+    "ambari_api_status": 200,
+    "ambari_api_default": true,
+    "direct_url": "http://node1.ambari-cluster.local:12800/healthcheck",
+    "direct_http_status": 200
+  },
+  "haproxy": {
+    "service_state": "STARTED",
+    "refresh_request_id": 1183,
+    "refresh_task_id": 3263,
+    "refresh_request_status": "COMPLETED",
+    "refresh_exit_code": 0,
+    "service_check_request_id": 1186,
+    "service_check_task_id": 3266,
+    "service_check_status": "COMPLETED",
+    "service_check_exit_code": 0,
+    "manifest_source": "local",
+    "portal_links_before": 30,
+    "portal_links_after": 31,
+    "link_id": "skywalking-skywalking-server",
+    "link_label": "SkyWalking OAP Health",
+    "link_url": "http://192.168.100.103:18121/healthcheck",
+    "link_http_status": 200,
+    "portal_url": "http://192.168.100.103:18080/",
+    "portal_http_status": 200,
+    "link_in_proxy_manifest": true,
+    "link_absent_from_skipped": true,
+    "shifted_links": {
+      "streampark-streampark-server": {"before": 18121, "after": 18122},
+      "tidb-tidb": {"before": 18122, "after": 18123},
+      "tidb-tidb-pd": {"before": 18123, "after": 18124},
+      "tidb-tikv": {"before": 18124, "after": 18125},
+      "trino-trino-coordinator": {"before": 18125, "after": 18126},
+      "victoriametrics-victoriametrics-server": {"before": 18126, "after": 18127},
+      "victoriametrics-vmagent": {"before": 18127, "after": 18128},
+      "yarn-resourcemanager": {"before": 18128, "after": 18129},
+      "zookeeper-zookeeper-server": {"before": 18129, "after": 18130}
+    }
+  },
+  "skywalking_checks_after_update": {
+    "service_check_request_id": 1188,
+    "service_check_task_id": 3268,
+    "service_check_status": "COMPLETED",
+    "service_check_exit_code": 0,
+    "version_check_request_id": 1190,
+    "version_check_task_id": 3270,
+    "version_check_status": "COMPLETED",
+    "version_check_exit_code": 0,
+    "service_state": "STARTED",
+    "component_state": "STARTED"
+  },
+  "limitations": [
+    "SkyWalking 11.1.0 OAP distribution has no web UI; the Quick Link opens the OAP /healthcheck endpoint",
+    "browser click-through UI acceptance not performed",
+    "HAProxy port mode reassigns later portal URLs when a new service link is inserted",
+    "HAProxy refresh request 1183 was queued behind unrelated cluster requests before running"
+  ]
+}

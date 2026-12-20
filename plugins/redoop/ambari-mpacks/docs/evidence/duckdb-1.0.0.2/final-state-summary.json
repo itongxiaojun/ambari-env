@@ -1,0 +1,104 @@
+{
+  "configs": [
+    {
+      "listen_host": "0.0.0.0",
+      "memory_limit": "2GB",
+      "quack_port": "9494",
+      "tag": "ADD_SERVICE_1797524167093",
+      "threads": "4",
+      "token_present": true,
+      "version": 1
+    },
+    {
+      "listen_host": "0.0.0.0",
+      "memory_limit": "2GB",
+      "quack_port": "9494",
+      "tag": "DUCKDB_ACCEPTANCE_DRIFT_1797524533",
+      "threads": "8",
+      "token_present": true,
+      "version": 2
+    },
+    {
+      "listen_host": "0.0.0.0",
+      "memory_limit": "2GB",
+      "quack_port": "9494",
+      "tag": "DUCKDB_ACCEPTANCE_RESTORE_1797525974",
+      "threads": "4",
+      "token_present": true,
+      "version": 3
+    }
+  ],
+  "duckdb_bindings": [
+    {
+      "extension_name": "DUCKDB",
+      "extension_version": "1.0",
+      "stack_name": "BIGTOP",
+      "stack_version": "3.3.0"
+    }
+  ],
+  "effective_snapshot": "5977baa440c71399f50a468feb40a502486d901f5256bb23836785c3d261b943",
+  "final_config_version": 3,
+  "final_requests": {
+    "final_check_task": 2407,
+    "final_service_check": 1055,
+    "final_start": 1054,
+    "final_start_tasks": [
+      2403,
+      2404,
+      2405,
+      2406
+    ],
+    "final_stop": 1053,
+    "final_stop_tasks": [
+      2399,
+      2400,
+      2401,
+      2402
+    ],
+    "final_version_checks": [
+      1049,
+      1050,
+      1051,
+      1052
+    ],
+    "final_version_tasks": [
+      2395,
+      2396,
+      2397,
+      2398
+    ]
+  },
+  "final_threads": 4,
+  "host_components": [
+    {
+      "component_name": "DUCKDB_SERVER",
+      "desired_state": "STARTED",
+      "host_name": "node1.ambari-cluster.local",
+      "state": "STARTED"
+    },
+    {
+      "component_name": "DUCKDB_SERVER",
+      "desired_state": "STARTED",
+      "host_name": "node2.ambari-cluster.local",
+      "state": "STARTED"
+    },
+    {
+      "component_name": "DUCKDB_SERVER",
+      "desired_state": "STARTED",
+      "host_name": "node3.ambari-cluster.local",
+      "state": "STARTED"
+    },
+    {
+      "component_name": "DUCKDB_SERVER",
+      "desired_state": "STARTED",
+      "host_name": "node4.ambari-cluster.local",
+      "state": "STARTED"
+    }
+  ],
+  "service": {
+    "maintenance_state": "OFF",
+    "name": "DUCKDB",
+    "state": "STARTED"
+  },
+  "token_sha256": "f9a85b9b8d88c64358627f2c9955081e4484f2e88fd624c616572d1d5eaf2334"
+}

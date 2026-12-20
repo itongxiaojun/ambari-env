@@ -1,0 +1,76 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements.  See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership.  The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License.  You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "MAXKEY/1.0",
+  "service": "MAXKEY",
+  "component": "MAXKEY_SERVER",
+  "software": "MaxKey",
+  "software_version": "4.2.0",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/dromara/MaxKey",
+  "tag": "4.2.0",
+  "source": {
+    "url": "http://192.168.100.103:8081/repository/raw/ambari-env/maxkey/4.2.0/maxkey-4.2.0-linux-x64.tar.gz",
+    "sha256": "c8d4d7cb798e2936eb0066da8007fd9c44bb0d0dee5fc25ba27acbf333683a40",
+    "sha512": "37455fb25bfd30534685c37f139095f2f0ee499f6f3c2b752b2c078947a6de47613d80a61d5f021defd7bf608da27d2f52871225f9f5f840b86490de481ae733",
+    "size_bytes": 375588349,
+    "archive_prefix": "maxkey-4.2.0",
+    "format": "tar.gz",
+    "required_files": [
+      "LICENSE",
+      "NOTICE",
+      "3rdpartylicenses.txt",
+      "maxkey-boot.jar",
+      "maxkey-mgt-boot.jar",
+      "sql/maxkey.sql",
+      "frontend/maxkey/index.html",
+      "frontend/maxkey-mgt/index.html"
+    ],
+    "sql_separate": true,
+    "mirror_url": "http://192.168.100.103:8081/repository/raw/ambari-env/maxkey/4.2.0/maxkey-4.2.0-linux-x64.tar.gz",
+    "construction": "Deterministic Linux program archive built from only the selected cross-platform members of the upstream official release archive: two Spring Boot jars, two prebuilt Angular frontends, LICENSE, NOTICE and 3rdpartylicenses.txt. Members are sorted and carry normalized metadata (uid/gid 0, mode 0644, mtime 0; gzip mtime 0, no filename); no directory, link or Windows entry is included.",
+    "upstream_archive": {
+      "url": "http://192.168.100.103:8081/repository/raw/maxkey/MaxKey-v4.2.0.zip",
+      "sha256": "b9de1373424182ac15a5b3bed727ad3b13f29ffdd13e45db386cca480c086114",
+      "sha512": "557ab96519a2b53c92d8cec906711bcae0cb000f72a827d276fbc3baf3745aa94fbbdfeb3224013242a10a0884ddb0ed85ca02f5b7718b32f8d7cc824c847657",
+      "size_bytes": 544237457,
+      "archive_prefix": "MaxKey-v4.2.0",
+      "notes": "Official Windows release zip; its Windows JDK, MySQL, nginx and batch/demo entries are never selected or executed."
+    }
+  },
+  "sql": {
+    "url": "http://192.168.100.103:8081/repository/raw/ambari-env/maxkey/4.2.0/maxkey-4.2.0.sql",
+    "original_url": "https://raw.githubusercontent.com/dromara/MaxKey/4.2.0/sql/v4.2.0/maxkey.sql",
+    "sha256": "a19b7af226e8f3b08704a31acee364bc4042446a88d96eaef922014c466b9dd3",
+    "sha512": "73d298a267207c00f8eab3fa3b92208a2c519fa9cece0a897d4b0d139f0bfecb0f237fdee3f4cc019ccf3853039e23aa8767e2d8a2582a98b1af45a88216aa74",
+    "size_bytes": 11540632,
+    "mirror_url": "http://192.168.100.103:8081/repository/raw/ambari-env/maxkey/4.2.0/maxkey-4.2.0.sql"
+  },
+  "database": {
+    "kind": "external OceanBase (MySQL protocol)",
+    "required_service": "OCEANBASE",
+    "topology_component": "OCEANBASE_SERVER",
+    "default_port": 2881,
+    "install_server": false,
+    "create_tenant_or_user": false,
+    "bootstrap_host": "first sorted host of maxkey_server_hosts",
+    "schema_readiness_table": "ambari_maxkey_meta",
+    "notes": "database_host is taken from the first OCEANBASE_SERVER host when left empty. The existing database account must have privileges on database_name, including CREATE for the first schema import and the plugin-owned ambari_maxkey_meta readiness table. The SQL import uses the mariadb/mysql client; PyMySQL is used for parameterized checks and admin updates. Every assigned node runs its own gateway/backend/management backend; JWT secrets are shared Ambari PASSWORD properties. Sessions/captcha storage remain node-local with maxkey.server.persistence=0; no Redis or load balancer is managed."
+  },
+  "topology": "MULTI_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "references": {
+    "linux_deployment_doc": "https://www.maxkey.top/doc/docs/install/deploy_linux/",
+    "upstream_release_archive": "http://192.168.100.103:8081/repository/raw/maxkey/MaxKey-v4.2.0.zip",
+    "upstream_sql_tag": "4.2.0",
+    "oceanbase_service_definition": "OCEANBASE/1.0"
+  },
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

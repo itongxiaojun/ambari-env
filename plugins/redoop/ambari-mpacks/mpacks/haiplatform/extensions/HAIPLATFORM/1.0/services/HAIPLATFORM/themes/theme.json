@@ -1,0 +1,350 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Configure the HAI Platform all-in-one service, topology, image pin, shared filesystem and credentials.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "haiplatform-env",
+                  "display-name": "haiplatform-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "haiplatform-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "haiplatform-env/server_address",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/ingress_host",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/shared_fs_root",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/kubeconfig_path",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/http_port",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/studio_port",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/postgres_port",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/redis_port",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/postgres_user",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/postgres_password",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/redis_password",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/admin_user",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/admin_uid",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/admin_token",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/bff_admin_token",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/training_group",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/jupyter_group",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/training_nodes",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/jupyter_nodes",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/manager_nodes",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/node_gpus",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/has_rdma_hca_resource",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/task_namespace",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/mars_prefix",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/image_ref",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/train_image",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/docker_url",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/compose_url",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/registry_mirrors",
+          "subsection-name": "haiplatform-env-fields"
+        },
+        {
+          "config": "haiplatform-env/insecure_registries",
+          "subsection-name": "haiplatform-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "haiplatform-env/server_address",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/ingress_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/shared_fs_root",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/kubeconfig_path",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/http_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/studio_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/postgres_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/redis_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/postgres_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/postgres_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "haiplatform-env/redis_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "haiplatform-env/admin_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/admin_uid",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/admin_token",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "haiplatform-env/bff_admin_token",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "haiplatform-env/training_group",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/jupyter_group",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/training_nodes",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/jupyter_nodes",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/manager_nodes",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/node_gpus",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/has_rdma_hca_resource",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/task_namespace",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/mars_prefix",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/image_ref",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/train_image",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/docker_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/compose_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/registry_mirrors",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haiplatform-env/insecure_registries",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit the three complete native NebulaGraph configuration files and the managed topology, listener and credential settings.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "nebula-metad-conf",
+                  "display-name": "nebula-metad.conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "nebula-metad-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "nebula-storaged-conf",
+                  "display-name": "nebula-storaged.conf",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "nebula-storaged-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "nebula-graphd-conf",
+                  "display-name": "nebula-graphd.conf",
+                  "row-index": 2,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "nebula-graphd-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "nebula-env",
+                  "display-name": "nebula-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "nebula-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "nebula-metad-conf/content", "subsection-name": "nebula-metad-conf-fields"},
+        {"config": "nebula-storaged-conf/content", "subsection-name": "nebula-storaged-conf-fields"},
+        {"config": "nebula-graphd-conf/content", "subsection-name": "nebula-graphd-conf-fields"},
+        {"config": "nebula-env/metad_hosts", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/storaged_hosts", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/graphd_hosts", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/metad_port", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/metad_http_port", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/storaged_port", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/storaged_http_port", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/graphd_port", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/graphd_http_port", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/root_password", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/source_url", "subsection-name": "nebula-env-fields"},
+        {"config": "nebula-env/console_url", "subsection-name": "nebula-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "nebula-metad-conf/content", "widget": {"type": "text-area"}},
+      {"config": "nebula-storaged-conf/content", "widget": {"type": "text-area"}},
+      {"config": "nebula-graphd-conf/content", "widget": {"type": "text-area"}},
+      {"config": "nebula-env/metad_hosts", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/storaged_hosts", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/graphd_hosts", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/metad_port", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/metad_http_port", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/storaged_port", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/storaged_http_port", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/graphd_port", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/graphd_http_port", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/root_password", "widget": {"type": "password"}},
+      {"config": "nebula-env/source_url", "widget": {"type": "text-field"}},
+      {"config": "nebula-env/console_url", "widget": {"type": "text-field"}}
+    ]
+  }
+}

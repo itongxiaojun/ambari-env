@@ -1,0 +1,6 @@
+{"command": "DUCKDB_SERVICE_CHECK", "context": "DUCKDB Service Check", "event": "submitting", "filters": [{"service_name": "DUCKDB"}]}
+{"event": "submitted", "http": 202, "request_id": 1026}
+{"context": "DUCKDB Service Check", "event": "poll", "label": "SERVICE_CHECK", "request_id": 1026, "status": "IN_PROGRESS"}
+{"context": "DUCKDB Service Check", "event": "poll", "label": "SERVICE_CHECK", "request_id": 1026, "status": "FAILED"}
+{"command": "SERVICE_CHECK", "event": "task", "host": "node3.ambari-cluster.local", "id": 2349, "request_id": 1026, "role": "DUCKDB_SERVICE_CHECK", "status": "FAILED", "structured_out": {"software_observation": {"action": "check", "definition_snapshot": "b52f01604564f63383652464173f21f7b42bfe9aaa1d7dc9e21ba95b520a17bb", "execution_id": "5483a3bf-6bdd-431b-a0d0-02c1f28b9d0c", "observations": {"configuration_error": "DuckDB Quack endpoint http://node1.ambari-cluster.local:9494/ is unreachable: URLError", "error_type": "ConfigurationError"}, "outcome": "UNRESOLVED", "schema_version": 1, "task_id": 2349}}}
+{"event": "check_result", "status": "FAILED", "task_statuses": ["FAILED"]}

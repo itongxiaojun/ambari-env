@@ -1,0 +1,1 @@
+test 500 {"version":1,"code":"DBX-LEGACY-0001","messageKey":"backendErrors.legacy","messageParams":{},"source":"legacyBackend","origin":{"subsystem":"backend","adapter":"legacy"},"operationOutcome":"unknown","detail":"Connection init script statement 3 failed: Serialization Error: Failed to deserialize: expected end of object, but found field id: 2"}

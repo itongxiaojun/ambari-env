@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Host running CLOUDEON_SERVER. Derived from Ambari topology; leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>server_port</name>
+    <value>7700</value>
+    <description>TCP port for the CloudEon HTTP API and embedded UI. The assigned Ambari host must not already have a service on this port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/ambari-cloudeon</value>
+    <description>Persistent data directory. H2 uses its db subdirectory; task logs use its tmp subdirectory. Stop or definition removal does not delete this directory.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_mode</name>
+    <value>h2</value>
+    <description>Database profile: h2 (embedded, single server) or mysql. MySQL requires the mysql_* settings below and a reachable, pre-created database user. Changing this setting requires a service restart.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_host</name>
+    <value></value>
+    <description>MySQL server hostname when db_mode=mysql. Leave empty for h2.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_port</name>
+    <value>3306</value>
+    <description>MySQL server TCP port when db_mode=mysql.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_database</name>
+    <value>cloudeon</value>
+    <description>MySQL database name when db_mode=mysql.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_user</name>
+    <value>cloudeon</value>
+    <description>MySQL user name when db_mode=mysql.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_password</name>
+    <value></value>
+    <description>MySQL password when db_mode=mysql. Supplied as an Ambari PASSWORD property and never written to observations; leave empty for h2.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jvm_min_mb</name>
+    <value>1024</value>
+    <description>Minimum JVM heap in MiB.</description>
+    <value-attributes><type>int</type><minimum>64</minimum><maximum>65536</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jvm_max_mb</name>
+    <value>2024</value>
+    <description>Maximum JVM heap in MiB. Must be greater than or equal to jvm_min_mb.</description>
+    <value-attributes><type>int</type><minimum>64</minimum><maximum>65536</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value>http://192.168.100.103:8081/repository/raw/ambari-env/cloudeon/cloudeon-assembly-v2.0.0-beta.2-release.tar.gz</value>
+    <description>HTTP(S) mirror of the pinned CloudEon v2.0.0-beta.2 assembly. The download is always verified against the SHA-256 pinned in the service definition.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

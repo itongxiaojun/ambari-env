@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>kdc.conf (OpenLDAP backend)</display-name>
+    <value><![CDATA[# Managed by Ambari. Keep the double-brace placeholders; krb5-config
+# supplies their values. This configuration uses the MIT Kerberos kldap
+# module. The realm, principals and master key live in OpenLDAP; the
+# service password file and local master-key stash remain root-only on
+# each KDC host. Only used when kdc.backend is openldap.
+
+[kdcdefaults]
+ kdc_ports = {{kdc_port}}
+ kdc_tcp_ports = {{kdc_port}}
+ spake_preauth_kdc_challenge = edwards25519
+
+[realms]
+ {{kdc_realm}} = {
+  database_module = openldap_ldapconf
+  key_stash_file = /etc/ambari-kdc/stash
+  acl_file = /etc/ambari-kdc/kadm5.acl
+  admin_keytab = /etc/ambari-kdc/kadm5.keytab
+  master_key_type = aes256-cts-hmac-sha1-96
+  kadmind_port = {{kadmin_port}}
+  kpasswd_port = {{kpasswd_port}}
+  max_life = 24h
+  max_renewable_life = 7d
+  supported_enctypes = aes256-cts-hmac-sha1-96:normal aes128-cts-hmac-sha1-96:normal
+ }
+
+[dbmodules]
+ openldap_ldapconf = {
+  db_library = kldap
+  ldap_servers = {{ldap_servers}}
+  ldap_kerberos_container_dn = {{ldap_kerberos_container_dn}}
+  ldap_kdc_dn = {{ldap_kdc_dn}}
+  ldap_kadmind_dn = {{ldap_kadmind_dn}}
+  ldap_service_password_file = {{ldap_service_password_file}}
+  ldap_conns_per_server = 5
+ }
+
+[logging]
+ kdc = FILE:/var/log/ambari-kdc/kdc.log
+ admin_server = FILE:/var/log/ambari-kdc/kadmind.log
+]]></value>
+    <description>Complete kdc.conf for the OpenLDAP backend. Keep the placeholder syntax, the database module, and the managed stash, ACL, keytab and service password paths. Invalid content must fail before the previous configuration is replaced.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>kdc.conf</property-file-name>
+      <property-file-type>text</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

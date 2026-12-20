@@ -1,0 +1,11 @@
+Nexus authentication: HTTP 200
+== Existing-asset preflight
+preflight OK
+== Upload final plugin documentation
+  ambari-env/duckdb/1.0.0.2/duckdb-acceptance.md -> HTTP 204
+  ambari-env/duckdb/1.0.0.2/SHA256SUMS -> HTTP 204
+== Anonymous download and SHA-256 verification
+  ambari-env/duckdb/1.0.0.2/duckdb-acceptance.md: HTTP 200, 21374 bytes, SHA-256 827324b8fa8807776b42044a33220f18f39c17cdb7201ee00e72beff98bdd5c5
+  ambari-env/duckdb/1.0.0.2/SHA256SUMS: HTTP 200, 562 bytes, SHA-256 00e0b80e91b7ceec1fbcc8e56a8a1f57825081e1ecb7b19ad8256e2bc5c156ea
+== Done
+Plugin: http://192.168.100.103:8081/repository/raw/ambari-env/duckdb/1.0.0.2/

@@ -1,0 +1,132 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0.\n",
+  "name": "default",
+  "description": "Configure the multi-server ClickHouse LTS service, its native config.xml and users.xml content, ports, ZooKeeper and managed credentials.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "clickhouse-conf",
+                  "display-name": "clickhouse-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "clickhouse-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "clickhouse-users",
+                  "display-name": "clickhouse-users",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "clickhouse-users-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "clickhouse-env",
+                  "display-name": "clickhouse-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "clickhouse-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "clickhouse-conf/content", "subsection-name": "clickhouse-conf-fields"},
+        {"config": "clickhouse-users/content", "subsection-name": "clickhouse-users-fields"},
+        {"config": "clickhouse-env/server_hosts", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/zookeeper_hosts", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/zookeeper_port", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/listen_host", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/tcp_port", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/http_port", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/interserver_http_port", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/data_directory", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/log_directory", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/max_server_memory_mb", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/max_memory_usage_mb", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/source_url", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/clickhouse_admin_password", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/clickhouse_readonly_password", "subsection-name": "clickhouse-env-fields"},
+        {"config": "clickhouse-env/clickhouse_cluster_password", "subsection-name": "clickhouse-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "clickhouse-conf/content", "widget": {"type": "text-area"}},
+      {"config": "clickhouse-users/content", "widget": {"type": "text-area"}},
+      {"config": "clickhouse-env/server_hosts", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/zookeeper_hosts", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/zookeeper_port", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/listen_host", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/tcp_port", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/http_port", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/interserver_http_port", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/data_directory", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/log_directory", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/max_server_memory_mb", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/max_memory_usage_mb", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/source_url", "widget": {"type": "text-field"}},
+      {"config": "clickhouse-env/clickhouse_admin_password", "widget": {"type": "password"}},
+      {"config": "clickhouse-env/clickhouse_readonly_password", "widget": {"type": "password"}},
+      {"config": "clickhouse-env/clickhouse_cluster_password", "widget": {"type": "password"}}
+    ]
+  }
+}

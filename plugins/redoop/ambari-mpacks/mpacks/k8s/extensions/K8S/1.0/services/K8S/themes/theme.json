@@ -1,0 +1,229 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "Kubernetes cluster settings and the complete Flannel manifest.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "k8s-env",
+                  "display-name": "Kubernetes",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "k8s-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "k8s-flannel",
+                  "display-name": "k8s-flannel",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "k8s-flannel-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "k8s-env/control_plane_endpoint",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/pod_network_cidr",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/service_network_cidr",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/etcd_client_port",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/etcd_peer_port",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/cluster_dns_domain",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/image_repository",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/containerd_snapshotter",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/bootstrap_token",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/bootstrap_ca_cert_hash",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/headlamp_node_port",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/headlamp_auto_login",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/headlamp_external_host",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-env/headlamp_external_port",
+          "subsection-name": "k8s-env-fields"
+        },
+        {
+          "config": "k8s-flannel/content",
+          "subsection-name": "k8s-flannel-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "k8s-env/control_plane_endpoint",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/pod_network_cidr",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/service_network_cidr",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/etcd_client_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/etcd_peer_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/cluster_dns_domain",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/image_repository",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/containerd_snapshotter",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/bootstrap_token",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "k8s-env/bootstrap_ca_cert_hash",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/headlamp_node_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/headlamp_auto_login",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/headlamp_external_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-env/headlamp_external_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "k8s-flannel/content",
+        "widget": {
+          "type": "text-area"
+        }
+      }
+    ]
+  }
+}

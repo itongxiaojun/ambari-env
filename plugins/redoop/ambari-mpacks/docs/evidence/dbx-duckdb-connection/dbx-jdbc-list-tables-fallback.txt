@@ -1,0 +1,19 @@
+DBX 0.6.81 plugin JDBC 0.1.58, plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java
+(the same fallback is present in upstream v0.6.83 and main as checked on 2026-12-18):
+
+3398:                 "table_type",
+3399:                 true
+3400:             );
+3401:         }
+3402:         DatabaseMetaData meta = conn.getMetaData();
+3403:         String[] types = constrainedJdbcTableTypes(jdbcTableTypes(meta), objectTypes);
+3404:         if (types.length == 0) {
+3405:             return result;
+3406:         }
+3407:         String catalog = metadataCatalog(database, quirks);
+3408:         String schemaPattern = resolveSchemaPattern(meta, database, schema, quirks);
+3409:         boolean catalogHadTables = appendTables(result, meta, catalog, schemaPattern, types, filter, limit, offset);
+3410:         if (!catalogHadTables && catalog != null) {
+3411:             appendTables(result, meta, null, schemaPattern, types, filter, limit, offset);
+3412:         }
+3413:         return result;

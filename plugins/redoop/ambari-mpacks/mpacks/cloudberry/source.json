@@ -1,0 +1,42 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "software_version": "2.2.0",
+  "source_tag": "2.2.0-incubating",
+  "source_commit": "13d3c58eaa0c07afab350dcafbbae7ef610aa862",
+  "release_date": "2026-11-06",
+  "license": "Apache-2.0",
+  "topology": "COORDINATOR_STANDBY_SEGMENTS_WITH_MIRRORS",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "CONTAINER_ACCEPTED_PENDING_CLUSTER",
+  "binary": {
+    "architecture": "x86_64",
+    "url": "https://github.com/apache/cloudberry/releases/download/2.2.0-incubating/apache-cloudberry-db-incubating-2.2.0-1.el8.x86_64.tar.gz",
+    "sha512": "6ee0f38519a6eea5b4ff9d9b8f4e208b85f9dbf29d4665ecd6691c05f3c0274bfddd342abc0b885d6bea66ba2266c5bea1b852985e5eaa4a00afb0b4ebf31e3b",
+    "compressed_bytes": 23207917,
+    "archive_prefix": "apache-cloudberry-db-incubating-2.2.0-1.el8.x86_64.rpm"
+  },
+  "rpm": {
+    "name": "apache-cloudberry-db-incubating-2",
+    "version": "2.2.0",
+    "release": "1.el8",
+    "architecture": "x86_64",
+    "filename": "apache-cloudberry-db-incubating-2.2.0-1.el8.x86_64.rpm",
+    "sha512": "8b4027ce9e226fecb597d9a88f4aee6d3f9b8236413142fe8d287efc6d8ee7d3ad423ff40a39e7fab66b938ca215a78bed5feb57e6473d66bbbc041ba0a5f765"
+  },
+  "binaries": {
+    "x86_64": {
+      "architecture": "x86_64",
+      "url": "https://github.com/apache/cloudberry/releases/download/2.2.0-incubating/apache-cloudberry-db-incubating-2.2.0-1.el8.x86_64.tar.gz",
+      "sha512": "6ee0f38519a6eea5b4ff9d9b8f4e208b85f9dbf29d4665ecd6691c05f3c0274bfddd342abc0b885d6bea66ba2266c5bea1b852985e5eaa4a00afb0b4ebf31e3b",
+      "compressed_bytes": 23207917,
+      "archive_prefix": "apache-cloudberry-db-incubating-2.2.0-1.el8.x86_64.rpm"
+    }
+  }
+}

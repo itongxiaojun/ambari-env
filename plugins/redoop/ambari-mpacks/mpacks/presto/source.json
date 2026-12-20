@@ -1,0 +1,41 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "software": "Presto",
+  "software_version": "0.300",
+  "software_license": "Apache-2.0",
+  "upstream_repository": "https://github.com/prestodb/presto",
+  "source_tag": "0.300",
+  "source_commit": "01f660ffe6a984fe9e3be5fb75c32ede03e10c8b",
+  "reported_node_version": "0.300-01f660f",
+  "binary": {
+    "url": "https://repo1.maven.org/maven2/com/facebook/presto/presto-server/0.300/presto-server-0.300.tar.gz",
+    "sha512": "b440ad7e47875402ff8e6e86b9e0943abd0a0a4e1baf3b7c5631fbeb8f57ec2521ee964417c2230325c1c719454ebcf92c84f77b07f12db79766a52c7c692195",
+    "size_bytes": 686448511,
+    "archive_prefix": "presto-server-0.300",
+    "required_files": [
+      "bin/launcher",
+      "bin/launcher.py",
+      "bin/launcher.properties",
+      "bin/procname/Linux-x86_64/libprocname.so",
+      "lib/presto-main-0.300.jar",
+      "lib/presto-main-base-0.300.jar",
+      "plugin/tpch/presto-tpch-0.300.jar",
+      "NOTICE",
+      "README.txt"
+    ]
+  },
+  "jdk": {
+    "selected_major": 17,
+    "evidence": "Presto 0.300 deployment docs require Java 17 and pom.xml sets air.java.version=17; the package rejects other major versions."
+  },
+  "topology": "SINGLE_COORDINATOR_OPTIONAL_WORKERS",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to You under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Derived from the assigned SKYWALKING_SERVER host; leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rest_port</name>
+    <value>12800</value>
+    <description>OAP HTTP REST and GraphQL port. Agents report over gRPC; this port also serves /healthcheck.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>grpc_port</name>
+    <value>11800</value>
+    <description>OAP gRPC port used by agents and probes to report telemetry.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_host</name>
+    <value></value>
+    <description>External Elasticsearch/OpenSearch host. Required before the OAP can start; use a comma-free hostname or IP.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_port</name>
+    <value>9200</value>
+    <description>Elasticsearch/OpenSearch HTTP port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_protocol</name>
+    <value>http</value>
+    <description>Storage HTTP protocol: http or https. HTTPS requires storage_truststore_path and storage_truststore_password.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_namespace</name>
+    <value>skywalking</value>
+    <description>Prefix of the Elasticsearch index names created and used by this OAP.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_user</name>
+    <value></value>
+    <description>Optional Elasticsearch basic-auth user. Set the password too, or leave both empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_password</name>
+    <value></value>
+    <description>Elasticsearch basic-auth password. It is written only to the protected secrets file and never to logs or the observation result.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_truststore_path</name>
+    <value></value>
+    <description>Optional JKS truststore under /etc/skywalking/ambari used to verify the Elasticsearch/OpenSearch HTTPS certificate. Set the password too. Build it from the storage CA certificate with keytool.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage_truststore_password</name>
+    <value></value>
+    <description>Password of storage_truststore_path. It is written only to the protected secrets file.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>java_home</name>
+    <value></value>
+    <description>Optional Java home under /usr/lib/jvm. Leave empty to discover JDK 17 (or another documented major: 11, 21, 25).</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>heap_size</name>
+    <value>2g</value>
+    <description>OAP JVM -Xms and -Xmx size, for example 2g.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metaspace_size</name>
+    <value>512m</value>
+    <description>OAP JVM -XX:MaxMetaspaceSize value, for example 512m.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/skywalking</value>
+    <description>Persistent OAP working directory. Stopping or removing the definition does not delete it.</description>
+    <value-attributes><type>directory</type><empty-value-valid>false</empty-value-valid><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>log_directory</name>
+    <value>/var/log/skywalking</value>
+    <description>OAP log directory.</description>
+    <value-attributes><type>directory</type><empty-value-valid>false</empty-value-valid><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned Apache SkyWalking 11.1.0 binary archive. Its SHA-512 must match source.json.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_port</name>
+    <value>8081</value>
+    <description>Horizon UI HTTP listen port. Must differ from rest_port, grpc_port and the OAP admin ports 17128/17129. The lab node1 currently uses 8081 for Pinpoint; choose a free port such as 18082 before deploying the UI there.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_oap_query_url</name>
+    <value></value>
+    <description>Optional OAP query/GraphQL base URL for Horizon UI. Leave empty to derive http://&lt;SKYWALKING_SERVER host&gt;:&lt;rest_port&gt;. Only an http or https base URL without a path is accepted.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_oap_admin_url</name>
+    <value></value>
+    <description>Optional OAP admin base URL for Horizon UI. Leave empty to use http://&lt;SKYWALKING_SERVER host&gt;:17128. The OAP admin port provides the UI template API used by live mode.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_admin_username</name>
+    <value>admin</value>
+    <description>Horizon UI local administrator username. Horizon UI has no default account.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_admin_password_hash</name>
+    <value></value>
+    <description>Required before configuring or starting Horizon UI. Enter an Argon2id passwordHash generated from the installed Horizon UI argon2 module; this property is type PASSWORD, never put the plaintext password here and never reuse a hash from another deployment.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_templates_mode</name>
+    <value>live</value>
+    <description>Horizon UI template source. live uses the OAP 11.1.0 admin ui-management template API and writes UI templates to OAP storage; readonly renders only the bundled templates and does not write to OAP.</description>
+    <value-attributes><type>string</type><enum-values><enum-value>live</enum-value><enum-value>readonly</enum-value></enum-values></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_session_ttl_minutes</name>
+    <value>60</value>
+    <description>Horizon UI login session TTL in minutes (1-10080). Sessions are stored in the single BFF process.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>10080</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_cookie_secure</name>
+    <value>false</value>
+    <description>Set true when Horizon UI is served exclusively over HTTPS. Use false only for a plain HTTP portal such as the current lab HAProxy.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned Apache SkyWalking Horizon UI 1.1.0 binary archive. Its SHA-512 must match source.json.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ui_node_source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned Node.js 24.24.0 linux-x64 archive. Its SHA-512 must match source.json.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

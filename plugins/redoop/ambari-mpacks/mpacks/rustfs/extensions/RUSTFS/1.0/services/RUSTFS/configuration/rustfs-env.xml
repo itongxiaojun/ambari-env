@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Derived from all assigned RUSTFS_SERVER hosts (comma-separated when multiple); leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>api_port</name>
+    <value>9000</value>
+    <description>S3 API port (also carries internode RPC in multi-node deployments). Must differ from console_port.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>console_port</name>
+    <value>9001</value>
+    <description>Embedded RustFS Console port. Expose only to trusted networks; disable console_enabled when it is not needed.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>console_enabled</name>
+    <value>true</value>
+    <description>Enable the embedded Console listener (true or false).</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/rustfs/data</value>
+    <description>One or more persistent data directories, comma-separated; each must be below /var/lib/rustfs/ or /data/. All RUSTFS_SERVER hosts use the same list. Stopping or removing the definition does not delete data.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>access_key</name>
+    <value></value>
+    <description>Explicit RustFS root access key, 3-32 uppercase ASCII letters or digits; no default credential is installed and rustfsadmin is rejected.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>secret_key</name>
+    <value></value>
+    <description>Explicit RustFS root secret key, at least twelve characters; rustfsadmin is rejected.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rpc_secret</name>
+    <value></value>
+    <description>Explicit internode RPC secret, 16-1024 characters; required and identical on all hosts for multi-node deployments. May be empty for a single-node S3 service.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned RustFS 1.0.7 x86_64 musl archive. Its SHA-256 must match the pinned asset digest.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

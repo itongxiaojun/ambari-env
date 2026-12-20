@@ -1,0 +1,109 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information regarding\ncopyright ownership. The ASF licenses this file to You under the\nApache License, Version 2.0 (the \"License\"); you may not use this\nfile except in compliance with the License. You may obtain a copy\nof the License at http://www.apache.org/licenses/LICENSE-2.0",
+  "name": "default",
+  "description": "Configure the OceanBase observer service, its native observer options and the managed sys root credential.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "oceanbase-observer-conf",
+                  "display-name": "oceanbase-observer-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "oceanbase-observer-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "oceanbase-env",
+                  "display-name": "oceanbase-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "oceanbase-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "oceanbase-observer-conf/content", "subsection-name": "oceanbase-observer-conf-fields"},
+        {"config": "oceanbase-env/observer_hosts", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/cluster_name", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/cluster_id", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/mysql_port", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/rpc_port", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/memory_limit", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/system_memory", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/datafile_size", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/log_disk_size", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/cpu_count", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/min_full_resource_pool_memory", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/data_directory", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/source_url", "subsection-name": "oceanbase-env-fields"},
+        {"config": "oceanbase-env/root_password", "subsection-name": "oceanbase-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "oceanbase-observer-conf/content", "widget": {"type": "text-area"}},
+      {"config": "oceanbase-env/observer_hosts", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/cluster_name", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/cluster_id", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/mysql_port", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/rpc_port", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/memory_limit", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/system_memory", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/datafile_size", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/log_disk_size", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/cpu_count", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/min_full_resource_pool_memory", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/data_directory", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/source_url", "widget": {"type": "text-field"}},
+      {"config": "oceanbase-env/root_password", "widget": {"type": "password"}}
+    ]
+  }
+}

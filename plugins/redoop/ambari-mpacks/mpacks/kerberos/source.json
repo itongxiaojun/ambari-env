@@ -1,0 +1,26 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0.0",
+  "software": "MIT Kerberos",
+  "software_version": "1.18.2",
+  "package_version": "1.18.2-34.el8_10.1",
+  "packages": [
+    "krb5-server",
+    "krb5-workstation",
+    "krb5-libs",
+    "krb5-server-ldap",
+    "openldap-clients"
+  ],
+  "repository": "Rocky Linux 8 AppStream/BaseOS/updates",
+  "backend": "local KDB database (default) or OpenLDAP kldap backend",
+  "topology": "SINGLE_KDC_MASTER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "CONTAINER_ACCEPTED_PENDING_CLUSTER"
+}

@@ -1,0 +1,3 @@
+test 200 "Connection successful"
+save 200 null
+list 200 {"connection_string": "jdbc:quack://node1.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node1.ambari-cluster.local", "id": "ambari-dbx-duckdb-node1", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node1", "port": 9494, "read_only": true, "username": ""}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>slapd.conf</display-name>
+    <value># Managed by Ambari. openldap-env supplies the base DN, root DN and
+# rootdn password hash. Keep the placeholders documented in the package README.
+# The file is validated with slaptest before it replaces the previous file.
+
+include /etc/ambari-openldap/openldap/schema/core.schema
+include /etc/ambari-openldap/openldap/schema/cosine.schema
+include /etc/ambari-openldap/openldap/schema/nis.schema
+include /etc/ambari-openldap/openldap/schema/inetorgperson.schema
+
+pidfile /run/ambari-openldap/slapd.pid
+argsfile /run/ambari-openldap/slapd.args
+
+# TLS is compiled in. Provision a certificate and key before enabling these:
+# TLSCACertificateFile /etc/ambari-openldap/tls/ca.pem
+# TLSCertificateFile /etc/ambari-openldap/tls/server.pem
+# TLSCertificateKeyFile /etc/ambari-openldap/tls/server.key
+
+database mdb
+maxsize 1073741824
+suffix "{{base_dn}}"
+rootdn "{{root_dn}}"
+rootpw {{root_password_hash}}
+directory /var/lib/ambari-openldap
+
+index objectClass eq
+index cn,uid,mail eq,sub
+
+# The naming context and its health marker are readable anonymously so the
+# Ambari service check can verify the applied base and configuration identity.
+access to attrs=userPassword
+    by self write
+    by anonymous auth
+    by dn.exact="{{root_dn}}" write
+    by * none
+access to dn.base="{{base_dn}}"
+    by * read
+access to dn.base="cn=ambari-openldap-health,{{base_dn}}"
+    by * read
+access to *
+    by dn.exact="{{root_dn}}" manage
+    by * none
+</value>
+    <description>Complete slapd.conf. Keep the documented placeholders and the health marker access rule; save a configuration version and restart the service to apply it. Use the Configuration Files tab for native OpenLDAP directives.</description>
+    <value-attributes><type>content</type><property-file-name>slapd.conf</property-file-name><property-file-type>text</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

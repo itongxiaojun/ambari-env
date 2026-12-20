@@ -1,0 +1,33 @@
+NOTICE:  HEADER means that each one of the data files has a header row
+CREATE EXTERNAL TABLE
+NOTICE:  HEADER means that each one of the data files has a header row
+ rows  | min_id | max_id | distinct_names |  sum_id  
+-------+--------+--------+----------------+----------
+ 10000 |      1 |  10000 |          10000 | 50005000
+(1 row)
+
+NOTICE:  HEADER means that each one of the data files has a header row
+ gp_segment_id | rows 
+---------------+------
+             0 | 2500
+             1 | 2500
+             2 | 2500
+             3 | 2500
+(4 rows)
+
+NOTICE:  HEADER means that each one of the data files has a header row
+ id |  name  
+----+--------
+  1 | name_1
+  2 | name_2
+  3 | name_3
+(3 rows)
+
+NOTICE:  HEADER means that each one of the data files has a header row
+  id   |    name    
+-------+------------
+ 10000 | name_10000
+  9999 | name_9999
+  9998 | name_9998
+(3 rows)
+

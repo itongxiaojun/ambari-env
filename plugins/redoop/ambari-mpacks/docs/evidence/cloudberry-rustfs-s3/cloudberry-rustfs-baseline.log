@@ -1,0 +1,33 @@
+--- version
+PostgreSQL 14.10 (Apache Cloudberry 2.2.0-incubating build 13d3c58eaa0) on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-30), 64-bit compiled on Nov  3 2026 07:35:59
+--- databases
+cloudberry
+cloudberry_s3_poc
+dbx_crud_test
+postgres
+template0
+template1
+--- segments
+1|-1|p|n|u|node1|15432
+2|0|p|s|u|node1|20000
+3|1|p|s|u|node2|20000
+4|2|p|s|u|node3|20000
+5|3|p|s|u|node4|20000
+6|0|m|s|u|node2|21000
+7|1|m|s|u|node3|21000
+8|2|m|s|u|node4|21000
+9|3|m|s|u|node1|21000
+10|-1|m|s|u|node2|15432
+--- PXF / S3 extension binaries
+node1 PXF=absent
+node1 gps3ext=present
+node1 gpcheckcloud=present
+node2 PXF=absent
+node2 gps3ext=present
+node2 gpcheckcloud=present
+node3 PXF=absent
+node3 gps3ext=present
+node3 gpcheckcloud=present
+node4 PXF=absent
+node4 gps3ext=present
+node4 gpcheckcloud=present

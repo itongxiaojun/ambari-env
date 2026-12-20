@@ -1,0 +1,12 @@
+CONFIG ambari-cluster-node1 600 gpadmin:gpadmin /home/gpadmin/rustfs-s3-poc.conf
+CONFIG ambari-cluster-node2 600 gpadmin:gpadmin /home/gpadmin/rustfs-s3-poc.conf
+CONFIG ambari-cluster-node3 600 gpadmin:gpadmin /home/gpadmin/rustfs-s3-poc.conf
+CONFIG ambari-cluster-node4 600 gpadmin:gpadmin /home/gpadmin/rustfs-s3-poc.conf
+===== ambari-cluster-node1 rc 0
+Your configuration works well, however there is no file matching your prefix.
+===== ambari-cluster-node2 rc 0
+Your configuration works well, however there is no file matching your prefix.
+===== ambari-cluster-node3 rc 0
+Your configuration works well, however there is no file matching your prefix.
+===== ambari-cluster-node4 rc 0
+Your configuration works well, however there is no file matching your prefix.

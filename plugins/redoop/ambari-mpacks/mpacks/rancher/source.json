@@ -1,0 +1,74 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "RANCHER/1.0",
+  "service": "RANCHER",
+  "component": "RANCHER_SERVER",
+  "software": "Rancher",
+  "software_version": "2.16.0",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/rancher/rancher",
+  "tag": "v2.16.0",
+  "deployment": {
+    "kind": "helm-release",
+    "namespace": "cattle-system",
+    "release": "rancher",
+    "replicas": {"default": 3, "allowed": [1, 3], "anti_affinity": "required for 3 replicas"},
+    "chart": "rancher",
+    "chart_version": "2.16.0",
+    "chart_url": "https://releases.rancher.com/server-charts/stable/rancher-2.16.0.tgz",
+    "chart_sha256": "d4d2f0cb4e6bdf1a797dfa416a375830594fa31eea04283a764a9a9ce3c849b7",
+    "image_repository": "rancher/rancher-server",
+    "image_tag": "v2.16.0"
+  },
+  "ingress": {
+    "implementation": "Traefik",
+    "chart": "traefik",
+    "chart_version": "43.3.0",
+    "chart_url": "https://traefik.github.io/charts/traefik/traefik-43.3.0.tgz",
+    "chart_sha256": "a63ec2d7ab0668a5b1b40271e7e9cf33ff873ab67f3f32f708ccf1165cf84ef0",
+    "traefik_version": "v3.8.2",
+    "namespace": "rancher-ingress",
+    "release": "rancher-ingress",
+    "service": "rancher-ingress",
+    "ingress_class": "rancher-traefik",
+    "tls": "secret",
+    "private_ca": true,
+    "tls_secret": "tls-rancher-ingress",
+    "ca_secret": "tls-ca",
+    "https_node_port_default": 30443
+  },
+  "helm": {
+    "version": "3.22.1",
+    "archive_url": "https://get.helm.sh/helm-v3.22.1-linux-amd64.tar.gz",
+    "archive_sha256": "896cf63684a42a723d61c980369d6e588330927deb13676ca0d85006dd6da0ea",
+    "binary_sha256": "46aeab5e043f62d01f7c168823b392cabc1cea3807b67906296290483791be43"
+  },
+  "kubernetes": {
+    "required_service": "K8S",
+    "source": "existing Ambari-managed K8S service",
+    "kubeconfig": "/etc/kubernetes/admin.conf",
+    "server_version_min": "1.30.0",
+    "server_version_max_exclusive": "1.38.0",
+    "ingress_controller": "dedicated Traefik release in namespace rancher-ingress",
+    "ownership": "existing Rancher installations are not adopted"
+  },
+  "topology": "SINGLE_OR_MULTI_REPLICA_ON_EXISTING_KUBERNETES",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "security": {
+    "initial_admin_password": "Ambari PASSWORD property bootstrap_password; passed only through a mode-0600 Helm values file and stored in the cluster bootstrap-secret and Helm release",
+    "tls": "self-signed private CA and server certificate; private key exists only in the Kubernetes TLS Secret",
+    "hostname": "immutable after the applied marker is written",
+    "bootstrap_password": "one-time bootstrap credential; subsequent Rancher admin password changes occur in the Rancher UI",
+    "console_unauth": "/ping and /rancherversion only",
+    "rancher_ui": "Rancher manages its own authentication; this pack does not proxy or store the Rancher admin password after bootstrap"
+  }
+}

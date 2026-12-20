@@ -1,0 +1,6 @@
+login 200
+temp/schema=temp HTTP 500 {"columns": null, "detail": "SET schema cannot be set to internal schema \"temp\"\nSQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.", "rows": null}
+temp/no-schema HTTP 500 {"columns": null, "detail": "SET schema cannot be set to internal schema \"temp\"\nSQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.", "rows": null}
+temp/schema=main HTTP 500 {"columns": null, "detail": "SET schema cannot be set to internal schema \"temp\"\nSQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.", "rows": null}
+duckdb/schema=ambari_duckdb_runtime HTTP 200 {"columns": ["n"], "detail": null, "rows": [[1]]}
+duckdb/schema=temp HTTP 500 {"columns": null, "detail": "SET schema: No catalog + schema named \"duckdb.temp\" found.\nSQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.", "rows": null}

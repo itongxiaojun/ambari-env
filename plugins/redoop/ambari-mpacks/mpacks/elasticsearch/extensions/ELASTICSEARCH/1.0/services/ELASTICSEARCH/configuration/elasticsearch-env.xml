@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>node_host</name>
+    <value></value>
+    <description>Derived from all assigned Elasticsearch Nodes; one comma-separated, sorted host list shared by Ambari and the service scripts.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cluster_name</name>
+    <value>ambari_elasticsearch</value>
+    <description>Stable Elasticsearch cluster identity shared by every assigned node.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>http_port</name>
+    <value>9200</value>
+    <description>Authenticated HTTPS API port.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>transport_port</name>
+    <value>9300</value>
+    <description>TLS transport port shared by every assigned node.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/elasticsearch/ambari/data</value>
+    <description>Persistent Elasticsearch data directory on each assigned host; not removed when definitions retire.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>heap_size</name>
+    <value>1G</value>
+    <description>Explicit JVM heap. Ensure the host has additional filesystem cache and off-heap memory.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>admin_password</name>
+    <value></value>
+    <description>Explicit elastic administrator password, at least twelve characters. Stored only as a managed host secret and its identity hash; no generated password is read from logs.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>bootstrap_host</name>
+    <value></value>
+    <description>Optional node that bootstraps a brand-new multi-node cluster and owns the one-time administrator initialization. It must be an assigned ELASTICSEARCH_NODE host; empty selects the first sorted host.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>tls_bundle</name>
+    <value></value>
+    <description>Base64 JSON bundle with the shared CA certificate and per-node certificate/private-key pairs for multi-node mutual TLS. Required for more than one node; stored as an Ambari PASSWORD value. Optional per-node http_certificate/http_key pairs can preserve an existing HTTP trust identity.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>binary_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned official Linux/x86_64 archive. The SHA-512 must match.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

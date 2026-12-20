@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to You under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Derived from the assigned GRAVITINO_SERVER host; leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>server_port</name>
+    <value>8090</value>
+    <description>Gravitino HTTP and web UI port.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/gravitino</value>
+    <description>Persistent Gravitino data root. The embedded H2 entity store lives below it at data/jdbc. Stopping or removing the definition does not delete it.</description>
+    <value-attributes><type>directory</type><empty-value-valid>false</empty-value-valid><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>log_directory</name>
+    <value>/var/log/gravitino</value>
+    <description>Gravitino server log directory.</description>
+    <value-attributes><type>directory</type><empty-value-valid>false</empty-value-valid><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>heap_size</name>
+    <value>2048m</value>
+    <description>JVM -Xms and -Xmx size, for example 2048m.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metaspace_size</name>
+    <value>512m</value>
+    <description>JVM -XX:MaxMetaspaceSize value, for example 512m.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>java_home</name>
+    <value></value>
+    <description>Optional JDK 17 home under /usr/lib/jvm. Leave empty to discover an installed JDK 17.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jdbc_url</name>
+    <value></value>
+    <description>Optional external JDBC URL for the Gravitino entity store (MySQL-compatible or PostgreSQL). Leave empty to use the embedded H2 store. The database and schema must be initialized outside this package.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jdbc_driver</name>
+    <value></value>
+    <description>JDBC driver class for an external store, for example com.mysql.cj.jdbc.Driver or org.postgresql.Driver. Required when jdbc_url is set.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jdbc_user</name>
+    <value></value>
+    <description>External entity-store user. Required when jdbc_url is set.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jdbc_password</name>
+    <value></value>
+    <description>External entity-store password. It is written only to the protected gravitino.conf file and never to logs or the observation result.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jdbc_driver_url</name>
+    <value></value>
+    <description>Optional HTTPS URL of the external JDBC driver jar. Required when jdbc_url is set and the driver is not already installed under the Gravitino libs directory.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jdbc_driver_sha512</name>
+    <value></value>
+    <description>SHA-512 of the external JDBC driver jar. Required together with jdbc_driver_url.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned Apache Gravitino 1.3.0 binary archive. Its SHA-512 must match.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_enabled</name>
+    <value>true</value>
+    <description>Enable the Pinpoint Java Agent on the Gravitino server JVM. Requires pinpoint_agent_jar on the assigned GRAVITINO_SERVER host; restart the service after changing.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_agent_jar</name>
+    <value>/opt/pinpoint-agent/4.0.1/pinpoint-bootstrap-4.0.1.jar</value>
+    <description>Absolute path to the Pinpoint bootstrap jar. Install the Pinpoint agent distribution separately; the jar and its distribution must be readable by the gravitino account. Required when pinpoint_enabled is true.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_service_name</name>
+    <value>GRAVITINO</value>
+    <description>Pinpoint service name used by the agent (for example GRAVITINO).</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_application_name</name>
+    <value>GRAVITINO</value>
+    <description>Pinpoint application name used by the agent.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_agent_id</name>
+    <value></value>
+    <description>Pinpoint agent id. Leave empty to derive the node short hostname plus -gravitino.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_collector_host</name>
+    <value>node1.ambari-cluster.local</value>
+    <description>Pinpoint gRPC collector hostname or IP address.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_agent_port</name>
+    <value>9991</value>
+    <description>Pinpoint gRPC agent collector port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_metadata_port</name>
+    <value>9991</value>
+    <description>Pinpoint gRPC metadata collector port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_stat_port</name>
+    <value>9992</value>
+    <description>Pinpoint gRPC statistic collector port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_span_port</name>
+    <value>9993</value>
+    <description>Pinpoint gRPC span collector port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pinpoint_profile</name>
+    <value>release</value>
+    <description>Pinpoint profiler profile name.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>skywalking_enabled</name>
+    <value>true</value>
+    <description>Enable the SkyWalking Java Agent on the Gravitino server JVM. Requires skywalking_agent_jar on the assigned GRAVITINO_SERVER host; restart the service after changing.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>skywalking_agent_jar</name>
+    <value>/opt/skywalking-agent/9.8.0/skywalking-agent.jar</value>
+    <description>Absolute path to skywalking-agent.jar. Install the SkyWalking Java Agent distribution separately; the jar and its plugins must be readable by the gravitino account. Required when skywalking_enabled is true.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>skywalking_service_name</name>
+    <value>GRAVITINO</value>
+    <description>SkyWalking service name used by the agent.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>skywalking_collector_backend_services</name>
+    <value>node1.ambari-cluster.local:11800</value>
+    <description>Comma-separated SkyWalking OAP gRPC backend endpoints, for example host:11800 or host1:11800,host2:11800.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>skywalking_instance_name</name>
+    <value></value>
+    <description>SkyWalking service instance name. Leave empty to derive the node short hostname plus -gravitino.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>skywalking_namespace</name>
+    <value></value>
+    <description>Optional SkyWalking agent namespace. Leave empty for no explicit namespace.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

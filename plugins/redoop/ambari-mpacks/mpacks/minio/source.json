@@ -1,0 +1,49 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "MINIO/1.0",
+  "service": "MINIO",
+  "component": "MINIO_SERVER",
+  "software": "MinIO",
+  "software_version": "RELEASE.2021-04-22T15-44-28Z",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/minio/minio",
+  "tag": "RELEASE.2021-04-22T15-44-28Z",
+  "source_commit": "a7acfa6158ea53c7a38f2034d85fbb8c8111e08a",
+  "source": {
+    "url": "https://codeload.github.com/minio/minio/tar.gz/RELEASE.2021-04-22T15-44-28Z",
+    "sha512": "3aed9c831e22891af85ea1bb4d902a4e2267f95fa2517e386d027a0c5b9bb380aa2aaed468f17d5940229d3e341cac19281de84212c2471ac0ff28cf01df16d3",
+    "sha256": "c913251796088ff133ede78f0fbc8e3b29d3f3f86893aaed0154ab38f8cf5773"
+  },
+  "build": {
+    "go_toolchain": "go1.16.15",
+    "go_version": "1.16.15",
+    "go_license": "BSD-3-Clause",
+    "go_source": {
+      "url": "https://dl.google.com/go/go1.16.15.linux-amd64.tar.gz",
+      "sha512": "4b034e9ded3b2f67e271d07185e697854f4c22018f26312b9118443331b585f0576c2655de899e7c66082218bc00810ba52f7f45832103e7da9320056b4d6e47",
+      "sha256": "77c782a633186d78c384f972fb113a43c24be0234c42fef22c2d8c4c8e7475"
+    },
+    "go_bin_sha256": "6b9e41b11bf79b9d8f46df7671dd97e30e87276c48625b09e290b52b80bf02d4",
+    "os": "linux",
+    "arch": "amd64",
+    "cgo": false,
+    "tags": "kqueue",
+    "trimpath": true,
+    "minio_sha256": "64e5fff2ca4109ae0a8006f79c0d77fcec34cf1c5d8950d2b0ae7b500f126da9",
+    "check_s3_sha256": "16e4b95299ef34091c606160a39887ccbaea8d80251dccb2e7026d030cd450b2",
+    "check_s3_source": "ambari-check/check_s3.go"
+  },
+  "topology": "SINGLE_OR_MULTI_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "multi_node_min_hosts": 4,
+  "multi_node_max_drives_per_set": 16
+}

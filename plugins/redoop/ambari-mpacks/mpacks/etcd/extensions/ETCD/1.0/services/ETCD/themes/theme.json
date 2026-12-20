@@ -1,0 +1,159 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit the complete etcd YAML document; Basic Settings retains the managed topology, listeners and bootstrap inputs.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "etcd-conf",
+                  "display-name": "etcd-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "etcd-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "etcd-env",
+                  "display-name": "etcd-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "etcd-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "etcd-conf/content",
+          "subsection-name": "etcd-conf-fields"
+        },
+        {
+          "config": "etcd-env/etcd_hosts",
+          "subsection-name": "etcd-env-fields"
+        },
+        {
+          "config": "etcd-env/etcd_user",
+          "subsection-name": "etcd-env-fields"
+        },
+        {
+          "config": "etcd-env/data_dir",
+          "subsection-name": "etcd-env-fields"
+        },
+        {
+          "config": "etcd-env/client_port",
+          "subsection-name": "etcd-env-fields"
+        },
+        {
+          "config": "etcd-env/peer_port",
+          "subsection-name": "etcd-env-fields"
+        },
+        {
+          "config": "etcd-env/cluster_token",
+          "subsection-name": "etcd-env-fields"
+        },
+        {
+          "config": "etcd-env/source_url",
+          "subsection-name": "etcd-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "etcd-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "etcd-env/etcd_hosts",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "etcd-env/etcd_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "etcd-env/data_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "etcd-env/client_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "etcd-env/peer_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "etcd-env/cluster_token",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "etcd-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

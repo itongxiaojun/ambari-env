@@ -1,0 +1,200 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Configure the Ambari-managed Apache SeaTunnel engine, its local checkpoint directory and REST API authentication.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "seatunnel-env",
+                  "display-name": "seatunnel-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "seatunnel-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "seatunnel-env/server_hosts",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/http_port",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/hazelcast_port",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/data_directory",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/checkpoint_directory",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/jvm_min_mb",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/jvm_max_mb",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/java_home",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/source_url",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/api_enable_basic_auth",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/api_username",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/api_password",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/cluster_name",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/backup_count",
+          "subsection-name": "seatunnel-env-fields"
+        },
+        {
+          "config": "seatunnel-env/job_history_expire_minutes",
+          "subsection-name": "seatunnel-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "seatunnel-env/server_hosts",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/http_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/hazelcast_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/data_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/checkpoint_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/jvm_min_mb",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/jvm_max_mb",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/java_home",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/api_enable_basic_auth",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/api_username",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/api_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "seatunnel-env/cluster_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/backup_count",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "seatunnel-env/job_history_expire_minutes",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

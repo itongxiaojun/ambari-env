@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_address</name>
+    <value />
+    <description>Required address (hostname or IPv4, without scheme or port) that both the HAI Platform container and Kubernetes task managers use to reach the platform HTTP API, PostgreSQL and Redis. Use an address reachable from the Kubernetes nodes. Default empty; runtime rejects a missing value.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>ingress_host</name>
+    <value>haiplatform.local</value>
+    <description>DNS name used for the Studio ingress/Jupyter URL configuration. HAI Platform requires a DNS name here, not an IP address.</description>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>shared_fs_root</name>
+    <value>/mnt/juicefs</value>
+    <description>Absolute root of a shared filesystem mounted at the same path on the HAIPLATFORM_SERVER host and every Kubernetes node (for example JuiceFS or NFS). The platform directory is &lt;shared_fs_root&gt;/hai-platform. Allowed below /mnt, /data or /var/lib/ambari-haiplatform. Recorded in the installation receipt; changing it after installation is refused. Editable only at install.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>kubeconfig_path</name>
+    <value>/etc/kubernetes/admin.conf</value>
+    <description>Absolute path to the kubeconfig used by HAI Platform to create task pods on the Kubernetes cluster. Must be a regular non-symlink file readable on the HAIPLATFORM_SERVER host; it is copied (mode 0600) to &lt;platform_path&gt;/kubeconfig/config. It is an external dependency and is never displayed in observations.</description>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>http_port</name>
+    <value>28190</value>
+    <description>Host port published for the HAI Platform HTTP gateway (container port 80, routes /query/, /operating/, /ugc/ and /monitor_v2/). Must be distinct from the other three ports.</description>
+    <value-attributes>
+      <type>int</type>
+      <minimum>1</minimum>
+      <maximum>65535</maximum>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>studio_port</name>
+    <value>28191</value>
+    <description>Host port published for the HAI Studio web UI (container port 8080). Must be distinct from the other three ports.</description>
+    <value-attributes>
+      <type>int</type>
+      <minimum>1</minimum>
+      <maximum>65535</maximum>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>postgres_port</name>
+    <value>35432</value>
+    <description>Host port published for the HAI Platform PostgreSQL service (container port 5432). Must be distinct from the other three ports.</description>
+    <value-attributes>
+      <type>int</type>
+      <minimum>1</minimum>
+      <maximum>65535</maximum>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>redis_port</name>
+    <value>36379</value>
+    <description>Host port published for the HAI Platform Redis service (container port 6379). Must be distinct from the other three ports.</description>
+    <value-attributes>
+      <type>int</type>
+      <minimum>1</minimum>
+      <maximum>65535</maximum>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>postgres_user</name>
+    <value>root</value>
+    <description>PostgreSQL superuser name initialized inside the all-in-one container.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>postgres_password</name>
+    <value />
+    <description>Required PostgreSQL password. 12-128 characters from A-Z, a-z, 0-9, underscore, dot or hyphen. Stored as an Ambari PASSWORD property, rendered only into protected mode-0600 files and never returned. Changing it after the database is initialized cannot rotate the existing role; editable only at install.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>false</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>redis_password</name>
+    <value />
+    <description>Required Redis password. 12-128 characters from A-Z, a-z, 0-9, underscore, dot or hyphen. Stored as an Ambari PASSWORD property and never returned. Must differ from the other three secrets; editable only at install.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>false</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>admin_user</name>
+    <value>haiadmin</value>
+    <description>Initial HAI Platform administrator user name seeded into the database on first start. Must not be bff_admin. Editable only at install.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>admin_uid</name>
+    <value>10020</value>
+    <description>Initial numeric user id for admin_user, 1000-2000000000. Must differ from the reserved bff_admin uid 10000. Editable only at install.</description>
+    <value-attributes>
+      <type>int</type>
+      <minimum>1000</minimum>
+      <maximum>2000000000</maximum>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>admin_token</name>
+    <value />
+    <description>Required initial HAI Platform access token for admin_user (hai-cli init TOKEN). 12-128 characters from A-Z, a-z, 0-9, underscore, dot or hyphen. Stored as an Ambari PASSWORD property; seeded into the database only on first start. Must differ from the other three secrets; editable only at install.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>false</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>bff_admin_token</name>
+    <value />
+    <description>Required BFF internal administrator token (bff_admin, uid 10000). 12-128 characters from A-Z, a-z, 0-9, underscore, dot or hyphen. Stored as an Ambari PASSWORD property; seeded into the database only on first start. Must differ from the other three secrets; editable only at install.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>false</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>training_group</name>
+    <value>training</value>
+    <description>Kubernetes node group label and scheduler group for training nodes. Must differ from jupyter_group. Editable only at install.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>jupyter_group</name>
+    <value>jupyter_cpu</value>
+    <description>Kubernetes node group label and quota group for Jupyter nodes. May be empty only when jupyter_nodes is empty. Must differ from training_group. Editable only at install.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>training_nodes</name>
+    <value />
+    <description>Comma-separated Kubernetes node hostnames seeded as training hosts. Leave empty to use the assigned HAIPLATFORM_SERVER host. Every entry must be an existing Kubernetes node hostname. Editable only at install.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>jupyter_nodes</name>
+    <value />
+    <description>Comma-separated Kubernetes node hostnames seeded as Jupyter hosts. May be empty (no Jupyter hosts). Must not overlap training_nodes. Editable only at install.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>manager_nodes</name>
+    <value />
+    <description>Comma-separated Kubernetes node hostnames where task manager pods may run. Leave empty to use the first training node. Editable only at install.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>node_gpus</name>
+    <value>0</value>
+    <description>GPU count recorded for each seeded host in the platform database, 0-64. This declares scheduling capacity only; it does not install GPU drivers. Editable only at install.</description>
+    <value-attributes>
+      <type>int</type>
+      <minimum>0</minimum>
+      <maximum>64</maximum>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>has_rdma_hca_resource</name>
+    <value>0</value>
+    <description>Set to 1/true when task pods should request the rdma/hca device resource; keep 0/false when no RDMA device plugin is installed.</description>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>task_namespace</name>
+    <value>hai-platform</value>
+    <description>Kubernetes namespace for HAI Platform task pods. Must be a DNS-1123 label and should exist or be creatable by the supplied kubeconfig.</description>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>mars_prefix</name>
+    <value>hai</value>
+    <description>Prefix used for Kubernetes node group labels (for example hai_mars_group). Lowercase DNS label segment.</description>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>image_ref</name>
+    <value>registry.cn-hangzhou.aliyuncs.com/opendeepinfra/hai-platform@sha256:cd68706dd9718d432f2f27c38f01faf2b8d9623bd13b577af4bd4dfad84e102c</value>
+    <description>Pinned HAI Platform all-in-one image reference including @sha256:&lt;64 hex&gt;. Default pins the official registry.cn-hangzhou.aliyuncs.com/opendeepinfra/hai-platform image at tag 7589fb1. Override only with an internal mirror carrying the same digest. Changing it requires rerunning install.</description>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>train_image</name>
+    <value />
+    <description>Image pinned for the seeded hai_base training environment. Leave empty to use image_ref. Must be an @sha256 digest reference.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>docker_url</name>
+    <value />
+    <description>Optional HTTP(S) override for the pinned Docker 29.7.2 static archive docker-29.7.2.tgz. Leave empty to use the lab Nexus mirror. The archive is always verified by size and SHA-256 803d433f226db4776e1768fd319fc6c6e4935a456acf84fcc0080818b854bc8f.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>compose_url</name>
+    <value />
+    <description>Optional HTTP(S) override for the pinned Docker Compose v2.40.3 plugin binary. Leave empty to use the lab Nexus mirror. Always verified by size and SHA-256 dba9d98e1ba5bfe11d88c99b9bd32fc4a0624a30fafe68eea34d61a3e42fd372.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>registry_mirrors</name>
+    <value />
+    <description>Optional comma-separated HTTPS Docker registry mirror origins (maximum five, no credentials or paths). Written to the private Docker daemon configuration and included in its configuration digest.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+  <property>
+    <name>insecure_registries</name>
+    <value>192.168.100.103:8083</value>
+    <description>Optional comma-separated Docker registry host:port entries that the private Docker daemon treats as insecure HTTP registries. Defaults to the lab Nexus Docker connector 192.168.100.103:8083 so the pinned image can be pulled from an internal Nexus mirror. Requires a Docker daemon restart when changed and is included in the Docker configuration digest.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true" />
+  </property>
+</configuration>

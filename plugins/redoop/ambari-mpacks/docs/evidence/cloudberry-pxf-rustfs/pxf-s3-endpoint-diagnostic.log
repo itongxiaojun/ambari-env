@@ -1,0 +1,6 @@
+--- HAProxy S3 endpoint
+http://192.168.100.103:18116/rustfs-lakehouse -> 502
+--- direct RustFS node (no auth)
+http://node1.ambari-cluster.local:19000/rustfs-lakehouse -> 403
+--- rustfs processes
+4

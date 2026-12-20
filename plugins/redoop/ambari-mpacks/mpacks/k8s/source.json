@@ -1,0 +1,147 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "K8S/1.0",
+  "service": "K8S",
+  "components": [
+    "KUBE_MASTER",
+    "KUBE_NODE",
+    "KUBE_CLIENT"
+  ],
+  "software": "Kubernetes",
+  "software_version": "1.37.4",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/kubernetes/kubernetes",
+  "tag": "v1.37.4",
+  "source_commit": "a47f1247a6227255a141502a548fde1828133c6f",
+  "binary": {
+    "name": "kubeadm",
+    "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubeadm",
+    "sha256": "f1f1220ac7efed54cae24a273207986317677c086f45c0ef95e4359b20bd7acd",
+    "sha512": "9d8dcbe17c744beed5182c89a59967c77b355e40932d30474de6457d982b161b143cd49860e7dd5b979e75df820b1375d8d26fdeea305324f55f5a2def37d952"
+  },
+  "artifacts": [
+    {
+      "name": "kubeadm",
+      "kind": "binary",
+      "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubeadm",
+      "sha256": "f1f1220ac7efed54cae24a273207986317677c086f45c0ef95e4359b20bd7acd",
+      "sha512": "9d8dcbe17c744beed5182c89a59967c77b355e40932d30474de6457d982b161b143cd49860e7dd5b979e75df820b1375d8d26fdeea305324f55f5a2def37d952",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "kubelet",
+      "kind": "binary",
+      "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubelet",
+      "sha256": "a5ff029af81e589483737d40bf1e1a755bdee0cc84eebddcb270999cfbe209cf",
+      "sha512": "efe488a0313937cb48329692342abcb7896b23b47efded19a213cdae108acfd5e5bb886ed0ccf3c7487d9651b11e225623c0fa8b1726ea35696675ebb3f09dd7",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "kubectl",
+      "kind": "binary",
+      "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl",
+      "sha256": "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8",
+      "sha512": "86debc1289cac40f7f9297f6250e71e8140d2acb4f2c0fc3a0464cbee637adb125497b3eeb0f8afbdbc828282ad8b2e44632aa998e85c392865743a82ebfd992",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "containerd",
+      "kind": "archive",
+      "url": "https://github.com/containerd/containerd/releases/download/v2.4.3/containerd-static-2.4.3-linux-amd64.tar.gz",
+      "sha256": "3c04696609939393e9943924009ce39177bdf0718d742b35796cb2b42adcbf05",
+      "sha512": "fd9507b458ab0607d2d2d257561b4b62a8af551e666ec9cc4068876171ec1ac08d420afcef8b953aad22f9f7f6518553c6b55a95ba808119cc96daea6b6c91a5",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "runc",
+      "kind": "binary",
+      "url": "https://github.com/opencontainers/runc/releases/download/v1.6.0/runc.amd64",
+      "sha256": "84da88622bbfa6dcccf52262ef52e81847ff5831190be71fdc7db1358bd199a4",
+      "sha512": "a6051ce0af9a4563331fe10a2d4798bfff66fa2cd1eec726e7251cef3b7a9a2c536ebe95dc475cc509a56152dc70b9287787f65c938f0faaa977dd632bc42de8",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cni_plugins",
+      "kind": "archive",
+      "url": "https://github.com/containernetworking/plugins/releases/download/v1.10.0/cni-plugins-linux-amd64-v1.10.0.tgz",
+      "sha256": "ce8603d6a1bd448efba5bd6dc44f38dce349f821aa57e1bb354b52628ebf1853",
+      "sha512": "daa4db7a2af83e1d5256843244f328d49327ff12574ad78e4444209b96eb69fa76501da8eb182206d96e411c7a51606971d100fb098ed5cf24fb3d57218c1a16",
+      "license": "Apache-2.0"
+    }
+  ],
+  "image_manifest_digests": {
+    "note": "Multi-architecture registry manifest-list digests resolved on 2026-12-14/15. The amd64 image selected from each list is what containerd pulls.",
+    "images": [
+      {
+        "reference": "registry.k8s.io/kube-apiserver:v1.37.4",
+        "digest": "sha256:f5047cb8d8f62ba5839d6bdff81857c87674f456f32137c98d7e76265b3ed62f"
+      },
+      {
+        "reference": "registry.k8s.io/kube-controller-manager:v1.37.4",
+        "digest": "sha256:4346f683d7ae1593d4a256cf6adb18acb80bacc99a147a10c1bab03d591c7c58"
+      },
+      {
+        "reference": "registry.k8s.io/kube-scheduler:v1.37.4",
+        "digest": "sha256:30b53ba2fbd7bfc563614875be6d6f7c17816c4203f4fcee4ce6224e26d5566e"
+      },
+      {
+        "reference": "registry.k8s.io/kube-proxy:v1.37.4",
+        "digest": "sha256:17f827b6639526fe989761cc7604025506189ed31cd16c9400c711cdf6bdce7f"
+      },
+      {
+        "reference": "registry.k8s.io/coredns/coredns:v1.14.6",
+        "digest": "sha256:900f9c109f7a33545d3c811516e8376df9019147b750f5ce3e254468769176ea"
+      },
+      {
+        "reference": "registry.k8s.io/pause:3.10.2",
+        "digest": "sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4"
+      },
+      {
+        "reference": "registry.k8s.io/etcd:3.7.0-0",
+        "digest": "sha256:6ecefbe2510c4a30573a62a4d6dd175acf881ca67003fcd91849a16df7a724d5"
+      },
+      {
+        "reference": "ghcr.io/flannel-io/flannel:v0.28.11",
+        "digest": "sha256:b1a9ddf5f93425acff2ab79c01cc5660ef15bbb1bd4503d8c31522fc8ef16310"
+      },
+      {
+        "reference": "ghcr.io/flannel-io/flannel-cni-plugin:v1.10.0-flannel1",
+        "digest": "sha256:ec045a03f34228c2f9e357fbe6c3681935c70038c412ef24fc07de9e109d03ce"
+      },
+      {
+        "reference": "ghcr.io/headlamp-k8s/headlamp:v0.46.0",
+        "digest": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+      }
+    ]
+  },
+  "network_probe_image": {
+    "reference": "docker.io/library/busybox:1.36.1",
+    "digest": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662"
+  },
+  "software_versions": {
+    "kubernetes": "1.37.4",
+    "containerd": "2.4.3",
+    "runc": "1.6.0",
+    "cni_plugins": "1.10.0",
+    "flannel": "0.28.11",
+    "pause": "3.10.2",
+    "etcd": "3.7.0-0",
+    "coredns": "v1.14.6"
+  },
+  "flannel_manifest": {
+    "version": "0.28.11",
+    "sha256": "d4fa46d538cebd6c133da58c5840de524948b95ef536bf80b6a5cbdd326ff179",
+    "pod_cidr_placeholder": "{{POD_NETWORK_CIDR}}"
+  },
+  "topology": "SINGLE_CONTROL_PLANE_OPTIONAL_WORKERS",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

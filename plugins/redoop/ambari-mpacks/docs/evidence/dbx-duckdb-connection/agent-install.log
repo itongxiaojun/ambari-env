@@ -1,0 +1,4 @@
+login 200
+install 200 {"ok":true}
+installed 200 true
+agent {"db_type": "duckdb", "installed": true, "installed_version": "0.1.46", "jre": "21", "jre_installed": true, "label": "DuckDB", "requires_java_runtime": false, "size": 6973993, "update_available": false, "version": "0.1.46"}

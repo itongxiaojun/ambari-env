@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Derived from the assigned MILVUS_STANDALONE host; leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>grpc_port</name>
+    <value>19530</value>
+    <description>Milvus proxy/client gRPC port (proxy.port in milvus.yaml), default 19530.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metrics_port</name>
+    <value>9091</value>
+    <description>Milvus metrics, management and /healthz port, default 9091. The package sets METRICS_PORT in a systemd drop-in.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>embedded_etcd_port</name>
+    <value>12379</value>
+    <description>Loopback port for the embedded etcd inside Milvus Standalone, default 12379. It must be between 1024 and 65535 and must differ from grpc_port and metrics_port. The default avoids the 2379 port used by a separately deployed ETCD service on the same node.</description>
+    <value-attributes>
+      <type>integer</type>
+      <minimum>1024</minimum>
+      <maximum>65535</maximum>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>listen_address</name>
+    <value></value>
+    <description>IPv4 bind address for proxy.ip. Leave empty (default) to resolve the assigned host's single IPv4 address at configure time; the Milvus host and member keep the assigned FQDN. Do not use 0.0.0.0: Milvus 2.6.3 rejects an unspecified bind address. An explicit value must be a concrete IPv4 address. The embedded etcd is always bound to loopback on embedded_etcd_port.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/milvus</value>
+    <description>Persistent Milvus data root, default /var/lib/milvus. It must be /var/lib/milvus or a subdirectory. Stopping or removing the definition does not delete it.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>root_password</name>
+    <value></value>
+    <description>Explicit Milvus root password, 12 to 72 safe ASCII characters with letters and digits. The value is injected at first initialization and is never written to Ambari content, observations or logs. Changing it after the root credential exists does not rotate the credential automatically.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned milvus_2.6.3-1_amd64.rpm. Its SHA-256 must match the pinned digest.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

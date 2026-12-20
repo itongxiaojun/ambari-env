@@ -1,0 +1,39 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "SEATA/1.0",
+  "service": "SEATA",
+  "component": "SEATA_SERVER",
+  "software": "Apache Seata (Incubating)",
+  "software_version": "2.5.0",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/apache/incubator-seata",
+  "tag": "v2.5.0",
+  "source": {
+    "url": "https://archive.apache.org/dist/incubator/seata/2.5.0/apache-seata-2.5.0-incubating-bin.tar.gz",
+    "sha512": "44052638019e19dc7cf530a83ffdb0284972db5a69d1224c9ba4bc77fde4545f330545f414278977e5d8390b289c106401d29631d43576d1665cf7df94f52ac7",
+    "sha256": "8072a119626454958188f8aeceafd1677c58a99b91ebc8a04424bf2b245d51a6"
+  },
+  "check_client": {
+    "artifact": "org.apache.seata:seata-all:2.5.0",
+    "url": "https://repo1.maven.org/maven2/org/apache/seata/seata-all/2.5.0/seata-all-2.5.0.jar",
+    "sha512": "336bdada2395ef4267d18b7fcc609862e474178db6f93163851e094a2b054cf486b1bcfd4200fdf4a63452eb53472a1c54e26936abae96ad1c99ba2d93ad68dd",
+    "sha256": "92a840a00f85beb54e9d243052a60969669d9a202d76bb391163bcbcc4a5dba6"
+  },
+  "jdk": {
+    "selected_major": 17,
+    "upstream_supported": [8, 17, 21],
+    "installation": "java-17-openjdk-headless",
+    "evidence": "The 2.5.0 server Dockerfile in the binary archive uses Temurin 8; the v2.5.0 pom declares jdk17 and jdk21 image tags. This package selects JDK 17 and does not use the later 2.6 JDK 25 requirement."
+  },
+  "topology": "SINGLE_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

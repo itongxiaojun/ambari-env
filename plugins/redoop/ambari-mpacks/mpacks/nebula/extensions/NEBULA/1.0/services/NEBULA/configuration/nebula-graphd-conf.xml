@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>nebula-graphd.conf</display-name>
+    <value># Managed by Ambari. The topology, listeners and daemon settings are
+# supplied by Ambari basic settings; leave the placeholders in place. This is
+# the complete native Graph Service file.
+#
+# Authorization is always enabled by this package and the root password is a
+# mandatory Ambari password setting. Keep --enable_authorize and --auth_type
+# at their managed values. A saved change is applied only after the
+# NEBULA_GRAPHD component is restarted.
+
+########## basics ##########
+--daemonize=false
+--pid_file={{pid_file}}
+--enable_optimizer=true
+--heartbeat_interval_secs=10
+--local_config=true
+
+########## logging ##########
+--log_dir={{log_dir}}
+--minloglevel=0
+--v=0
+--logbufsecs=0
+--redirect_stdout=true
+--stdout_log_file=graphd-stdout.log
+--stderr_log_file=graphd-stderr.log
+--stderrthreshold=3
+--timestamp_in_logfile_name=true
+
+########## query ##########
+--accept_partial_success=false
+--max_allowed_query_size=4194304
+
+########## networking ##########
+# Comma separated Meta Server Addresses. Ambari supplies every assigned Meta
+# host in sorted order; the value must be identical on all Meta, Storage and
+# Graph hosts.
+--meta_server_addrs={{meta_server_addrs}}
+--local_ip={{local_ip}}
+--listen_netdev=any
+--port={{graphd_port}}
+--reuse_port=false
+--listen_backlog=1024
+--client_idle_timeout_secs=28800
+--session_idle_timeout_secs=28800
+--num_accept_threads=1
+--num_netio_threads=0
+--num_max_connections=0
+--num_worker_threads=0
+--ws_ip={{local_ip}}
+--ws_http_port={{graphd_http_port}}
+--storage_client_timeout_ms=60000
+--slow_query_threshold_us=200000
+
+########## authentication ##########
+# Local password authentication is mandatory for this package. The root
+# password is changed from the upstream default on first start.
+--enable_authorize={{enable_authorize}}
+--auth_type=password
+
+########## memory ##########
+--system_memory_high_watermark_ratio=0.8
+
+########## metrics ##########
+--enable_space_level_metrics=false
+
+########## experimental feature ##########
+--enable_experimental_feature=false
+--enable_data_balance=true
+--enable_udf=true
+--udf_path=/var/lib/nebula/udf/
+
+########## session ##########
+--max_sessions_per_ip_per_user=300
+
+########## memory tracker ##########
+--memory_tracker_limit_ratio=0.8
+--memory_tracker_untracked_reserved_memory_mb=50
+--memory_tracker_detail_log=false
+--memory_tracker_detail_log_interval_ms=60000
+--memory_purge_enabled=true
+--memory_purge_interval_seconds=10
+
+########## performance optimization ##########
+--max_job_size=1
+--min_batch_size=8192
+--optimize_appendvertices=false
+--path_batch_size=10000
+</value>
+    <description>Complete native Graph Service configuration. Keep the documented placeholders; topology, listeners, paths and daemon settings are managed by Ambari basic settings. Authorization is always enabled and the root password is mandatory. Save a configuration version and restart NEBULA_GRAPHD to apply it.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>nebula-graphd.conf</property-file-name>
+      <property-file-type>text</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

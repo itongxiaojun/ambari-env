@@ -1,0 +1,28 @@
+===== ambari-cluster-node1 rc 0
+File: cloudberry-s3-poc-20261218/csv/0806067f0.csv, Size: 37284
+File: cloudberry-s3-poc-20261218/csv/12c7947ce.csv, Size: 37596
+File: cloudberry-s3-poc-20261218/csv/2573a4c8c.csv, Size: 36797
+File: cloudberry-s3-poc-20261218/csv/362762d89.csv, Size: 36111
+
+Your configuration works well.
+===== ambari-cluster-node2 rc 0
+File: cloudberry-s3-poc-20261218/csv/0806067f0.csv, Size: 37284
+File: cloudberry-s3-poc-20261218/csv/12c7947ce.csv, Size: 37596
+File: cloudberry-s3-poc-20261218/csv/2573a4c8c.csv, Size: 36797
+File: cloudberry-s3-poc-20261218/csv/362762d89.csv, Size: 36111
+
+Your configuration works well.
+===== ambari-cluster-node3 rc 0
+File: cloudberry-s3-poc-20261218/csv/0806067f0.csv, Size: 37284
+File: cloudberry-s3-poc-20261218/csv/12c7947ce.csv, Size: 37596
+File: cloudberry-s3-poc-20261218/csv/2573a4c8c.csv, Size: 36797
+File: cloudberry-s3-poc-20261218/csv/362762d89.csv, Size: 36111
+
+Your configuration works well.
+===== ambari-cluster-node4 rc 0
+File: cloudberry-s3-poc-20261218/csv/0806067f0.csv, Size: 37284
+File: cloudberry-s3-poc-20261218/csv/12c7947ce.csv, Size: 37596
+File: cloudberry-s3-poc-20261218/csv/2573a4c8c.csv, Size: 36797
+File: cloudberry-s3-poc-20261218/csv/362762d89.csv, Size: 36111
+
+Your configuration works well.

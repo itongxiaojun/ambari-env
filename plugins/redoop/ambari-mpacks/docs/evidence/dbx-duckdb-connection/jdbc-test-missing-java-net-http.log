@@ -1,0 +1,1 @@
+test 500 {"version":1,"code":"DBX-LEGACY-0001","messageKey":"backendErrors.legacy","messageParams":{},"source":"legacyBackend","origin":{"subsystem":"backend","adapter":"legacy"},"operationOutcome":"unknown","detail":"Missing Java class java.net.http.HttpConnectTimeoutException. Install the required runtime dependency."}

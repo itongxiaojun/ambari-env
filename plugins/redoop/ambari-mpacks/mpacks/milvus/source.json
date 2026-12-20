@@ -1,0 +1,80 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "MILVUS/1.0",
+  "service": "MILVUS",
+  "component": "MILVUS_STANDALONE",
+  "software": "Milvus",
+  "software_version": "2.6.3",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/milvus-io/milvus",
+  "tag": "v2.6.3",
+  "source": {
+    "url": "https://github.com/milvus-io/milvus/releases/download/v2.6.3/milvus_2.6.3-1_amd64.rpm",
+    "sha256": "4975dddb7815bbe2b94b7574fffac0e84a49bb8a4af7da947488c3c12ce5bb1a",
+    "size": 232142344,
+    "package": "milvus",
+    "version": "2.6.3",
+    "release": "1",
+    "architecture": "x86_64",
+    "signature": "unsigned",
+    "binary_path": "/usr/bin/milvus",
+    "binary_sha256": "f99837706be19782e91fa2f2baac481b1e1bd2b720151d2909186215fca6ac37",
+    "default_config": "/etc/milvus/configs/milvus.yaml",
+    "default_config_sha256": "95a5bc2cc294d863c0772990224158f42c59210503249aabec3108a4083fdc9c",
+    "embedded_dependencies": {
+      "etcd": {
+        "mode": "embedded",
+        "endpoint": "127.0.0.1:12379",
+        "config": "/etc/milvus/configs/embedEtcd.yaml",
+        "upstream_default_endpoint": "127.0.0.1:2379",
+        "endpoint_property": "embedded_etcd_port",
+        "endpoint_default": "12379"
+      },
+      "object_storage": {
+        "type": "local",
+        "path": "/var/lib/milvus/data/"
+      },
+      "message_queue": {
+        "type": "rocksmq",
+        "path": "/var/lib/milvus/rdb_data"
+      },
+      "woodpecker": {
+        "enabled": false
+      },
+      "external_minio": false,
+      "external_pulsar_kafka": false
+    }
+  },
+  "sdk": {
+    "package": "pymilvus",
+    "version": "2.6.3",
+    "wheel_sha256": "c8551491a194ecfb0b22d44aa809ce749bf6969f2fa8d321523833e2d6c1313d",
+    "requires_python": ">=3.9",
+    "pip_version": "24.3.1",
+    "requirements": {
+      "grpcio": "1.80.1",
+      "protobuf": "5.29.6",
+      "orjson": "3.11.5",
+      "pandas": "2.3.2",
+      "numpy": "2.0.2",
+      "python-dotenv": "1.2.1",
+      "python-dateutil": "3.0.0",
+      "pytz": "2026.6",
+      "tzdata": "2026.6",
+      "setuptools": "82.0.1",
+      "six": "1.17.0",
+      "typing-extensions": "4.16.0"
+    }
+  },
+  "topology": "SINGLE_STANDALONE",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

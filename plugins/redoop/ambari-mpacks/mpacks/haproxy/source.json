@@ -1,0 +1,37 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "HAPROXY/1.0",
+  "service": "HAPROXY",
+  "component": "HAPROXY_SERVER",
+  "software": "HAProxy",
+  "software_version": "3.4.9",
+  "software_license": "GPL-2.0 with OpenSSL exception; some header files LGPL-2.1",
+  "repository": "https://github.com/haproxy/haproxy",
+  "tag": "v3.4.9",
+  "source": {
+    "url": "https://www.haproxy.org/download/3.4/src/haproxy-3.4.9.tar.gz",
+    "sha256": "896c55b6029ec2a841617e92a327a335f36a8968e7d51a47eada159673c2f320",
+    "sha512": "40f626ebd1e24ca869612b01adee57b70c4f9d71352607034d2f7c3a634d19d416ed29b51ba3bbb8a93328c1fe8d9ee188d711925e163e1b99f209ac0ff18264"
+  },
+  "build": {
+    "target": "linux-glibc",
+    "flags": ["USE_OPENSSL=1", "USE_PCRE2=1", "USE_ZLIB=1", "USE_SYSTEMD=1"],
+    "disabled": ["QUIC (requires OpenSSL >= 3.5.2 or QUICTLS/AWS-LC; Rocky 8 ships OpenSSL 1.1.1)", "Lua (lua-devel not available in enabled repositories)"],
+    "compiler": "gcc 8.5.0 (Rocky Linux 8)"
+  },
+  "portal": {
+    "wujie_version": "2.1.1",
+    "wujie_license": "MIT"
+  },
+  "topology": "SINGLE_SERVER_EXPANDABLE",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

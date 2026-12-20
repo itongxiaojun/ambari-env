@@ -1,0 +1,9 @@
+{"event": "state_submitted", "http": 202, "request_id": 1034, "state": "INSTALLED"}
+{"context": "", "event": "poll", "label": "STOP", "request_id": 1034, "status": "PENDING"}
+{"context": "", "event": "poll", "label": "STOP", "request_id": 1034, "status": "IN_PROGRESS"}
+{"context": "", "event": "poll", "label": "STOP", "request_id": 1034, "status": "ABORTED"}
+{"command": "STOP", "event": "task", "host": "node1.ambari-cluster.local", "id": 2366, "request_id": 1034, "role": "DUCKDB_SERVER", "status": "ABORTED", "structured_out": null}
+{"command": "STOP", "event": "task", "host": "node2.ambari-cluster.local", "id": 2367, "request_id": 1034, "role": "DUCKDB_SERVER", "status": "ABORTED", "structured_out": null}
+{"command": "STOP", "event": "task", "host": "node3.ambari-cluster.local", "id": 2368, "request_id": 1034, "role": "DUCKDB_SERVER", "status": "ABORTED", "structured_out": null}
+{"command": "STOP", "event": "task", "host": "node4.ambari-cluster.local", "id": 2369, "request_id": 1034, "role": "DUCKDB_SERVER", "status": "ABORTED", "structured_out": null}
+{"event": "stop_result", "status": "ABORTED"}

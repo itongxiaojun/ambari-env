@@ -1,0 +1,49 @@
+Nexus authentication: HTTP 200
+== Existing-asset preflight
+preflight OK
+== Upload plugin metadata and package
+  ambari-env/duckdb/1.0.0.2/duckdb-1.0.0.2.tar.gz -> HTTP 204
+  ambari-env/duckdb/1.0.0.2/duckdb.bundle.tar.gz -> HTTP 204
+  ambari-env/duckdb/1.0.0.2/README.md -> HTTP 204
+  ambari-env/duckdb/1.0.0.2/INSTALL.md -> HTTP 204
+  ambari-env/duckdb/1.0.0.2/LICENSE -> HTTP 204
+  ambari-env/duckdb/1.0.0.2/NOTICE -> HTTP 204
+== Upload DuckDB program artifacts
+  ambari-env/duckdb/2.0.1/duckdb-cli-linux-amd64.tar.gz -> HTTP 204
+  ambari-env/duckdb/2.0.1/duckdb-cli-linux-amd64.tar.gz.sha256 -> HTTP 204
+  ambari-env/duckdb/2.0.1/duckdb-cli-linux-amd64.tar.gz.sha512 -> HTTP 204
+  ambari-env/duckdb/2.0.1/quack.duckdb_extension.gz -> HTTP 204
+  ambari-env/duckdb/2.0.1/quack.duckdb_extension.gz.sha256 -> HTTP 204
+  ambari-env/duckdb/2.0.1/quack.duckdb_extension.gz.sha512 -> HTTP 204
+  ambari-env/duckdb/2.0.1/httpfs.duckdb_extension.gz -> HTTP 204
+  ambari-env/duckdb/2.0.1/httpfs.duckdb_extension.gz.sha256 -> HTTP 204
+  ambari-env/duckdb/2.0.1/httpfs.duckdb_extension.gz.sha512 -> HTTP 204
+  ambari-env/duckdb/2.0.1/README.md -> HTTP 204
+  ambari-env/duckdb/2.0.1/LICENSE -> HTTP 204
+  ambari-env/duckdb/2.0.1/NOTICE -> HTTP 204
+  ambari-env/duckdb/2.0.1/SHA256SUMS -> HTTP 204
+  ambari-env/duckdb/2.0.1/SHA512SUMS -> HTTP 204
+== Anonymous download and SHA-256 verification
+  ambari-env/duckdb/1.0.0.2/duckdb-1.0.0.2.tar.gz: HTTP 200, 38819 bytes, SHA-256 a1bda53f7f47c0a60ba5d6fddc2d541e5a2475a8ae610b4343cc4e4c2791a8e7
+  ambari-env/duckdb/1.0.0.2/duckdb.bundle.tar.gz: HTTP 200, 39200 bytes, SHA-256 abb9ce71ffb283433d8c9c06eacd3e11bc5bdef9097c2707c42da1e36254699b
+  ambari-env/duckdb/1.0.0.2/README.md: HTTP 200, 15479 bytes, SHA-256 0d21721268120a5f8ae947ac4c609bd5215774c69247a2f789c6a874df29199f
+  ambari-env/duckdb/1.0.0.2/INSTALL.md: HTTP 200, 12939 bytes, SHA-256 8da28ae08a51b99cbea413b80161239533463f476ce9012c1acd062882da1a0d
+  ambari-env/duckdb/1.0.0.2/LICENSE: HTTP 200, 42618 bytes, SHA-256 6fcb884c684c264416e1b6557af31c9d4c9ec9ce52f4d5339b88bb2f3055fbbd
+  ambari-env/duckdb/1.0.0.2/NOTICE: HTTP 200, 1402 bytes, SHA-256 4647685aff93b352bf11a380d92f0ece965c7c01d857e76cf75a40134f64ef9f
+  ambari-env/duckdb/2.0.1/duckdb-cli-linux-amd64.tar.gz: HTTP 200, 24797496 bytes, SHA-256 b676268be4d39e4e41a904442c9796c9914e645cc085c7505f048f2c992b5eca
+  ambari-env/duckdb/2.0.1/duckdb-cli-linux-amd64.tar.gz.sha256: HTTP 200, 96 bytes, SHA-256 419e8038ae149a5e1a47f586a552fa4ab635857deab076e29c08c06529dca9e4
+  ambari-env/duckdb/2.0.1/duckdb-cli-linux-amd64.tar.gz.sha512: HTTP 200, 160 bytes, SHA-256 77bb21d8f4d7dbc264f5bfe41fc35567941ff86c665b1b8741691da54a8b48be
+  ambari-env/duckdb/2.0.1/quack.duckdb_extension.gz: HTTP 200, 19252446 bytes, SHA-256 f213adc7c1a810599604f39f1d9a4bdbc70f366dd159883092ef72d223fab9b5
+  ambari-env/duckdb/2.0.1/quack.duckdb_extension.gz.sha256: HTTP 200, 92 bytes, SHA-256 5793e90ffa0d7096b792eadd183186ed96c1d3bcaa3426fe033dfd2cd8fd90ec
+  ambari-env/duckdb/2.0.1/quack.duckdb_extension.gz.sha512: HTTP 200, 156 bytes, SHA-256 2d0b6217e2fc3d3581fddda6e58d3d3f4e4bb40c73b1c09231ad3a830c9a6b8f
+  ambari-env/duckdb/2.0.1/httpfs.duckdb_extension.gz: HTTP 200, 8521226 bytes, SHA-256 c88a9686336b93d2cde3ef574ad7101f1c7be5396a2af8a6eb53c9cad1db2dc2
+  ambari-env/duckdb/2.0.1/httpfs.duckdb_extension.gz.sha256: HTTP 200, 93 bytes, SHA-256 5f2fd790c776d37d26f67d58ee2aea99819031cca47a30661c06c2088e2cb9d9
+  ambari-env/duckdb/2.0.1/httpfs.duckdb_extension.gz.sha512: HTTP 200, 157 bytes, SHA-256 5e98a15b3e86baeff2ce1cff7f280f110135629c5d3f3167842ba0542248d18f
+  ambari-env/duckdb/2.0.1/README.md: HTTP 200, 3270 bytes, SHA-256 d9209d2b0a572b844544ebe3475de44501cb6f0c6ddfa2cce4a0803d1b48c2d7
+  ambari-env/duckdb/2.0.1/LICENSE: HTTP 200, 1085 bytes, SHA-256 f471e34d20872c8402cb3a65062d08cb7c9c56d24e883ec4b8cd9cb8d909c5fb
+  ambari-env/duckdb/2.0.1/NOTICE: HTTP 200, 363 bytes, SHA-256 7a261cd8ddbd143a9c6a30410b9e8efe72c955abeeb71b41b02c6d1599ca511f
+  ambari-env/duckdb/2.0.1/SHA256SUMS: HTTP 200, 504 bytes, SHA-256 b21147e425cd28f4def702b22ea3c0bdc562ab0a027f4a85bfed8e1bc03acd4e
+  ambari-env/duckdb/2.0.1/SHA512SUMS: HTTP 200, 473 bytes, SHA-256 680fd594e9b9ea02b2fd28bbc849823b80b9bb10692d0eaa2f2a1e5203812ee3
+== Done
+Plugin:  http://192.168.100.103:8081/repository/raw/ambari-env/duckdb/1.0.0.2/
+Program: http://192.168.100.103:8081/repository/raw/ambari-env/duckdb/2.0.1/

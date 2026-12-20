@@ -1,0 +1,8 @@
+login 200
+connections 35
+ids ['ambari-dbx-tidb', 'ambari-dbx-doris', 'ambari-dbx-hive', 'ambari-dbx-victoriametrics', 'ambari-dbx-etcd', 'ambari-dbx-zookeeper', 'ambari-dbx-elasticsearch', 'ambari-dbx-nebula', 'ambari-dbx-milvus', 'ambari-dbx-hbase', 'ambari-dbx-kafka', 'ambari-dbx-oracle', 'ambari-dbx-clickhouse', 'ambari-dbx-cloudberry', 'ambari-dbx-oceanbase', 'dbx-crud-test-cloudberry', 'dbx-crud-test-clickhouse', 'dbx-crud-test-doris', 'dbx-crud-test-hive', 'dbx-crud-test-oceanbase', 'dbx-crud-test-oracle', 'dbx-crud-test-tidb', 'dbx-crud-test-etcd', 'dbx-crud-test-zookeeper', 'dbx-crud-test-elasticsearch', 'dbx-crud-test-kafka', 'dbx-crud-test-nebula', 'dbx-crud-test-milvus', 'dbx-crud-test-victoriametrics', 'ambari-dbx-trino', 'ambari-dbx-presto', 'ambari-dbx-duckdb-node1', 'ambari-dbx-duckdb-node2', 'ambari-dbx-duckdb-node3', 'ambari-dbx-duckdb-node4']
+duckdb_entries [('ambari-dbx-duckdb-node1', 'Ambari - DuckDB node1', 'jdbc'), ('ambari-dbx-duckdb-node2', 'Ambari - DuckDB node2', 'jdbc'), ('ambari-dbx-duckdb-node3', 'Ambari - DuckDB node3', 'jdbc'), ('ambari-dbx-duckdb-node4', 'Ambari - DuckDB node4', 'jdbc')]
+ambari-dbx-presto databases 200 [{"name":"iceberg_hms"},{"name":"system"},{"name":"tpch"}]
+ambari-dbx-presto query 200 {"columns": ["n"], "rows": [[25]]}
+ambari-dbx-trino databases 200 [{"name":"iceberg"},{"name":"iceberg_hms"},{"name":"system"},{"name":"tpch"}]
+ambari-dbx-trino query 200 {"columns": ["n"], "rows": [["25"]]}

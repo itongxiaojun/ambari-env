@@ -1,0 +1,25 @@
+Apache Ambari
+Copyright 2011-2013 The Apache Software Foundation
+
+This product includes software developed at The Apache Software
+Foundation (http://www.apache.org/).
+
+Resource management library derived from Kokki, which is under following copyright:
+ 
+Copyright (c) 2009 Samuel Stauffer <samuel@descolada.com>
+All rights reserved.
+
+Jinja2 and MarkupSafe, used by the resource management library:
+
+Copyright 2007 Pallets
+Copyright 2010 Pallets
+
+This management pack installs, but does not bundle, the following software:
+- Rancher v2.16.0, licensed under the Apache License 2.0.
+- The Rancher Helm chart 2.16.0, distributed by SUSE/Rancher.
+- Traefik v3.8.2 and the Traefik Helm chart 43.3.0, licensed under the MIT License.
+- Helm 3.22.1, licensed under the Apache License 2.0.
+
+Rancher, Traefik and Helm are downloaded at install time from their
+official HTTPS release locations and verified against the pinned digests in
+source.json. Their licenses and notices remain with their upstream projects.

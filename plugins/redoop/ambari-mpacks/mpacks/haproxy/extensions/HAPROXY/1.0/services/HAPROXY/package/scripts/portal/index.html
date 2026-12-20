@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambari Service Portal</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script>if (window.parent !== window) { window.stop(); }</script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="portal-title">Ambari Service Portal</h1>
+    <input id="search" type="search" placeholder="Search services" aria-label="Search services">
+    <button id="refresh" type="button" class="button">Refresh</button>
+  </header>
+  <main class="layout">
+    <aside id="catalog" class="sidebar" aria-label="Services"></aside>
+    <section class="content">
+      <div class="content-head">
+        <div>
+          <div id="link-title" class="title">Select a service</div>
+          <div id="link-url" class="subtle"></div>
+        </div>
+        <div id="link-actions" class="actions"></div>
+      </div>
+      <div id="embed" class="embed" aria-live="polite"></div>
+      <div id="status" class="status" role="status"></div>
+    </section>
+  </main>
+  <script src="/vendor/wujie.iife.js"></script>
+  <script src="/portal.js"></script>
+</body>
+</html>

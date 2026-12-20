@@ -1,0 +1,26 @@
+Apache Ambari
+Copyright 2011-2013 The Apache Software Foundation
+
+This product includes software developed at The Apache Software
+Foundation (http://www.apache.org/).
+
+Resource management library derived from Kokki, which is under following copyright:
+
+Copyright (c) 2009 Samuel Stauffer <samuel@descolada.com>
+All rights reserved.
+
+Jinja2 and MarkupSafe, used by the resource management library:
+
+Copyright 2007 Pallets
+Copyright 2010 Pallets
+
+Apache Seata (Incubating)
+Copyright 2023-2025 The Apache Software Foundation
+
+This management pack installs the official Apache Seata (Incubating) 2.5.0
+binary distribution and the official org.apache.seata:seata-all:2.5.0 client
+artifact at runtime. Those distributions retain their own LICENSE and NOTICE
+files, including the Apache Seata incubation attribution and the third-party
+notices shipped in the 2.5.0 archive. Apache Seata is an effort undergoing
+incubation at the Apache Software Foundation, sponsored by the Apache
+Incubator.

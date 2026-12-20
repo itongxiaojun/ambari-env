@@ -1,0 +1,336 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit the generated krb5.conf, kdc.conf and kadm5.acl, and the KDC basic settings.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 4,
+              "sections": [
+                {
+                  "name": "krb5-env",
+                  "display-name": "krb5-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "krb5-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "kdc-conf",
+                  "display-name": "kdc-conf",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "kdc-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "kdc-ldap-conf",
+                  "display-name": "kdc-ldap-conf",
+                  "row-index": 2,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "kdc-ldap-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "kadm5-acl",
+                  "display-name": "kadm5-acl",
+                  "row-index": 3,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "kadm5-acl-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "krb5-config",
+                  "display-name": "krb5-config",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "krb5-config-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "krb5-env/content",
+          "subsection-name": "krb5-env-fields"
+        },
+        {
+          "config": "kdc-conf/content",
+          "subsection-name": "kdc-conf-fields"
+        },
+        {
+          "config": "kdc-ldap-conf/content",
+          "subsection-name": "kdc-ldap-conf-fields"
+        },
+        {
+          "config": "kadm5-acl/content",
+          "subsection-name": "kadm5-acl-fields"
+        },
+        {
+          "config": "krb5-config/kdc.realm",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.domain",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.backend",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/ldap_kerberos_container_dn",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/ldap_kdc_dn",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/ldap_kadmind_dn",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.ldap_servers",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.ldap_admin_dn",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.ldap_admin_password",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.ldap_kdc_password",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.ldap_kadmind_password",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.admin",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.adminpassword",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.port",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.kadmin_port",
+          "subsection-name": "krb5-config-fields"
+        },
+        {
+          "config": "krb5-config/kdc.kpasswd_port",
+          "subsection-name": "krb5-config-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "krb5-env/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "kdc-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "kdc-ldap-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "kadm5-acl/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.realm",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.domain",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.backend",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/ldap_kerberos_container_dn",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/ldap_kdc_dn",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/ldap_kadmind_dn",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.ldap_servers",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.ldap_admin_dn",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.ldap_admin_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.ldap_kdc_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.ldap_kadmind_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.admin",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.adminpassword",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.kadmin_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "krb5-config/kdc.kpasswd_port",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

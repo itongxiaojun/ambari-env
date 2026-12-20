@@ -1,0 +1,166 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "packs": {
+    "airflow": {
+      "path": "mpacks/airflow",
+      "version": "1.0.1.0"
+    },
+    "celeborn": {
+      "path": "mpacks/celeborn",
+      "version": "1.0.1.0"
+    },
+    "clickhouse": {
+      "path": "mpacks/clickhouse",
+      "version": "1.1.0.2"
+    },
+    "cloudberry": {
+      "path": "mpacks/cloudberry",
+      "version": "1.0.0.3"
+    },
+    "cloudeon": {
+      "path": "mpacks/cloudeon",
+      "version": "1.0.0.2"
+    },
+    "dbxio": {
+      "path": "mpacks/dbxio",
+      "version": "1.0.0.0"
+    },
+    "dolphinscheduler": {
+      "path": "mpacks/dolphinscheduler",
+      "version": "1.0.1.0"
+    },
+    "doris": {
+      "path": "mpacks/doris",
+      "version": "1.0.2.1"
+    },
+    "duckdb": {
+      "path": "mpacks/duckdb",
+      "version": "1.0.0.2"
+    },
+    "elasticsearch": {
+      "path": "mpacks/elasticsearch",
+      "version": "1.1.0.1"
+    },
+    "etcd": {
+      "path": "mpacks/etcd",
+      "version": "1.0.0.2"
+    },
+    "generic-base": {
+      "path": "mpacks/generic-base",
+      "version": "1.0.0.3"
+    },
+    "gravitino": {
+      "path": "mpacks/gravitino",
+      "version": "1.0.0.5"
+    },
+    "haiplatform": {
+      "path": "mpacks/haiplatform",
+      "version": "1.0.0.4"
+    },
+    "haproxy": {
+      "path": "mpacks/haproxy",
+      "version": "1.0.0.10"
+    },
+    "juicefs": {
+      "path": "mpacks/juicefs",
+      "version": "1.0.0.5"
+    },
+    "jumpserver": {
+      "path": "mpacks/jumpserver",
+      "version": "1.1.0.3"
+    },
+    "k8s": {
+      "path": "mpacks/k8s",
+      "version": "1.0.0.25"
+    },
+    "kerberos": {
+      "path": "mpacks/kerberos",
+      "version": "1.0.1.0"
+    },
+    "kyuubi": {
+      "path": "mpacks/kyuubi",
+      "version": "1.0.1.0"
+    },
+    "maxkey": {
+      "path": "mpacks/maxkey",
+      "version": "1.1.0.2"
+    },
+    "milvus": {
+      "path": "mpacks/milvus",
+      "version": "1.0.0.5"
+    },
+    "minio": {
+      "path": "mpacks/minio",
+      "version": "1.1.0.2"
+    },
+    "nebula": {
+      "path": "mpacks/nebula",
+      "version": "1.0.0.2"
+    },
+    "nginx": {
+      "path": "mpacks/nginx",
+      "version": "1.0.1.1"
+    },
+    "oceanbase": {
+      "path": "mpacks/oceanbase",
+      "version": "1.0.0.2"
+    },
+    "onlyoffice": {
+      "path": "mpacks/onlyoffice",
+      "version": "1.0.0.4"
+    },
+    "openbao": {
+      "path": "mpacks/openbao",
+      "version": "1.0.0.1"
+    },
+    "openldap": {
+      "path": "mpacks/openldap",
+      "version": "1.0.0.1"
+    },
+    "oracle": {
+      "path": "mpacks/oracle",
+      "version": "1.0.0.3"
+    },
+    "postgresql": {
+      "path": "mpacks/postgresql",
+      "version": "1.0.1.1"
+    },
+    "presto": {
+      "path": "mpacks/presto",
+      "version": "1.0.0.3"
+    },
+    "rancher": {
+      "path": "mpacks/rancher",
+      "version": "1.1.0.0"
+    },
+    "rustfs": {
+      "path": "mpacks/rustfs",
+      "version": "1.2.0.3"
+    },
+    "seata": {
+      "path": "mpacks/seata",
+      "version": "1.0.0.2"
+    },
+    "seatunnel": {
+      "path": "mpacks/seatunnel",
+      "version": "1.0.0.1"
+    },
+    "skywalking": {
+      "path": "mpacks/skywalking",
+      "version": "1.1.0.1"
+    },
+    "streampark": {
+      "path": "mpacks/streampark",
+      "version": "1.1.0.1"
+    },
+    "tidb": {
+      "path": "mpacks/tidb",
+      "version": "1.0.0.4"
+    },
+    "trino": {
+      "path": "mpacks/trino",
+      "version": "1.0.2.2"
+    }
+  }
+}

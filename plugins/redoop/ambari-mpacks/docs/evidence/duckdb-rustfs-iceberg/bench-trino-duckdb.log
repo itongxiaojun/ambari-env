@@ -1,0 +1,10 @@
+TRINO count warm 2 runs 7 median_wall_ms 134.8 median_elapsed_ms 125 median_exec_wall_ms 4
+TRINO aggregate warm 2 runs 7 median_wall_ms 289.0 median_elapsed_ms 278 median_exec_wall_ms 161
+TRINO group_by warm 2 runs 7 median_wall_ms 237.1 median_elapsed_ms 227 median_exec_wall_ms 111
+DUCKDB count warm 2 runs 7 median_s 0.045 median_ms 45.0
+DUCKDB aggregate warm 2 runs 7 median_s 0.056 median_ms 56.0
+DUCKDB group_by warm 2 runs 7 median_s 0.052 median_ms 52.0
+SUMMARY
+RESULT count duckdb_ms 45.0 trino_client_wall_ms 134.8 trino_elapsed_ms 125
+RESULT aggregate duckdb_ms 56.0 trino_client_wall_ms 289.0 trino_elapsed_ms 278
+RESULT group_by duckdb_ms 52.0 trino_client_wall_ms 237.1 trino_elapsed_ms 227

@@ -1,0 +1,74 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Configure the Ambari-managed CloudEon server and its database connection.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "cloudeon-env",
+                  "display-name": "cloudeon-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "cloudeon-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "cloudeon-env/server_host", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/server_port", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/data_directory", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/db_mode", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/mysql_host", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/mysql_port", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/mysql_database", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/mysql_user", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/mysql_password", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/jvm_min_mb", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/jvm_max_mb", "subsection-name": "cloudeon-env-fields"},
+        {"config": "cloudeon-env/source_url", "subsection-name": "cloudeon-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "cloudeon-env/server_host", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/server_port", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/data_directory", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/db_mode", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/mysql_host", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/mysql_port", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/mysql_database", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/mysql_user", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/mysql_password", "widget": {"type": "password"}},
+      {"config": "cloudeon-env/jvm_min_mb", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/jvm_max_mb", "widget": {"type": "text-field"}},
+      {"config": "cloudeon-env/source_url", "widget": {"type": "text-field"}}
+    ]
+  }
+}

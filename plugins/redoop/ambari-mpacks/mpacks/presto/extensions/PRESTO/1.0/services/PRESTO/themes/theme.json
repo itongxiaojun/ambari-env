@@ -1,0 +1,131 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit complete native Presto configuration files; Basic Settings retains managed topology and runtime settings.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 5,
+              "sections": [
+                {
+                  "name": "presto-catalogs",
+                  "display-name": "presto-catalogs",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [{"name": "presto-catalogs-fields", "row-index": 0, "column-index": 0, "row-span": 1, "column-span": 1}]
+                },
+                {
+                  "name": "presto-config",
+                  "display-name": "presto-config",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [{"name": "presto-config-fields", "row-index": 0, "column-index": 0, "row-span": 1, "column-span": 1}]
+                },
+                {
+                  "name": "presto-jvm",
+                  "display-name": "presto-jvm",
+                  "row-index": 2,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [{"name": "presto-jvm-fields", "row-index": 0, "column-index": 0, "row-span": 1, "column-span": 1}]
+                },
+                {
+                  "name": "presto-log",
+                  "display-name": "presto-log",
+                  "row-index": 3,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [{"name": "presto-log-fields", "row-index": 0, "column-index": 0, "row-span": 1, "column-span": 1}]
+                },
+                {
+                  "name": "presto-node",
+                  "display-name": "presto-node",
+                  "row-index": 4,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [{"name": "presto-node-fields", "row-index": 0, "column-index": 0, "row-span": 1, "column-span": 1}]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "presto-env",
+                  "display-name": "presto-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [{"name": "presto-env-fields", "row-index": 0, "column-index": 0, "row-span": 1, "column-span": 1}]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "presto-catalogs/content", "subsection-name": "presto-catalogs-fields"},
+        {"config": "presto-config/content", "subsection-name": "presto-config-fields"},
+        {"config": "presto-jvm/content", "subsection-name": "presto-jvm-fields"},
+        {"config": "presto-log/content", "subsection-name": "presto-log-fields"},
+        {"config": "presto-node/content", "subsection-name": "presto-node-fields"},
+        {"config": "presto-env/coordinator_host", "subsection-name": "presto-env-fields"},
+        {"config": "presto-env/worker_hosts", "subsection-name": "presto-env-fields"},
+        {"config": "presto-env/http_port", "subsection-name": "presto-env-fields"},
+        {"config": "presto-env/java_home", "subsection-name": "presto-env-fields"},
+        {"config": "presto-env/heap_size", "subsection-name": "presto-env-fields"},
+        {"config": "presto-env/node_environment", "subsection-name": "presto-env-fields"},
+        {"config": "presto-env/binary_url", "subsection-name": "presto-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "presto-catalogs/content", "widget": {"type": "text-area"}},
+      {"config": "presto-config/content", "widget": {"type": "text-area"}},
+      {"config": "presto-jvm/content", "widget": {"type": "text-area"}},
+      {"config": "presto-log/content", "widget": {"type": "text-area"}},
+      {"config": "presto-node/content", "widget": {"type": "text-area"}},
+      {"config": "presto-env/coordinator_host", "widget": {"type": "text-field"}},
+      {"config": "presto-env/worker_hosts", "widget": {"type": "text-field"}},
+      {"config": "presto-env/http_port", "widget": {"type": "text-field"}},
+      {"config": "presto-env/java_home", "widget": {"type": "text-field"}},
+      {"config": "presto-env/heap_size", "widget": {"type": "text-field"}},
+      {"config": "presto-env/node_environment", "widget": {"type": "text-field"}},
+      {"config": "presto-env/binary_url", "widget": {"type": "text-field"}}
+    ]
+  }
+}

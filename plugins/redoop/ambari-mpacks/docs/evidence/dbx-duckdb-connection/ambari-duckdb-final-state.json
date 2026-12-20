@@ -1,0 +1,15 @@
+{
+  "component": "DUCKDB_SERVER",
+  "component_state": "STARTED",
+  "hosts": [
+    "node1.ambari-cluster.local",
+    "node2.ambari-cluster.local",
+    "node3.ambari-cluster.local",
+    "node4.ambari-cluster.local"
+  ],
+  "service": "DUCKDB",
+  "service_desired_state": null,
+  "service_state": "STARTED",
+  "started_count": 4,
+  "total_count": 4
+}

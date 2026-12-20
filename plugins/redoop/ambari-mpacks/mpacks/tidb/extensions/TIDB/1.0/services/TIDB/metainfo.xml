@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>TIDB</name>
+      <displayName>TiDB</displayName>
+      <version>8.5.0</version>
+      <comment>Pinned TiDB, TiKV and PD 8.5.0 Linux amd64 release managed as an independent REDOOP 9.2.0 extension. PD is required. The first version supports a single PD/TiKV/TiDB instance and implements odd PD member counts up to five; only the single-instance topology is validated. Internal traffic is plaintext HTTP/gRPC and the TiDB root password is initialized from the Ambari PASSWORD property. Service checks verify the full assigned topology, PD membership/leader/version, TiKV store state, TiDB version and an operation-owned SQL write/read/cleanup.</comment>
+      <components>
+        <component>
+          <name>TIDB_PD</name>
+          <displayName>TiDB PD</displayName>
+          <category>MASTER</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/pd.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/pd.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+        <component>
+          <name>TIKV</name>
+          <displayName>TiKV</displayName>
+          <category>MASTER</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/tikv.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/tikv.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+        <component>
+          <name>TIDB</name>
+          <displayName>TiDB SQL Server</displayName>
+          <category>MASTER</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/server.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+      </components>
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>redhat8</osFamily>
+          <packages>
+            <package><name>python3-dbus</name></package>
+            <package><name>python3-gobject-base</name></package>
+            <package><name>ca-certificates</name></package>
+            <package><name>util-linux</name></package>
+            <package><name>mariadb</name></package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+      <commandScript>
+        <script>scripts/service_check.py</script>
+        <scriptType>PYTHON</scriptType>
+        <timeout>900</timeout>
+      </commandScript>
+      <configuration-dependencies>
+        <config-type>tidb-env</config-type>
+        <config-type>tidb-pd-conf</config-type>
+        <config-type>tidb-tikv-conf</config-type>
+        <config-type>tidb-tidb-conf</config-type>
+      </configuration-dependencies>
+      <restartRequiredAfterChange>true</restartRequiredAfterChange>
+      <quickLinksConfigurations>
+        <quickLinksConfiguration>
+          <fileName>quicklinks.json</fileName>
+          <default>true</default>
+        </quickLinksConfiguration>
+      </quickLinksConfigurations>
+      <themes>
+        <theme><fileName>theme.json</fileName><default>true</default></theme>
+      </themes>
+    </service>
+  </services>
+</metainfo>

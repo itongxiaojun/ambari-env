@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>rustfs.env</display-name>
+    <value># Native RustFS 1.0.7 environment. Save a version and restart to apply.
+RUSTFS_REGION='us-east-1'
+RUSTFS_CHECK_UPDATE='false'
+RUSTFS_BUFFER_PROFILE='GeneralPurpose'
+</value>
+    <description>Complete environment configuration for the pinned RustFS 1.0.7 server. Volumes, listener addresses, console switch, health endpoint and root credentials are managed by Basic Settings and are rejected here. The update check is disabled by default for managed and offline hosts.</description>
+    <value-attributes>
+      <type>content</type>
+      <empty-value-valid>true</empty-value-valid>
+      <property-file-name>rustfs.env</property-file-name>
+      <property-file-type>environment</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

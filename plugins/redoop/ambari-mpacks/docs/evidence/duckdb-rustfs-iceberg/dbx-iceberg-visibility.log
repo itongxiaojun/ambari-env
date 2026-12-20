@@ -1,0 +1,16 @@
+login 200
+connections 200 35
+CONN {"id": "ambari-dbx-trino", "name": "Ambari - Trino", "db_type": "trino", "visible_databases": null, "read_only": true, "is_production": true, "visible_schemas": null}
+CONN {"id": "ambari-dbx-presto", "name": "Ambari - Presto", "db_type": "prestosql", "visible_databases": null, "read_only": true, "is_production": true, "visible_schemas": null}
+CONN {"id": "ambari-dbx-duckdb-node1", "name": "Ambari - DuckDB node1", "db_type": "jdbc", "visible_databases": ["duckdb"], "read_only": true, "is_production": true, "visible_schemas": null}
+CONN {"id": "ambari-dbx-duckdb-node2", "name": "Ambari - DuckDB node2", "db_type": "jdbc", "visible_databases": ["duckdb"], "read_only": true, "is_production": true, "visible_schemas": null}
+CONN {"id": "ambari-dbx-duckdb-node3", "name": "Ambari - DuckDB node3", "db_type": "jdbc", "visible_databases": ["duckdb"], "read_only": true, "is_production": true, "visible_schemas": null}
+CONN {"id": "ambari-dbx-duckdb-node4", "name": "Ambari - DuckDB node4", "db_type": "jdbc", "visible_databases": ["duckdb"], "read_only": true, "is_production": true, "visible_schemas": null}
+DATABASES ambari-dbx-trino 200 ['iceberg', 'iceberg_hms', 'system', 'tpch']
+SCHEMAS ambari-dbx-trino iceberg 200 ['information_schema', 'lakehouse', 'system']
+TABLES ambari-dbx-trino iceberg.lakehouse 200 [('duckdb_10k', None), ('trino_10k', None)]
+QUERY ambari-dbx-trino 200 {"columns": ["rows"], "column_types": ["bigint"], "column_sortables": [], "rows": [["10000"]], "affected_rows": 0, "execution_time_ms": 205, "query_timings_ms": {"agent_total": 203.907992, "core_lock": 0.0018750000000000001, "fetch": 58.338771, "jdbc_execute": 144.179733, "metadata": 0.042783, "pool_acquire": 0.251834, "pool_release": 0.551632, "schema": 0.044726, "session_prepare": 0.020042, "statement_prepare": 0.08941}, "truncated": false, "session_id": null, "has_more": false}
+DATABASES ambari-dbx-duckdb-node1 200 ['duckdb', 'system', 'temp']
+DATABASES ambari-dbx-duckdb-node2 200 ['duckdb', 'system', 'temp']
+DATABASES ambari-dbx-duckdb-node3 200 ['duckdb', 'system', 'temp']
+DATABASES ambari-dbx-duckdb-node4 200 ['duckdb', 'system', 'temp']

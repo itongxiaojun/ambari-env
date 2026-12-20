@@ -1,0 +1,7 @@
+Apache Ambari NebulaGraph REDOOP 9.2.0 Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, NebulaGraph 3.8.0 and
+nebula-console 3.8.0 (both Apache-2.0) from their respective upstream HTTPS
+sources. The downloaded archives and binaries retain their own LICENSE and
+NOTICE files.

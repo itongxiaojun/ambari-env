@@ -1,0 +1,17 @@
+apache-cloudberry-pxf-incubating-2.2.0-1.el8.x86_64
+lrwxrwxrwx 1 root root 31 Nov  6 04:57 /usr/local/cloudberry-pxf -> /usr/local/cloudberry-pxf-2.2.0
+[0;31mERROR: Cannot run as root user[0m
+-rw------- 1 gpadmin gpadmin 771 Dec 18 12:05 /home/gpadmin/pxf-base/servers/rustfs/s3-site.xml
+node1 PXF status: [0;32mPXF is listening on port 5888[0m
+node2 PXF status: [0;32mPXF is listening on port 5888[0m
+node3 PXF status: [0;32mPXF is listening on port 5888[0m
+node4 PXF status: [0;32mPXF is listening on port 5888[0m
+LISTEN 0      100    [::ffff:127.0.0.1]:5888             *:*          
+# export LD_LIBRARY_PATH=
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-17.0.21.1.2-2.1.el8_10.x86_64
+# export LD_LIBRARY_PATH=
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-17.0.21.1.2-2.1.el8_10.x86_64
+# export LD_LIBRARY_PATH=
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-17.0.21.1.2-2.1.el8_10.x86_64
+# export LD_LIBRARY_PATH=
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-17.0.21.1.2-2.1.el8_10.x86_64

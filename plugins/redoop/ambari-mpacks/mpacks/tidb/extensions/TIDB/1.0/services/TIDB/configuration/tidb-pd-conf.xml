@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>pd.toml</display-name>
+    <value># Complete PD 8.5.0 configuration for this member.
+# Ambari renders the placeholders below per host and owns the member
+# identity, data directory, listeners, advertise URLs, initial cluster,
+# token, bootstrap state and log file. Other PD 8.5.0 settings remain
+# editable. Save a version and restart the service to apply.
+name = "{{member_name}}"
+data-dir = "{{data_dir}}"
+client-urls = "{{pd_client_urls}}"
+peer-urls = "{{pd_peer_urls}}"
+advertise-client-urls = "{{advertise_client_urls}}"
+advertise-peer-urls = "{{advertise_peer_urls}}"
+initial-cluster = "{{initial_cluster}}"
+initial-cluster-state = "{{initial_cluster_state}}"
+initial-cluster-token = "{{initial_cluster_token}}"
+
+[log]
+level = "info"
+[log.file]
+filename = "{{log_file}}"
+</value>
+    <description>Complete native PD 8.5.0 TOML configuration. Keep the documented placeholders and the managed identity, listener, initial-cluster, token, bootstrap-state, data-directory and log-file settings. Unknown placeholders, empty content, invalid TOML, duplicate keys and config-check failures are rejected before the current file is replaced. TLS, cross-region DR and TiUP orchestration are not validated by this package version.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>pd.toml</property-file-name>
+      <property-file-type>toml</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

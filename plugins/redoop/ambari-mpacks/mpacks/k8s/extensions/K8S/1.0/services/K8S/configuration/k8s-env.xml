@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>control_plane_endpoint</name>
+    <value></value>
+    <description>Hostname or IPv4 address used by kubeadm as the control-plane endpoint. Leave empty to use the assigned KUBE_MASTER host. Do not include a scheme or port. This setting is immutable after initialization.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>pod_network_cidr</name>
+    <value>10.245.0.0/16</value>
+    <description>IPv4 Pod CIDR passed to kubeadm and substituted into the default Flannel manifest. It must not overlap the service CIDR or any node interface network. This setting is immutable after initialization.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>service_network_cidr</name>
+    <value>10.254.0.0/16</value>
+    <description>IPv4 Service CIDR passed to kubeadm. It must not overlap the Pod CIDR or any node interface network. This setting is immutable after initialization.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>etcd_client_port</name>
+    <value>12379</value>
+    <description>TCP port for the kubeadm-managed local etcd client endpoint. The default 12379 avoids the separate ETCD Ambari service on 2379. This setting is immutable after initialization.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>etcd_peer_port</name>
+    <value>12380</value>
+    <description>TCP port for the kubeadm-managed local etcd peer endpoint. The default 12380 avoids the separate ETCD Ambari service on 2380. This setting is immutable after initialization.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cluster_dns_domain</name>
+    <value>cluster.local</value>
+    <description>Kubernetes cluster DNS domain. This setting is immutable after initialization.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>image_repository</name>
+    <value></value>
+    <description>Optional registry repository prefix for Kubernetes control-plane, kube-proxy, etcd and pause images. Leave empty for registry.k8s.io. Do not include a scheme, tag or credentials. This setting is immutable after initialization.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>containerd_snapshotter</name>
+    <value>auto</value>
+    <description>containerd CRI snapshotter: auto (probe whether an overlayfs mount works, otherwise use native), overlayfs, or native. Use native on node containers whose root is overlayfs and cannot mount a nested overlayfs.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>bootstrap_token</name>
+    <value></value>
+    <description>Persistent cluster join token in kubeadm form abcdef.0123456789abcdef. The K8S service advisor generates it when the service is added; KUBE_MASTER registers the same token in the cluster with TTL 0 so workers can be added at any time. Keep this value across worker joins; it is never cleared by the service. Rotate it deliberately by setting a new token and restarting KUBE_MASTER.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>bootstrap_ca_cert_hash</name>
+    <value></value>
+    <description>Optional CA public-key pin for kubeadm join in the form sha256:&lt;64 lowercase hex&gt;. When empty, KUBE_NODE uses kubeadm token discovery and validates the cluster CA through the bootstrap-token-signed JWS in the public cluster-info ConfigMap. Set it to add public-key pinning; it stays valid for the cluster lifetime.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>headlamp_node_port</name>
+    <value>30080</value>
+    <description>NodePort for the Headlamp Web UI Service. It must be in the Kubernetes NodePort range 30000-32767. The lab host may expose this through a separate host-level TCP forward; that forward is not managed by this service.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>headlamp_auto_login</name>
+    <value>true</value>
+    <description>When false, Headlamp uses standard ServiceAccount token login. When true, the container gets -unsafe-use-service-account-token, so anyone who can reach the URL gets the Headlamp pod ServiceAccount permissions (cluster-admin in this pack). Only enable on a trusted network or behind an authenticating proxy. The default is true; set false to require a token login.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>headlamp_external_host</name>
+    <value>192.168.100.103</value>
+    <description>Host name or IP used by the Ambari Quick Links entry for Headlamp. In the lab this is the Docker host that forwards the Headlamp NodePort. Change it when the external address changes.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>headlamp_external_port</name>
+    <value>28090</value>
+    <description>External TCP port used by the Ambari Quick Links entry for Headlamp. The lab host forwards this port to the Headlamp NodePort.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

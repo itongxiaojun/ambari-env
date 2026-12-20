@@ -1,0 +1,8 @@
+Apache Ambari Milvus Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, the Milvus 2.6.3
+official amd64 RPM (Apache-2.0) from its upstream GitHub release. It also
+installs the pymilvus 2.6.3 Python SDK (Apache-2.0) and its pinned
+dependencies from PyPI at install time. The downloaded RPM and Python
+distributions retain their own licenses and notices.

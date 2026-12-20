@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Derived from the assigned ONLYOFFICE_DOCUMENTSERVER host; leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>scheme</name>
+    <value>http</value>
+    <description>Scheme used by the service check for the ONLYOFFICE endpoint: http or https. For https the host certificate must validate against the operating system trust store; certificate validation is never disabled.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>port</name>
+    <value>80</value>
+    <description>Port of the ONLYOFFICE Nginx virtual host used by the service check. This pack does not edit existing Nginx configuration; the operator owns the native Nginx vhost.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jwt_secret</name>
+    <value></value>
+    <description>Mandatory JWT signing secret. Must be at least 32 characters and must not be a documented example or vendor default. The value is injected into local.json from this protected Ambari PASSWORD property.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_host</name>
+    <value>localhost</value>
+    <description>PostgreSQL host used by DocumentServer. The DB server, database and role are external prerequisites.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_port</name>
+    <value>5432</value>
+    <description>PostgreSQL port.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_name</name>
+    <value>onlyoffice</value>
+    <description>PostgreSQL database name. The pack never creates, drops or resets the database.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_user</name>
+    <value>onlyoffice</value>
+    <description>PostgreSQL role used by DocumentServer.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_password</name>
+    <value></value>
+    <description>Mandatory PostgreSQL password for db_user, at least 12 characters. Stored only in protected runtime configuration.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rabbitmq_host</name>
+    <value>localhost</value>
+    <description>RabbitMQ host used by DocumentServer. The broker, vhost and user are external prerequisites.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rabbitmq_port</name>
+    <value>5672</value>
+    <description>RabbitMQ AMQP port.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rabbitmq_vhost</name>
+    <value>/</value>
+    <description>RabbitMQ virtual host. The default vhost is encoded as %2F in the AMQP URL.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rabbitmq_user</name>
+    <value>onlyoffice</value>
+    <description>RabbitMQ user used by DocumentServer.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rabbitmq_password</name>
+    <value></value>
+    <description>Mandatory RabbitMQ password, at least 12 characters. Stored only in protected runtime configuration.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>redis_host</name>
+    <value>localhost</value>
+    <description>Redis host used by DocumentServer. Redis authentication must be enabled for the selected password.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>redis_port</name>
+    <value>6379</value>
+    <description>Redis port.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>redis_password</name>
+    <value></value>
+    <description>Mandatory Redis password, at least 12 characters. The pack does not reconfigure Redis; the operator must provision this credential.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned ONLYOFFICE 9.0.2 x86_64 RPM. Its SHA-256 must still match the pinned digest.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

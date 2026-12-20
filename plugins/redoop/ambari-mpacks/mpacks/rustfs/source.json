@@ -1,0 +1,36 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "RUSTFS/1.0",
+  "service": "RUSTFS",
+  "component": "RUSTFS_SERVER",
+  "software": "RustFS",
+  "software_version": "1.0.7",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/rustfs/rustfs",
+  "tag": "1.0.7",
+  "source_commit": "03c8a1733d57a6ffc3095f63f765d396f5d04a3a",
+  "source": {
+    "url": "https://github.com/rustfs/rustfs/releases/download/1.0.7/rustfs-linux-x86_64-musl-v1.0.7.zip",
+    "sha256": "c90a40ba8cdc1468c71029a4d65fdd13449720183d3a8e00bc61ab09fcd448a5"
+  },
+  "binary": {
+    "path": "rustfs",
+    "sha256": "8943cca5bea1735dc924b52b3cdb5f4f62499dba092f0b74f43e80f5c395fba3",
+    "size": 302866080,
+    "architecture": "x86_64",
+    "libc": "musl",
+    "version_output": "rustfs 1.0.7",
+    "build_target": "x86_64-unknown-linux-musl"
+  },
+  "topology": "SINGLE_OR_MULTI_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "ACCEPTED_WITH_LIMITATIONS"
+}

@@ -1,0 +1,36 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information regarding\ncopyright ownership. The ASF licenses this file to You under the\nApache License, Version 2.0 (the \"License\"); you may not use this\nfile except in compliance with the License. You may obtain a copy\nof the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "OCEANBASE/1.0",
+  "service": "OCEANBASE",
+  "component": "OCEANBASE_SERVER",
+  "software": "OceanBase Database Community Edition",
+  "software_version": "4.4.2.3",
+  "software_license": "Mulan Public License v2 (MulanPubL-2.0)",
+  "repository": "https://github.com/oceanbase/oceanbase",
+  "tag": "v4.4.2_CE_BP3",
+  "source": {
+    "url": "https://mirrors.oceanbase.com/community/stable/el/8/x86_64/oceanbase-ce-4.4.2.3-103000052026090811.el8.x86_64.rpm",
+    "mirror_url": "http://192.168.100.103:8081/repository/raw/ambari-env/oceanbase/1.0.0.2/oceanbase-ce-4.4.2.3-103000052026090811.el8.x86_64.rpm",
+    "sha256": "bbdb9d3887fee13a8d93da8b6c588babebfa5c9a44a814e3a6d51c27be59161e",
+    "size_bytes": 178018816,
+    "file": "oceanbase-ce-4.4.2.3-103000052026090811.el8.x86_64.rpm",
+    "package": "oceanbase-ce",
+    "package_version": "4.4.2.3-103000052026090811.el8"
+  },
+  "binary": {
+    "path": "home/admin/oceanbase/bin/observer",
+    "sha256": "626ee6592a8afb1e477c28430f341131c984b6b652ee9ba0ebacab913a3691fb",
+    "size_bytes": 871526336
+  },
+  "topology": "ONE_OR_MORE_OBSERVERS",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

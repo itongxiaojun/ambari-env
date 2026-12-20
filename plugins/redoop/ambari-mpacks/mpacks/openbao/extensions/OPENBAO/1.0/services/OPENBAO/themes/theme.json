@@ -1,0 +1,149 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "Edit the complete OpenBao HCL configuration; Basic Settings retains the managed host, ports, service account, data directory and archive source.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "openbao-conf",
+                  "display-name": "openbao-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "openbao-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "openbao-env",
+                  "display-name": "openbao-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "openbao-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "openbao-conf/content",
+          "subsection-name": "openbao-conf-fields"
+        },
+        {
+          "config": "openbao-env/server_host",
+          "subsection-name": "openbao-env-fields"
+        },
+        {
+          "config": "openbao-env/api_port",
+          "subsection-name": "openbao-env-fields"
+        },
+        {
+          "config": "openbao-env/cluster_port",
+          "subsection-name": "openbao-env-fields"
+        },
+        {
+          "config": "openbao-env/openbao_user",
+          "subsection-name": "openbao-env-fields"
+        },
+        {
+          "config": "openbao-env/data_dir",
+          "subsection-name": "openbao-env-fields"
+        },
+        {
+          "config": "openbao-env/source_url",
+          "subsection-name": "openbao-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "openbao-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "openbao-env/server_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "openbao-env/api_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "openbao-env/cluster_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "openbao-env/openbao_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "openbao-env/data_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "openbao-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

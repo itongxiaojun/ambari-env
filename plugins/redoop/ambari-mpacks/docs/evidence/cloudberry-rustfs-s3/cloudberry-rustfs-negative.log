@@ -1,0 +1,9 @@
+[E]#0#(74F8E9012580)../../src/s3interface.cpp:329  AWS returns error NoSuchBucket : The specified bucket does not exist
+[E]#0#(74F8E9012580)../../src/gpreader.cpp:115  reader_init caught S3LogicError: reader_init caught a S3LogicError exception: AWS returns error NoSuchBucket : The specified bucket does not exist, Function: listBucket, File: ../../src/s3interface.cpp(329). 
+Failed. Please check the arguments and configuration file.
+
+Usage: gpcheckcloud -c "s3://endpoint/bucket/prefix config=path_to_config_file [region=region_name]", to check the configuration.
+       gpcheckcloud -d "s3://endpoint/bucket/prefix config=path_to_config_file [region=region_name]", to download and output to stdout.
+       gpcheckcloud -u "/path/to/file" "s3://endpoint/bucket/prefix config=path_to_config_file [region=region_name]", to upload a file.
+       gpcheckcloud -t, to show the config template.
+       gpcheckcloud -h, to show this help.

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>application-maxkey-mgt.properties</display-name>
+    <value># MaxKey 4.2.0 native configuration: application-maxkey-mgt.properties.
+# Complete external override of the copy inside the management jar.
+# Managed double-brace placeholders are rendered from maxkey-env; keep every
+# managed key and its placeholder exactly as supplied. Additional native
+# Spring Boot properties may be appended and are covered by the digest.
+# Never put passwords or keys into this file; use the PASSWORD fields in
+# maxkey-env. Save in Ambari and restart MAXKEY to apply changes.
+############################################################################
+#  Copyright [2022] [MaxKey of copyright http://www.maxkey.top]
+#  
+#  Licensed under the Apache License, Version 2.0 (the "License");
+#  you may not use this file except in compliance with the License.
+#  You may obtain a copy of the License at
+#  
+#      http://www.apache.org/licenses/LICENSE-2.0
+#  
+#  Unless required by applicable law or agreed to in writing, software
+#  distributed under the License is distributed on an "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  See the License for the specific language governing permissions and
+#  limitations under the License.
+############################################################################
+#MaxKey Server  configuration                                              #
+############################################################################
+#server port
+server.port = {{mgt_port}}
+server.address = 127.0.0.1
+#server context path
+server.servlet.context-path = /maxkey-mgt-api
+############################################################################
+#domain name configuration                                                 #
+############################################################################
+maxkey.server.scheme                            =http
+maxkey.server.basedomain = {{server_host}}
+maxkey.server.domain = {{server_host}}
+maxkey.server.name = {{gateway_url}}
+maxkey.server.uri = {{gateway_url}}/maxkey-mgt-api
+#default.uri
+maxkey.server.default.uri = {{gateway_url}}/maxkey-mgt-api/main
+maxkey.server.mgt.uri = {{gateway_url}}/maxkey-mgt-api
+maxkey.server.authz.uri = {{gateway_url}}/sign
+#InMemory 0 , Redis 2 
+maxkey.server.persistence                       =${SERVER_PERSISTENCE:0}
+
+#jwt token
+maxkey.auth.jwt.expires                         =${SERVER_EXPIRES:1800}
+maxkey.auth.jwt.secret = {{jwt_secret}}
+#must &gt; jwt expire * 2
+maxkey.auth.jwt.refresh.expires                 =${SERVER_REFRESH_EXPIRES:28800}
+maxkey.auth.jwt.refresh.secret = {{jwt_refresh_secret}}
+maxkey.auth.jwt.issuer                          =${maxkey.server.uri}
+
+#plain,bcrypt,pbkdf2,scrypt,md4,md5,sha1,sha256,sha384,sha512,sm3,ldap
+maxkey.crypto.password.encoder                  =bcrypt
+############################################################################
+#Login configuration                                                       #
+############################################################################
+#enable captcha
+maxkey.login.captcha                            =${LOGIN_CAPTCHA:true}
+#TEXT ARITHMETIC
+maxkey.login.captcha.type                       =${LOGIN_CAPTCHA:ARITHMETIC}
+#enable two factor,use one time password
+maxkey.login.mfa                                =false
+#Enable kerberos/SPNEGO
+maxkey.login.kerberos                           =false
+#wsFederation
+maxkey.login.wsfederation                       =false
+#remeberme
+maxkey.login.remeberme                          =false
+#validity
+maxkey.login.remeberme.validity                 =0
+#ipaddress whitelist
+maxkey.ipaddress.whitelist                      =false
+#JWT support
+maxkey.login.jwt                                =${LOGIN_JWT:false}
+maxkey.login.jwt.issuer                         =${LOGIN_JWT_ISSUER:${maxkey.server.authz.uri}}
+#CAS support
+maxkey.login.cas.serverUrlPrefix = {{gateway_url}}/sign/authz/cas
+maxkey.login.cas.service = {{gateway_url}}/maxkey-mgt/passport/trust/auth
+############################################################################
+#database configuration 
+#   supported database
+#       mysql
+#       highgo
+#       postgresql
+############################################################################
+spring.datasource.type                          =com.alibaba.druid.pool.DruidDataSource
+#mysql
+spring.datasource.driver-class-name             =com.mysql.cj.jdbc.Driver
+spring.datasource.username = {{database_user}}
+spring.datasource.password = {{database_password}}
+spring.datasource.url = {{datasource_url}}
+#postgresql
+#spring.datasource.driver-class-name=org.postgresql.Driver
+#spring.datasource.username=root
+#spring.datasource.password=maxkey!
+#spring.datasource.url=jdbc:postgresql://localhost/maxkey?characterEncoding=UTF-8&amp;useUnicode=true&amp;useSSL=false&amp;tinyInt1isBit=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Asia/Shanghai
+#mybatis
+mybatis.dialect                                 =mysql
+mybatis.type-aliases-package                    =org.dromara.maxkey.entity,org.dromara.maxkey.entity.apps,
+mybatis.mapper-locations                        =classpath*:/org/dromara/maxkey/persistence/mapper/xml/${mybatis.dialect}/*.xml
+mybatis.table-column-snowflake-datacenter-id    =1
+mybatis.table-column-snowflake-machine-id       =1
+mybatis.table-column-escape                     =false
+mybatis.table-column-case                       =lowercase
+############################################################################
+#spring json 
+spring.jackson.time-zone=GMT+8
+spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
+# default-property-inclusion: NON_NULL
+spring.mvc.date-format=yyyy-MM-dd HH:mm:ss
+############################################################################
+#redis server  configuration                                               #
+############################################################################
+spring.redis.host                               =${REDIS_HOST:127.0.0.1}
+spring.redis.port                               =${REDIS_PORT:6379}
+spring.redis.password                           =${REDIS_PWD:password}
+spring.redis.timeout                            =10000
+spring.redis.jedis.pool.max-wait                =1000
+spring.redis.jedis.pool.max-idle                =200
+spring.redis.lettuce.pool.max-active            =-1
+spring.redis.lettuce.pool.min-idle              =0
+
+############################################################################
+#mail configuration                                                        #
+############################################################################
+spring.mail.default-encoding                    =utf-8
+spring.mail.host                                =${MAIL_HOST:smtp.163.com}
+spring.mail.port                                =${MAIL_PORT:465}
+spring.mail.username                            =${MAIL_USER:maxkey@163.com}
+spring.mail.password                            =${MAIL_PWD:password}
+spring.mail.protocol                            =smtp
+spring.mail.properties.ssl                      =true
+spring.mail.properties.sender                   =${MAIL_SENDER:maxkey@163.com}
+spring.mail.properties.mailotp.message.subject  =MaxKey One Time PassWord
+spring.mail.properties.mailotp.message.template ={0} You Token is {1} , it validity in {2}  minutes.
+spring.mail.properties.mailotp.message.type     =text
+spring.mail.properties.mailotp.message.validity =300
+
+############################################################################ 
+#Time-based One-Time Password configuration                                #
+############################################################################
+maxkey.otp.policy.type                          =totp
+maxkey.otp.policy.digits                        =6
+maxkey.otp.policy.issuer                        =${OTP_POLICY_ISSUER:MaxKey}
+maxkey.otp.policy.domain                        =${maxkey.server.domain}
+maxkey.otp.policy.period                        =30
+
+#############################################################################
+#SAML V2.0 configuration                                                    #
+#############################################################################
+#saml common
+maxkey.saml.v20.max.parser.pool.size                            =2
+maxkey.saml.v20.assertion.validity.time.ins.seconds             =90
+maxkey.saml.v20.replay.cache.life.in.millis                     =14400000
+maxkey.saml.v20.issue.instant.check.clock.skew.in.seconds       =90
+maxkey.saml.v20.issue.instant.check.validity.time.in.seconds    =300
+#saml Identity Provider keystore
+maxkey.saml.v20.idp.keystore.password                           =maxkey
+maxkey.saml.v20.idp.keystore.private.key.password               =maxkey
+maxkey.saml.v20.idp.keystore                                    =classpath\:config/samlServerKeystore.jks
+#keystore Identity Provider for security
+maxkey.saml.v20.idp.issuing.entity.id                           =maxkey.top
+maxkey.saml.v20.idp.issuer                                      =${maxkey.server.authz.uri}/saml
+maxkey.saml.v20.idp.receiver.endpoint                           =https\://sso.maxkey.top/
+#Saml v20 Identity Provider METADATA
+maxkey.saml.v20.metadata.orgName                =MaxKeyTop
+maxkey.saml.v20.metadata.orgDisplayName         =MaxKeyTop
+maxkey.saml.v20.metadata.orgURL                 =https://www.maxkey.top
+maxkey.saml.v20.metadata.contactType            =technical
+maxkey.saml.v20.metadata.company                =MaxKeyTop
+maxkey.saml.v20.metadata.givenName              =maxkey
+maxkey.saml.v20.metadata.surName                =maxkey
+maxkey.saml.v20.metadata.emailAddress           =support@maxsso.net
+maxkey.saml.v20.metadata.telephoneNumber        =4008981111
+
+#saml RelayParty keystore
+maxkey.saml.v20.sp.keystore.password                            =maxkey
+maxkey.saml.v20.sp.keystore.private.key.password                =maxkey
+maxkey.saml.v20.sp.keystore                                     =classpath\:config/samlClientKeystore.jks
+maxkey.saml.v20.sp.issuing.entity.id                            =client.maxkey.org
+
+#############################################################################
+#OIDC V1.0 METADATA configuration                                           #
+#############################################################################
+maxkey.oidc.metadata.issuer                     =${maxkey.server.authz.uri}
+maxkey.oidc.metadata.authorizationEndpoint      =${maxkey.server.authz.uri}/authz/oauth/v20/authorize
+maxkey.oidc.metadata.tokenEndpoint              =${maxkey.server.authz.uri}/authz/oauth/v20/token
+maxkey.oidc.metadata.userinfoEndpoint           =${maxkey.server.authz.uri}/api/connect/userinfo
+
+#############################################################################
+#Job Scheduler                                                              #
+#############################################################################
+#one hour for refresh Schedule  
+maxkey.job.cron.schedule                   		=0 0 0/1 * * ?
+maxkey.job.cron.enable                          =true
+
+############################################################################
+#Management endpoints configuration                                        #
+############################################################################
+management.endpoints.enabled-by-default=false
+#management.endpoints.jmx.exposure.include=health,info
+#management.endpoints.web.exposure.include=metrics,health,info,env,prometheus
+#management.endpoints.web.exposure.include       =*
+#management.endpoint.health.show-details         =ALWAYS
+management.health.redis.enabled                 =false
+management.health.mail.enabled                  =false
+
+#Spring Boot Admin Client
+spring.boot.admin.client.enabled                =${SPRING_BOOT_ADMIN_ENABLED:false}
+spring.boot.admin.client.url                    =${SPRING_BOOT_ADMIN_URL:http://127.0.0.1:9528}
+spring.boot.admin.client.username               =${SPRING_BOOT_ADMIN_USERNAME:}
+spring.boot.admin.client.password               =${SPRING_BOOT_ADMIN_PASSWORD:}
+
+############################################################################
+#Do not modify the following configuration 
+############################################################################
+#springfox.documentation.swagger.v2.path=/api-docs                         #
+#Swagger Configure Properties                                              #
+############################################################################
+maxkey.swagger.title                            =MaxKey\u5355\u70b9\u767b\u5f55\u8ba4\u8bc1\u7cfb\u7edfAPI\u6587\u6863
+maxkey.swagger.description                      =MaxKey\u5355\u70b9\u767b\u5f55\u8ba4\u8bc1\u7cfb\u7edfAPI\u6587\u6863
+maxkey.swagger.version                          =${application.formatted-version}
+
+springdoc.api-docs.version                      =OPENAPI_3_0
+springdoc.api-docs.path                         =/swagger-ui/v3/api-docs
+springdoc.api-docs.enabled                      =true
+springdoc.swagger-ui.path                       =/swagger-ui.html
+springdoc.swagger-ui.enabled                    =true
+springdoc.swagger-ui.showExtensions             =true
+springdoc.swagger-ui.tags-sorter                =alpha
+springdoc.swagger-ui.operations-sorter          =alpha
+
+knife4j.enable                                  =true
+knife4j.setting.language                        =ZH_CN
+knife4j.setting.swagger-model-name              =\u5B9E\u4F53\u7C7B\u5217\u8868
+############################################################################
+#freemarker configuration                                                  #
+############################################################################
+spring.freemarker.template-loader-path          =classpath:/templates/views
+spring.freemarker.cache                         =false
+spring.freemarker.charset                       =UTF-8
+spring.freemarker.check-template-location       =true
+spring.freemarker.content-type                  =text/html
+spring.freemarker.expose-request-attributes     =false
+spring.freemarker.expose-session-attributes     =false
+spring.freemarker.request-context-attribute     =request
+spring.freemarker.suffix                        =.ftl
+
+############################################################################
+#static resources configuration                                            #
+############################################################################
+spring.mvc.static-path-pattern                  =/static/**
+
+############################################################################
+#server servlet encoding configuration                                     #
+############################################################################
+#encoding
+#server.servlet.encoding.charset=UTF-8
+#server.servlet.encoding.enabled=true
+#server.servlet.encoding.force=true
+
+############################################################################
+#Servlet multipart configuration                                           #
+############################################################################
+spring.servlet.multipart.enabled                =true
+spring.servlet.multipart.max-file-size          =4194304
+</value>
+    <description>Complete native MaxKey 4.2.0 Spring Boot properties for the management backend (application-maxkey-mgt.properties). Managed values must remain as the supplied double-brace placeholders: mgt_port, database_user, database_password, datasource_url, server_host, gateway_url, jwt_secret and jwt_refresh_secret are rendered from maxkey-env and the local secret files. Additional Spring Boot properties may be appended. Unknown placeholders, missing or altered managed keys, and invalid properties syntax are rejected by the service.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>application-maxkey-mgt.properties</property-file-name>
+      <property-file-type>properties</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

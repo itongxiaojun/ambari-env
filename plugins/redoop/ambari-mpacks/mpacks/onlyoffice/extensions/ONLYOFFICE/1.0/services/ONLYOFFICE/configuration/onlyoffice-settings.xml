@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>local.json</display-name>
+    <value>{
+  "queue": {"type": "rabbitmq"},
+  "rabbitmq": {"url": "${ONLYOFFICE_RABBITMQ_URL}"},
+  "services": {
+    "CoAuthoring": {
+      "sql": {
+        "type": "postgres",
+        "dbHost": "${ONLYOFFICE_DB_HOST}",
+        "dbPort": "${ONLYOFFICE_DB_PORT}",
+        "dbName": "${ONLYOFFICE_DB_NAME}",
+        "dbUser": "${ONLYOFFICE_DB_USER}",
+        "dbPass": "${ONLYOFFICE_DB_PASSWORD}"
+      },
+      "redis": {
+        "host": "${ONLYOFFICE_REDIS_HOST}",
+        "port": "${ONLYOFFICE_REDIS_PORT}",
+        "password": "${ONLYOFFICE_REDIS_PASSWORD}"
+      },
+      "secret": {
+        "browser": {"string": "${ONLYOFFICE_JWT_SECRET}"},
+        "inbox": {"string": "${ONLYOFFICE_JWT_SECRET}"},
+        "outbox": {"string": "${ONLYOFFICE_JWT_SECRET}"},
+        "session": {"string": "${ONLYOFFICE_JWT_SECRET}"}
+      },
+      "token": {
+        "enable": {
+          "browser": true,
+          "request": {"inbox": true, "outbox": true}
+        }
+      }
+    }
+  }
+}
+</value>
+    <description>Complete native ONLYOFFICE local.json content. Placeholders are substituted at configure time from the protected Basic Settings and include ONLYOFFICE_JWT_SECRET, ONLYOFFICE_DB_PASSWORD, ONLYOFFICE_REDIS_PASSWORD, ONLYOFFICE_RABBITMQ_URL, the DB and Redis host/port/name/user values. JWT enable flags must remain true. Unresolved, unknown or empty placeholders and hard-coded secrets are rejected. The file is written atomically and the previous file is kept in a protected backup.</description>
+    <value-attributes><type>content</type><empty-value-valid>true</empty-value-valid><property-file-name>local.json</property-file-name><property-file-type>json</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

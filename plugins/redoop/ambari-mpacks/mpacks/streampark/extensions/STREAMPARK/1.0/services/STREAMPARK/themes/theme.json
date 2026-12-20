@@ -1,0 +1,210 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0.\n",
+  "name": "default",
+  "description": "Configure the Ambari-managed Apache StreamPark console, its persistent H2 metadata directory and the console administrator password.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "streampark-env",
+                  "display-name": "streampark-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "streampark-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "streampark-env/server_hosts",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/server_port",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/data_directory",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/workspace_directory",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/db_mode",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/db_host",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/db_port",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/db_name",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/db_user",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/db_password",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/jvm_min_mb",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/jvm_max_mb",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/java_home",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/source_url",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/mysql_driver_url",
+          "subsection-name": "streampark-env-fields"
+        },
+        {
+          "config": "streampark-env/admin_password",
+          "subsection-name": "streampark-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "streampark-env/server_hosts",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/server_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/data_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/workspace_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/db_mode",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/db_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/db_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/db_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/db_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/db_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "streampark-env/jvm_min_mb",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/jvm_max_mb",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/java_home",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/mysql_driver_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "streampark-env/admin_password",
+        "widget": {
+          "type": "password"
+        }
+      }
+    ]
+  }
+}

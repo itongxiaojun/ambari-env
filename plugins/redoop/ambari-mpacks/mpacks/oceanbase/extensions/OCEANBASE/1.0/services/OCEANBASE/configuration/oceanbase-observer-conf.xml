@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information regarding
+copyright ownership. The ASF licenses this file to You under the
+Apache License, Version 2.0 (the "License"); you may not use this
+file except in compliance with the License. You may obtain a copy
+of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>content</name>
+    <value># OceanBase observer options passed through the native -o option string.
+# The managed placeholders below are resolved from oceanbase-env.
+memory_limit={{memory_limit}}
+system_memory={{system_memory}}
+datafile_size={{datafile_size}}
+log_disk_size={{log_disk_size}}
+cpu_count={{cpu_count}}
+__min_full_resource_pool_memory={{min_full_resource_pool_memory}}
+enable_syslog_recycle=true
+max_syslog_file_count=4
+enable_syslog_wf=false
+</value>
+    <description>Complete OceanBase observer option content, one native key=value entry per line. Blank lines and lines starting with # are comments. The required {{memory_limit}}, {{system_memory}}, {{datafile_size}}, {{log_disk_size}}, {{cpu_count}} and {{min_full_resource_pool_memory}} placeholders are resolved from oceanbase-env and must remain. Topology and identity options (cluster, cluster_id, appname, zone, ports, data_dir, local_ip, devname, log_dir) are managed by oceanbase-env and are rejected here. Saved content is written atomically after validation and is not treated as loaded until restart; the service check compares each assigned host against GV$OB_PARAMETERS.</description>
+    <value-attributes><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

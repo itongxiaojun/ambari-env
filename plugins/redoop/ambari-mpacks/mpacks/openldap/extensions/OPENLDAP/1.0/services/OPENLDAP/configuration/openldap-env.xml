@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>base_dn</name>
+    <value>dc=example,dc=com</value>
+    <description>LDAP naming context. Supports dc=&lt;label&gt; components only, for example dc=example,dc=com. The base entry is created on start and is readable anonymously for the service check.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>root_dn</name>
+    <value>cn=admin,dc=example,dc=com</value>
+    <description>Administrator DN for the naming context. Must be cn=... below base_dn. Its password is supplied through root_password or generated once on the OpenLDAP host.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ldap_port</name>
+    <value>389</value>
+    <description>TCP port the OpenLDAP server binds on all interfaces.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>root_password</name>
+    <value></value>
+    <description>Password for root_dn, at least eight characters. Leave empty to have a random password generated once and stored in a root-only file at /etc/ambari-openldap/rootpw.secret on the OpenLDAP host. The value is never written to logs or the service check.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTP(S) mirror of the pinned official OpenLDAP 2.6.16 source archive. Leave empty to download from openldap.org. The archive is always verified against the SHA-256 pinned in the service definition before it is built.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

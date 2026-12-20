@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>http_port</name>
+    <value>80</value>
+    <description>Host HTTP port for the JumpServer web UI, API and the public /api/health/ endpoint. Default 80. It must be free on the assigned host and distinct from the other exposed ports. The service check always uses this HTTP endpoint; HTTPS is optional and independent.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>https_port</name>
+    <value>0</value>
+    <description>Optional HTTPS port. 0 (the default) leaves HTTPS disabled. A nonzero value makes the official installer generate a self-signed localhost certificate and expose HTTPS on that port; this version does not manage trusted certificates, so do not treat it as production TLS.</description>
+    <value-attributes><type>int</type><minimum>0</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ssh_port</name>
+    <value>2222</value>
+    <description>Koko SSH/SFTP port exposed by JumpServer (KOKO_SSH_PORT). It must be free and distinct from the other ports. The Ambari service check does not connect to this port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>web_proxy_port</name>
+    <value>5001</value>
+    <description>Koko web proxy port (KOKO_WEB_PROXY_PORT). It must be free and distinct from the other ports.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>volume_dir</name>
+    <value>/var/lib/ambari-jumpserver/data</value>
+    <description>Persistent JumpServer data root (VOLUME_DIR). It must be an absolute, non-root path with no parent components and must not be a symbolic link. For JUMPSERVER_SERVER hosts it may be below /var/lib/ambari-jumpserver (single application node) or below /mnt or /data (shared mount). A multi-node JUMPSERVER_SERVER deployment requires a shared filesystem (for example JuiceFS or NFS) and the runtime rejects a local overlay path. It is recorded in the installation receipt; changing it after installation is rejected because the new path would hide existing data. Stop and uninstall never delete it.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_volume_dir</name>
+    <value>/var/lib/ambari-jumpserver/data</value>
+    <description>Local data root for the JUMPSERVER_DATA component's PostgreSQL and Redis containers. It must be an absolute path below /var/lib/ambari-jumpserver and is editable only at install. The data component must run on a host separate from every JUMPSERVER_SERVER host.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_expose_host</name>
+    <value>0.0.0.0</value>
+    <description>IPv4 bind address for the JUMPSERVER_DATA PostgreSQL host port. 0.0.0.0 publishes it on every cluster interface of the data host. Restrict this to the data host's cluster address or to its application network where firewall rules permit. The service only publishes the port; it never reveals the password.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_expose_port</name>
+    <value>25432</value>
+    <description>Host port published by the JUMPSERVER_DATA PostgreSQL container. Every JUMPSERVER_SERVER node connects to data_host on this port. It must be free on the data host and distinct from the other exposed ports.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>redis_expose_port</name>
+    <value>26379</value>
+    <description>Host port published by the JUMPSERVER_DATA Redis container. Every JUMPSERVER_SERVER node connects to data_host on this port. It must be free on the data host and distinct from the other exposed ports. Redis client traffic is password protected; the service never prints the password.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>docker_dir</name>
+    <value>/var/lib/ambari-jumpserver/docker</value>
+    <description>Private Docker data root for this JumpServer deployment. It must be an absolute path below /var/lib/ambari-jumpserver and is recorded in the receipt. It is editable only at install; changing it later would abandon existing images and container state and is rejected.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>image_pull_prefix</name>
+    <value></value>
+    <description>Optional JumpServer IMAGE_PULL_PREFIX (for example an internal registry and project path). Leave empty to pull from the official registry. Do not include a URL scheme, credentials or whitespace. The local image tags remain pinned to v5.2.1-ce (and v5.2.1 for ansible-executor).</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>registry_mirrors</name>
+    <value></value>
+    <description>Optional comma-separated HTTPS Docker registry mirror URLs, for example https://docker.1ms.run,https://docker.m.daocloud.io. At most five URLs, no credentials, paths, queries or fragments. Mirrors are written to the private Docker daemon configuration and take effect after a Docker restart; changing them does not repull existing images.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>installer_url</name>
+    <value></value>
+    <description>Optional HTTP(S) override for the pinned JumpServer installer archive jumpserver-installer-v5.2.1.tar.gz. Leave empty to use the lab Nexus mirror http://192.168.100.103:8081/repository/raw/ambari-env/jumpserver/1.1.0.0/jumpserver-installer-v5.2.1.tar.gz (upstream release: https://github.com/jumpserver/installer/releases/download/v5.2.1/jumpserver-installer-v5.2.1.tar.gz). The archive is always verified against the fixed 132,403-byte size and SHA-256 4ae7b278569039fb6cb8829aa001919de3cbae13b65184f632a5eae5a81dd548.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>docker_url</name>
+    <value></value>
+    <description>Optional HTTP(S) override for the pinned Docker static archive docker-29.7.2.tgz. Leave empty to use the lab Nexus mirror http://192.168.100.103:8081/repository/raw/ambari-env/jumpserver/1.1.0.0/docker-29.7.2.tgz (upstream: https://download.docker.com/linux/static/stable/x86_64/docker-29.7.2.tgz). The archive is always verified against the fixed 85,700,518-byte size and SHA-256 803d433f226db4776e1768fd319fc6c6e4935a456acf84fcc0080818b854bc8f.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>compose_url</name>
+    <value></value>
+    <description>Optional HTTP(S) override for the pinned Docker Compose v2.40.3 linux-x86_64 binary. Leave empty to use the lab Nexus mirror http://192.168.100.103:8081/repository/raw/ambari-env/jumpserver/1.1.0.0/docker-compose-linux-x86_64 (upstream: https://github.com/docker/compose/releases/download/v2.40.3/docker-compose-linux-x86_64). The file is always verified against the fixed 76,593,282-byte size and SHA-256 dba9d98e1ba5bfe11d88c99b9bd32fc4a0624a30fafe68eea34d61a3e42fd372.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>secret_key</name>
+    <value></value>
+    <description>Mandatory JumpServer SECRET_KEY used for Django signing. Use 32 to 128 characters from A-Z, a-z, 0-9, underscore, dot and hyphen. The value is stored as an Ambari PASSWORD property, passed only to the protected native config and never returned in observations, logs or packed files. It must differ from the other three secrets.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>bootstrap_token</name>
+    <value></value>
+    <description>Mandatory JumpServer BOOTSTRAP_TOKEN used by components to register with Core. Use 16 to 128 characters from A-Z, a-z, 0-9, underscore, dot and hyphen. Stored as an Ambari PASSWORD property and never returned. It must differ from the other three secrets.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_password</name>
+    <value></value>
+    <description>Mandatory password for the shared PostgreSQL role used by JumpServer (data component and all server nodes). Use 12 to 128 characters from A-Z, a-z, 0-9, underscore, dot and hyphen. Quotes and whitespace are rejected because the native config and Compose files use them as plain values. Stored as an Ambari PASSWORD property and never returned. Changing it after the data component is installed is refused because it cannot rotate the existing PostgreSQL role; perform a coordinated manual rotation instead.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>redis_password</name>
+    <value></value>
+    <description>Mandatory password for the shared Redis cache used by every JumpServer server node. Use 12 to 128 characters from A-Z, a-z, 0-9, underscore, dot and hyphen. Stored as an Ambari PASSWORD property and never returned. Changing it after the data component is installed is refused because it requires a coordinated database/cache credential rotation; the service check never prints the password.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

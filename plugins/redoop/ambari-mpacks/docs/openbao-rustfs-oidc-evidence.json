@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "title": "OpenBao OIDC identity and policy mapping for RustFS (Console SSO + STS)",
+  "openbao": {
+    "service": "OPENBAO",
+    "version": "2.7.4",
+    "public_ui": "http://192.168.100.103:18115/ui/",
+    "oidc_provider": {
+      "name": "default",
+      "issuer": "http://192.168.100.103:18115/v1/identity/oidc/provider/default",
+      "discovery_url": "http://192.168.100.103:18115/v1/identity/oidc/provider/default/.well-known/openid-configuration",
+      "scopes_supported": [
+        "email",
+        "groups",
+        "profile",
+        "openid"
+      ],
+      "claims": {
+        "groups": "identity.entity.groups.names (OpenBao identity group names)",
+        "preferred_username": "identity.entity.name",
+        "email": "identity.entity.metadata.email",
+        "name": "identity.entity.name"
+      }
+    },
+    "oidc_client": {
+      "resource": "rustfs-console",
+      "client_id": "5maWu12nK0RWFEGq5xzot3akn9QqBS9a",
+      "client_type": "confidential",
+      "redirect_uris": [
+        "http://192.168.100.103:18134/rustfs/admin/v3/oidc/callback/default"
+      ],
+      "assignments": [
+        "allow_all"
+      ],
+      "key": "default",
+      "id_token_ttl_seconds": 900,
+      "access_token_ttl_seconds": 900,
+      "client_secret_storage": "/etc/ambari-openbao/secrets/rustfs-oidc-client.json (root 0600)"
+    },
+    "auth_method": {
+      "type": "userpass",
+      "mount": "userpass/"
+    },
+    "users": {
+      "rustfs-readonly": {
+        "group": "readonly",
+        "rustfs_policy": "readonly",
+        "password_storage": "/etc/ambari-openbao/secrets/rustfs-oidc-users.json (root 0600)"
+      },
+      "rustfs-readwrite": {
+        "group": "readwrite",
+        "rustfs_policy": "readwrite",
+        "password_storage": "/etc/ambari-openbao/secrets/rustfs-oidc-users.json (root 0600)"
+      }
+    },
+    "identity_token_role": {
+      "name": "rustfs",
+      "note": "Optional OpenBao identity token role; RustFS acceptance used OIDC provider ID tokens"
+    },
+    "secrets": "No client secret, password or token is included in this evidence file."
+  },
+  "rustfs": {
+    "service": "RUSTFS",
+    "version": "1.0.7",
+    "pinned_sso_origin": "http://192.168.100.103:18134",
+    "console_url_via_pinned_origin": "http://192.168.100.103:18134/rustfs/console/",
+    "console_url_via_haproxy": "http://192.168.100.103:18122/rustfs/console/",
+    "provider_list": [
+      {
+        "provider_id": "default",
+        "display_name": "OpenBao"
+      }
+    ],
+    "environment_config": {
+      "type": "rustfs-environment",
+      "saved_tag": "RUSTFS_OPENBAO_OIDC_20261219_044933",
+      "service_config_version_after": 3,
+      "keys_added": [
+        "RUSTFS_BROWSER_REDIRECT_URL",
+        "RUSTFS_OUTBOUND_ALLOW_ORIGINS",
+        "RUSTFS_IDENTITY_OPENID_ENABLE",
+        "RUSTFS_IDENTITY_OPENID_CONFIG_URL",
+        "RUSTFS_IDENTITY_OPENID_CLIENT_ID",
+        "RUSTFS_IDENTITY_OPENID_CLIENT_SECRET",
+        "RUSTFS_IDENTITY_OPENID_SCOPES",
+        "RUSTFS_IDENTITY_OPENID_REDIRECT_URI",
+        "RUSTFS_IDENTITY_OPENID_REDIRECT_URI_DYNAMIC",
+        "RUSTFS_IDENTITY_OPENID_DISPLAY_NAME",
+        "RUSTFS_IDENTITY_OPENID_GROUPS_CLAIM",
+        "RUSTFS_IDENTITY_OPENID_ROLES_CLAIM",
+        "RUSTFS_IDENTITY_OPENID_EMAIL_CLAIM",
+        "RUSTFS_IDENTITY_OPENID_USERNAME_CLAIM"
+      ],
+      "values": {
+        "RUSTFS_BROWSER_REDIRECT_URL": "http://192.168.100.103:18134",
+        "RUSTFS_OUTBOUND_ALLOW_ORIGINS": "http://192.168.100.103:18115",
+        "RUSTFS_IDENTITY_OPENID_ENABLE": "on",
+        "RUSTFS_IDENTITY_OPENID_CONFIG_URL": "http://192.168.100.103:18115/v1/identity/oidc/provider/default",
+        "RUSTFS_IDENTITY_OPENID_SCOPES": "openid,profile,email,groups",
+        "RUSTFS_IDENTITY_OPENID_REDIRECT_URI": "http://192.168.100.103:18134/rustfs/admin/v3/oidc/callback/default",
+        "RUSTFS_IDENTITY_OPENID_REDIRECT_URI_DYNAMIC": "off",
+        "RUSTFS_IDENTITY_OPENID_DISPLAY_NAME": "OpenBao",
+        "RUSTFS_IDENTITY_OPENID_GROUPS_CLAIM": "groups",
+        "RUSTFS_IDENTITY_OPENID_ROLES_CLAIM": "roles",
+        "RUSTFS_IDENTITY_OPENID_EMAIL_CLAIM": "email",
+        "RUSTFS_IDENTITY_OPENID_USERNAME_CLAIM": "preferred_username"
+      }
+    },
+    "rollout": {
+      "config_saved": {
+        "tag": "RUSTFS_OPENBAO_OIDC_20261219_044933",
+        "backup": "/home/fireflyer/work/rustfs-openbao-oidc-config-before.json"
+      },
+      "stop_request": {
+        "id": 1274,
+        "status": "COMPLETED",
+        "tasks": [
+          3379,
+          3380,
+          3381
+        ]
+      },
+      "start_request": {
+        "id": 1275,
+        "status": "COMPLETED",
+        "tasks": [
+          3382,
+          3383,
+          3384
+        ],
+        "note": "Ambari service-level start omitted node1 because node1 component state was UNKNOWN"
+      },
+      "node1_forced_start": {
+        "id": 1276,
+        "task": 3385,
+        "status": "COMPLETED",
+        "outcome": "APPLIED",
+        "note": "Direct START on node1 applied the saved OIDC environment"
+      },
+      "all_nodes": [
+        "node1.ambari-cluster.local",
+        "node2.ambari-cluster.local",
+        "node3.ambari-cluster.local",
+        "node4.ambari-cluster.local"
+      ],
+      "all_nodes_oidc_enabled": true
+    }
+  },
+  "host_nginx": {
+    "new_config": "/etc/nginx/conf.d/rustfs-openbao-18134.conf",
+    "listen_port": 18134,
+    "pin": "node1 (192.168.48.3): /rustfs/console/ -> 19001; / and admin API -> 19000",
+    "reason": "RustFS OIDC in-flight state is node-local; HAProxy port 18122 round-robins across four nodes",
+    "nginx_test": "successful",
+    "reloaded": true
+  },
+  "live_sts_s3_acceptance": {
+    "bucket": "openbao-oidc-1dabb41c24",
+    "cleanup": [
+      [
+        "DELETE",
+        "probe.txt",
+        204
+      ],
+      [
+        "DELETE",
+        "oidc-rustfs-readwrite.txt",
+        204
+      ],
+      [
+        "DELETE",
+        "oidc-dynamic-added.txt",
+        204
+      ],
+      [
+        "DELETE_BUCKET",
+        "openbao-oidc-1dabb41c24",
+        204
+      ]
+    ],
+    "dynamic_permission_change": {
+      "entity": "rustfs-readonly",
+      "group": "readwrite",
+      "group_restored": true,
+      "groups_after_add": [
+        "readwrite",
+        "readonly"
+      ],
+      "groups_after_remove": [
+        "readonly"
+      ],
+      "initial_groups": [
+        "readonly"
+      ],
+      "original_readwrite_members_present": true,
+      "outcome": "APPLIED",
+      "s3_checks_after_add": {
+        "get_seeded_object": 200,
+        "list_bucket": 200,
+        "put_object": 200
+      },
+      "s3_checks_after_remove": {
+        "get_seeded_object": 200,
+        "list_bucket": 403,
+        "list_error": "AccessDenied",
+        "put_error": "AccessDenied",
+        "put_object": 403
+      },
+      "write_allowed_after_add": true,
+      "write_denied_after_remove": true
+    },
+    "finished_at": "2026-12-19T04:57:12.801590Z",
+    "openbao_issuer": "http://192.168.100.103:18115/v1/identity/oidc/provider/default",
+    "outcome": "APPLIED",
+    "root_create_bucket": 200,
+    "root_seed_put": 200,
+    "rustfs_oidc_providers": [
+      {
+        "display_name": "OpenBao",
+        "provider_id": "default"
+      }
+    ],
+    "rustfs_pinned_origin": "http://192.168.100.103:18134",
+    "schema_version": 1,
+    "started_at": "2026-12-19T04:57:00.708208Z",
+    "users": {
+      "rustfs-readonly": {
+        "authorization_matched_expectation": true,
+        "id_token_audience": "5maWu12nK0RWFEGq5xzot3akn9QqBS9a",
+        "id_token_issuer": "http://192.168.100.103:18115/v1/identity/oidc/provider/default",
+        "id_token_ttl_seconds": 900,
+        "openbao_groups": [
+          "readonly"
+        ],
+        "s3_checks": {
+          "get_seeded_object": 200,
+          "list_bucket": 403,
+          "list_error": "AccessDenied",
+          "put_error": "AccessDenied",
+          "put_object": 403
+        },
+        "sts_expiration": "2026-12-19T05:12:09Z",
+        "sts_http_status": 200
+      },
+      "rustfs-readwrite": {
+        "authorization_matched_expectation": true,
+        "id_token_audience": "5maWu12nK0RWFEGq5xzot3akn9QqBS9a",
+        "id_token_issuer": "http://192.168.100.103:18115/v1/identity/oidc/provider/default",
+        "id_token_ttl_seconds": 900,
+        "openbao_groups": [
+          "readwrite"
+        ],
+        "s3_checks": {
+          "get_seeded_object": 200,
+          "list_bucket": 200,
+          "put_object": 200
+        },
+        "sts_expiration": "2026-12-19T05:12:09Z",
+        "sts_http_status": 200
+      }
+    }
+  },
+  "console_sso_flow": {
+    "authorize_redirect_host": "192.168.100.103:18115",
+    "authorize_redirect_path": "/ui/vault/identity/oidc/provider/default/authorize",
+    "callback_redirect_has_error": false,
+    "callback_redirect_has_sts_fragment": true,
+    "callback_redirect_to_console": true,
+    "callback_set_cookie_count": 0,
+    "openbao_authorize_status": 200,
+    "openbao_state_match": true,
+    "requested_scopes": "openid openid profile email groups",
+    "set_cookie_count": 0,
+    "step1_authorize_start": 302,
+    "step3_callback_status": 302
+  },
+  "limitations": [
+    "HTTP-only lab origin; HTTPS/TLS not configured.",
+    "Browser click-through login was not automated; headless Chrome rendered the login page with the '使用 OpenBao 登录' option, and the authorization-code flow was verified programmatically.",
+    "Console SSO must use the pinned origin http://192.168.100.103:18134 because RustFS OIDC state is node-local; HAProxy's 18122 console port round-robins across nodes.",
+    "KMS/SSE-KMS via OpenBao Transit is a separate feature from permissions and was not configured here.",
+    "RustFS policies remain built-in/defined in RustFS; OpenBao manages user identity, authentication and group membership mapped to RustFS policy names."
+  ]
+}

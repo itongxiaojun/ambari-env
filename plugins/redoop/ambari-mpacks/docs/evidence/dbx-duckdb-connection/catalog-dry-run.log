@@ -1,0 +1,5 @@
+ambari-dbx-duckdb-node1: tested
+ambari-dbx-duckdb-node2: tested
+ambari-dbx-duckdb-node3: tested
+ambari-dbx-duckdb-node4: tested
+summary: saved=0 failures=0 apply=False

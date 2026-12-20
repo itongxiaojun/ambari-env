@@ -1,0 +1,27 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "CLOUDEON/1.0",
+  "service": "CLOUDEON",
+  "component": "CLOUDEON_SERVER",
+  "software": "CloudEon",
+  "software_version": "2.0.0-beta.2",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/dromara/CloudEon",
+  "tag": "v2.0.0-beta.2",
+  "source": {
+    "url": "http://192.168.100.103:8081/repository/raw/ambari-env/cloudeon/cloudeon-assembly-v2.0.0-beta.2-release.tar.gz",
+    "sha256": "7cc622ea959f99e5f1bfb1ca7ecb71ca55aac269b2d0481ad87962a56f0bfba6",
+    "sha512": "1f6b4a5087e3ecbf13ecf7f6e04d0a94d4d7042a8e2b2b6d4f83aae682141bcc4a148a1c0112af25fcea7f112caaf405e10ea2e776cacecf631855400b3cd5ca"
+  },
+  "topology": "SINGLE_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

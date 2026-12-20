@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>tikv.toml</display-name>
+    <value># Complete TiKV 8.5.0 configuration for this store.
+# Ambari renders the placeholders below per host and owns the listen and
+# advertise addresses, status address, data directory, PD endpoints and
+# log file. Other TiKV 8.5.0 settings remain editable. Save a version and
+# restart the service to apply.
+[server]
+addr = "{{tikv_addr}}"
+advertise-addr = "{{tikv_advertise_addr}}"
+status-addr = "{{tikv_status_addr}}"
+
+[storage]
+data-dir = "{{tikv_data_dir}}"
+
+[pd]
+endpoints = [{{pd_endpoints}}]
+
+[log]
+level = "info"
+[log.file]
+filename = "{{log_file}}"
+</value>
+    <description>Complete native TiKV 8.5.0 TOML configuration. Keep the documented placeholders and the managed server, storage, PD-endpoint and log-file settings. Unknown placeholders, empty content, invalid TOML, duplicate keys and config-check failures are rejected before the current file is replaced. The managed systemd unit raises LimitNOFILE to 131072, above TiKV's 123880 requirement. TLS, TiFlash and multi-region HA are not validated by this package version.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>tikv.toml</property-file-name>
+      <property-file-type>toml</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

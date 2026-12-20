@@ -1,0 +1,139 @@
+{
+  "connections_total": 35,
+  "dbx_version": "0.6.81",
+  "duckdb_connections": [
+    {
+      "color": "#d97706",
+      "connection_string": "jdbc:quack://node1.ambari-cluster.local:9494",
+      "db_type": "jdbc",
+      "host": "node1.ambari-cluster.local",
+      "id": "ambari-dbx-duckdb-node1",
+      "is_production": true,
+      "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver",
+      "jdbc_driver_paths": [
+        "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar"
+      ],
+      "name": "Ambari - DuckDB node1",
+      "note": "Ambari DUCKDB 2.0.1 independent instance node1.ambari-cluster.local:9494. DBX type jdbc via JDBC plugin 0.1.58 + quack-jdbc 0.14.1 (third-party alpha); the native DuckDB agent 0.1.46 cannot speak this 2.0.1 Quack protocol. Shared full-access Quack token, no per-user SQL account, no TLS; DBX read_only + is_production is the only write guard.",
+      "port": 9494,
+      "read_only": true,
+      "save_password": true,
+      "ssl": false,
+      "username": "",
+      "visible_database_patterns": null,
+      "visible_databases": [
+        "duckdb"
+      ],
+      "visible_schemas": null
+    },
+    {
+      "color": "#d97706",
+      "connection_string": "jdbc:quack://node2.ambari-cluster.local:9494",
+      "db_type": "jdbc",
+      "host": "node2.ambari-cluster.local",
+      "id": "ambari-dbx-duckdb-node2",
+      "is_production": true,
+      "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver",
+      "jdbc_driver_paths": [
+        "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar"
+      ],
+      "name": "Ambari - DuckDB node2",
+      "note": "Ambari DUCKDB 2.0.1 independent instance node2.ambari-cluster.local:9494. DBX type jdbc via JDBC plugin 0.1.58 + quack-jdbc 0.14.1 (third-party alpha); the native DuckDB agent 0.1.46 cannot speak this 2.0.1 Quack protocol. Shared full-access Quack token, no per-user SQL account, no TLS; DBX read_only + is_production is the only write guard.",
+      "port": 9494,
+      "read_only": true,
+      "save_password": true,
+      "ssl": false,
+      "username": "",
+      "visible_database_patterns": null,
+      "visible_databases": [
+        "duckdb"
+      ],
+      "visible_schemas": null
+    },
+    {
+      "color": "#d97706",
+      "connection_string": "jdbc:quack://node3.ambari-cluster.local:9494",
+      "db_type": "jdbc",
+      "host": "node3.ambari-cluster.local",
+      "id": "ambari-dbx-duckdb-node3",
+      "is_production": true,
+      "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver",
+      "jdbc_driver_paths": [
+        "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar"
+      ],
+      "name": "Ambari - DuckDB node3",
+      "note": "Ambari DUCKDB 2.0.1 independent instance node3.ambari-cluster.local:9494. DBX type jdbc via JDBC plugin 0.1.58 + quack-jdbc 0.14.1 (third-party alpha); the native DuckDB agent 0.1.46 cannot speak this 2.0.1 Quack protocol. Shared full-access Quack token, no per-user SQL account, no TLS; DBX read_only + is_production is the only write guard.",
+      "port": 9494,
+      "read_only": true,
+      "save_password": true,
+      "ssl": false,
+      "username": "",
+      "visible_database_patterns": null,
+      "visible_databases": [
+        "duckdb"
+      ],
+      "visible_schemas": null
+    },
+    {
+      "color": "#d97706",
+      "connection_string": "jdbc:quack://node4.ambari-cluster.local:9494",
+      "db_type": "jdbc",
+      "host": "node4.ambari-cluster.local",
+      "id": "ambari-dbx-duckdb-node4",
+      "is_production": true,
+      "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver",
+      "jdbc_driver_paths": [
+        "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar"
+      ],
+      "name": "Ambari - DuckDB node4",
+      "note": "Ambari DUCKDB 2.0.1 independent instance node4.ambari-cluster.local:9494. DBX type jdbc via JDBC plugin 0.1.58 + quack-jdbc 0.14.1 (third-party alpha); the native DuckDB agent 0.1.46 cannot speak this 2.0.1 Quack protocol. Shared full-access Quack token, no per-user SQL account, no TLS; DBX read_only + is_production is the only write guard.",
+      "port": 9494,
+      "read_only": true,
+      "save_password": true,
+      "ssl": false,
+      "username": "",
+      "visible_database_patterns": null,
+      "visible_databases": [
+        "duckdb"
+      ],
+      "visible_schemas": null
+    }
+  ],
+  "duckdb_native_agent": [
+    {
+      "db_type": "duckdb",
+      "installed": true,
+      "installed_version": "0.1.46",
+      "jre": "21",
+      "jre_installed": true,
+      "label": "DuckDB",
+      "requires_java_runtime": false,
+      "size": 6973993,
+      "update_available": false,
+      "version": "0.1.46"
+    }
+  ],
+  "java_runtime": {
+    "custom_java_path": "/usr/lib/jvm/jre-21/bin/java",
+    "mode": "custom"
+  },
+  "jdbc_plugin": {
+    "compatible": true,
+    "installed": true,
+    "latest_protocol_version": 1,
+    "latest_version": "0.1.58",
+    "path": "/var/lib/ambari-dbx/data/plugins/jdbc",
+    "protocol_version": 1,
+    "update_available": false,
+    "version": "0.1.58"
+  },
+  "presto_jdbc_driver_present": true,
+  "quack_jdbc_driver": [
+    {
+      "bundle_id": null,
+      "name": "quack-jdbc-0.14.1.jar",
+      "path": "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar",
+      "size": 300586
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>server_host</name>
+    <value></value>
+    <description>Derived from the assigned DBX_SERVER host; leave empty. The management pack resolves this from Ambari topology for every action.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_port</name>
+    <value>4224</value>
+    <description>TCP port for the DBX Web HTTP listener. DBX binds on 0.0.0.0. Quick Links and the service check use this port. Check the assigned host for conflicts before changing it.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_password</name>
+    <value></value>
+    <description>Mandatory DBX Web login password. It is stored as an Ambari PASSWORD property and injected only into the protected runtime environment file. Minimum eight characters; control characters are rejected. There is no default and no generated password. Changing it requires a service restart.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_public_base_path</name>
+    <value>/</value>
+    <description>URL path prefix served by DBX Web. This package version supports only the root path /. Quick Links are generated for that path; a later package version must add and verify a proxy-aware subpath design.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_web_captcha</name>
+    <value>off</value>
+    <description>DBX Web login CAPTCHA mode: off, auto or always. The default off lets the Ambari service check authenticate with the configured password; DBX still applies its failed-login lockout. With auto, one failed login makes subsequent correct password logins require a CAPTCHA, which blocks the automated service check. Use auto/always only with the documented service-check limitation.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_web_cookie_secure</name>
+    <value>false</value>
+    <description>Whether the DBX session cookie carries the Secure attribute. This package version serves plain HTTP only and accepts only false. HTTPS termination by a reverse proxy and Secure cookies are a later, separately tested feature.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_log_level</name>
+    <value>info</value>
+    <description>RUST_LOG level for the DBX Web server: error, warn, info, debug or trace. Logs go to the systemd journal. Changing this setting requires a service restart; log level is not observable through the service check.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>dbx_disable_password_viewer</name>
+    <value>false</value>
+    <description>When true, DBX sets DBX_DISABLE_PASSWORD_VIEWER=1 so saved connection credentials are not returned to the browser. The default false keeps normal DBX behavior. This is a hardening option, not a substitute for host and network protection.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value>https://dl.dbxio.com/releases/stable/v0.6.81/DBX_0.6.81_x64-browser-static.tar.gz?v=0.6.81</value>
+    <description>Official or internal-mirror URL for the pinned DBX 0.6.81 x86_64 browser-static archive. The archive is always verified against the pinned SHA-256 and size, and installed member files are verified again. A different URL is accepted only if it serves the same archive.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

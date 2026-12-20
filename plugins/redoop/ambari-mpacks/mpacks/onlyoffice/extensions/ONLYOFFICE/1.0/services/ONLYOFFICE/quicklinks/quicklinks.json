@@ -1,0 +1,37 @@
+{
+  "name": "default",
+  "description": "OnlyOffice DocumentServer endpoints",
+  "configuration": {
+    "protocol": {
+      "type": "http"
+    },
+    "links": [
+      {
+        "name": "onlyoffice_healthcheck",
+        "label": "OnlyOffice",
+        "requires_user_name": "false",
+        "component_name": "ONLYOFFICE_DOCUMENTSERVER",
+        "url": "%@://%@:%@/healthcheck",
+        "port": {
+          "http_property": "port",
+          "http_default_port": "80",
+          "regex": "^(\\d+)$",
+          "site": "onlyoffice-env"
+        }
+      },
+      {
+        "name": "onlyoffice_editor",
+        "label": "OnlyOffice Editor",
+        "requires_user_name": "false",
+        "component_name": "ONLYOFFICE_DOCUMENTSERVER",
+        "url": "%@://%@:%@/",
+        "port": {
+          "http_property": "port",
+          "http_default_port": "80",
+          "regex": "^(\\d+)$",
+          "site": "onlyoffice-env"
+        }
+      }
+    ]
+  }
+}

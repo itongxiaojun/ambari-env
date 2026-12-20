@@ -1,0 +1,17 @@
+[Unit]
+Description=Filtered read-only HBase REST gateway for DBX (Ambari HBase)
+After=network-online.target dbx-hbase-rest-backend.service
+Wants=network-online.target dbx-hbase-rest-backend.service
+
+[Service]
+Type=simple
+User=nginx
+Group=nginx
+ExecStart=/usr/sbin/nginx -c /etc/dbx-hbase/nginx.conf -g "daemon off;"
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>enabled</name>
+    <value>false</value>
+    <description>Enable generation of reverse-proxy routes for Ambari service URLs (Quick Links). Disabled by default so an upgrade does not expand exposure unexpectedly.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mode</name>
+    <value>vhost</value>
+    <description>Routing mode. vhost uses one public port and routes by Host header. port assigns one port per component group (requires public_host). path is not supported.</description>
+    <value-attributes><type>string</type><enum-values><enum-value>vhost</enum-value><enum-value>port</enum-value></enum-values></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>base_domain</name>
+    <value></value>
+    <description>Base domain for generated vhosts, for example proxy.example.com. Required in vhost mode. Each component group becomes service-component.base_domain.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>public_scheme</name>
+    <value>http</value>
+    <description>Public scheme. https termination is not implemented in this release.</description>
+    <value-attributes><type>string</type><enum-values><enum-value>http</enum-value></enum-values></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>public_port</name>
+    <value>18080</value>
+    <description>Public listener port used in vhost mode.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>public_host</name>
+    <value></value>
+    <description>Public host name used to build URLs in port mode. Not used in vhost mode.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>include_services</name>
+    <value></value>
+    <description>Optional comma-separated regular expressions selecting services to proxy. Empty means all installed services with parseable Quick Links.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>exclude_services</name>
+    <value></value>
+    <description>Optional comma-separated regular expressions excluding services.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>include_links</name>
+    <value></value>
+    <description>Optional comma-separated regular expressions matching SERVICE/link_name or the URL path. Empty means all non-diagnostic links.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>exclude_links</name>
+    <value></value>
+    <description>Optional comma-separated regular expressions excluding links by SERVICE/link_name or path.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>include_diagnostics</name>
+    <value>false</value>
+    <description>Include diagnostic links such as /jmx, /logs, /stacks, /dump and /zk.jsp. Keep false unless intentionally exposing them.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ambari_source</name>
+    <value>auto</value>
+    <description>Quick Links source. auto uses the Ambari API only when ambari_url, ambari_user and ambari_password are all set, otherwise the local agent stack cache. local avoids any Ambari API credential.</description>
+    <value-attributes><type>string</type><enum-values><enum-value>auto</enum-value><enum-value>local</enum-value><enum-value>api</enum-value></enum-values></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ambari_url</name>
+    <value></value>
+    <description>Optional Ambari Server base URL used to read Quick Links definitions for custom mpack services. Leave empty to use the local agent stack cache.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ambari_user</name>
+    <value></value>
+    <description>Optional read-only Ambari user for the API source.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ambari_password</name>
+    <value></value>
+    <description>Password for ambari_user. Used only for the API source and never written to manifests, logs or generated configuration.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>health_path</name>
+    <value>/</value>
+    <description>Default backend health check path. Component-specific active/standby checks are built in for HDFS NameNode and YARN ResourceManager.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>health_status_regex</name>
+    <value>^(2\d\d|3\d\d|401|403)$</value>
+    <description>Regular expression matched against the backend health check status code.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rewrite_internal_redirects</name>
+    <value>true</value>
+    <description>Rewrite absolute Location redirects that point at cluster hosts so clients stay on the public vhost. Enabled in vhost mode.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>refresh_on_configure</name>
+    <value>true</value>
+    <description>Regenerate the proxy configuration during configure.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>refresh_on_start</name>
+    <value>true</value>
+    <description>Regenerate the proxy configuration before starting or reloading HAProxy.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>reload_on_change</name>
+    <value>true</value>
+    <description>Reload HAProxy when generated routes change and the service is running.</description>
+    <value-attributes><type>boolean</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>port_base</name>
+    <value>18080</value>
+    <description>First port assigned in port mode. Ports already used by HAProxy itself or known management ports are skipped.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

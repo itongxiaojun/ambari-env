@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>nebula-metad.conf</display-name>
+    <value># Managed by Ambari. The topology, listeners, data/log paths and
+# authentication settings are supplied by Ambari basic settings; leave the
+# placeholders in place. This is the complete native Meta Service file.
+#
+# This file is validated before it replaces the previous file. A saved change
+# is applied only after the NEBULA_METAD component is restarted.
+
+########## basics ##########
+--daemonize=false
+--pid_file={{pid_file}}
+
+########## logging ##########
+--log_dir={{log_dir}}
+--minloglevel=0
+--v=0
+--logbufsecs=0
+--redirect_stdout=true
+--stdout_log_file=metad-stdout.log
+--stderr_log_file=metad-stderr.log
+--stderrthreshold=3
+--timestamp_in_logfile_name=true
+
+########## networking ##########
+# Comma separated Meta Server addresses. Ambari supplies every assigned Meta
+# host in sorted order; the value must be identical on all Meta, Storage and
+# Graph hosts.
+--meta_server_addrs={{meta_server_addrs}}
+--local_ip={{local_ip}}
+--port={{metad_port}}
+--ws_ip={{local_ip}}
+--ws_http_port={{metad_http_port}}
+
+########## storage ##########
+# Meta data is persistent. Stopping the service does not delete it.
+--data_path={{data_path}}
+
+########## Misc #########
+--default_parts_num=100
+--default_replica_factor=1
+--heartbeat_interval_secs=10
+--agent_heartbeat_interval_secs=60
+
+############## rocksdb Options ##############
+--rocksdb_wal_sync=true
+</value>
+    <description>Complete native Meta Service configuration. Keep the documented placeholders; the topology, ports, paths and daemon settings are managed by Ambari basic settings. Save a configuration version and restart NEBULA_METAD to apply it.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>nebula-metad.conf</property-file-name>
+      <property-file-type>text</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_hosts</name>
+    <value></value>
+    <description>Comma-separated hosts assigned the DUCKDB_SERVER component. Derived from the Ambari topology; leave empty. A configured value must match the assigned host list exactly.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>listen_host</name>
+    <value>0.0.0.0</value>
+    <description>Quack HTTP listen address. 0.0.0.0 exposes the database on every IPv4 interface and requires network-level protection; 127.0.0.1 limits it to this host. TLS is not provided by this package.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>quack_port</name>
+    <value>9494</value>
+    <description>DuckDB Quack HTTP port. It must be free on the assigned host. The Quack protocol is distinct from PostgreSQL and does not accept psql/JDBC clients.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>database_file</name>
+    <value>duckdb.duckdb</value>
+    <description>DuckDB database file name inside data_directory. It must be a plain file name ending in .duckdb; directories are not allowed. The file and its WAL are managed by the DuckDB process.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/ambari-duckdb</value>
+    <description>Persistent DuckDB data root. The package requires an empty directory or one created by this service, owns it as the duckdb user, and preserves it on stop and definition removal. The database, WAL, temporary files and runtime identity live below this path.</description>
+    <value-attributes><type>directory</type><empty-value-valid>false</empty-value-valid><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>threads</name>
+    <value>4</value>
+    <description>DuckDB worker thread count applied at startup with SET threads. It is stored in the applied-configuration digest; changing it requires restart.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>1024</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>memory_limit</name>
+    <value>2GB</value>
+    <description>DuckDB memory_limit applied at startup, for example 2GB or 512MB. Use a conservative value for the shared lab host; changing it requires restart. DuckDB spill files use the service-owned temporary directory.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>quack_token</name>
+    <value></value>
+    <description>Required Quack authentication token. Use 24 to 128 characters from A-Z, a-z, 0-9, dot, underscore, tilde or hyphen; do not use a default or dictionary value. It is stored only in the Ambari configuration and protected 0600 files, never echoed in observations or command arguments. A token holder has full read/write SQL access because this release does not define per-user authorization.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>binary_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned DuckDB 2.0.1 Linux x86_64 CLI archive. When empty the source.json / install.duckdb.org URL is used. The pinned SHA-512 is always verified.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>quack_extension_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned DuckDB 2.0.1 Linux x86_64 Quack extension gzip. When empty the source.json / extensions.duckdb.org URL is used. The pinned gzip SHA-512 and extracted SHA-256 are always verified.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>httpfs_extension_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned DuckDB 2.0.1 Linux x86_64 httpfs extension gzip. httpfs is required by the Quack client transport and is loaded explicitly so the client never has to auto-install it. When empty the source.json / extensions.duckdb.org URL is used; the pinned gzip SHA-512 and extracted SHA-256 are always verified.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

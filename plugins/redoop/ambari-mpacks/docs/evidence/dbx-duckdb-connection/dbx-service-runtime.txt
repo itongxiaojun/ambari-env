@@ -1,0 +1,10 @@
+dbx_service=active
+LISTEN 0      128                  0.0.0.0:4224       0.0.0.0:*          
+dropin_files:
+jre21_java_net_http:
+java.net.http@21.0.13.1
+java.sql@21.0.13.1
+quack_driver_sha256:
+8a4dbe8586c2b083514133b724a9e24251fd8a61ac50dd353c535038640bfb19  /var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar
+jdbc_plugin_version:
+0.1.58

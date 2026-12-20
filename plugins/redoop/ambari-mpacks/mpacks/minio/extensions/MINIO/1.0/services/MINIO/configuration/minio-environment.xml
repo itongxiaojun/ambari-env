@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>minio.env</display-name>
+    <value># Native MinIO 2021-04-22 environment. Save a version and restart to apply.
+MINIO_BROWSER='on'
+MINIO_REGION_NAME='us-east-1'
+MINIO_API_REQUESTS_MAX='0'
+MINIO_API_REQUESTS_DEADLINE='10s'
+MINIO_COMPRESS_ENABLE='off'
+MINIO_COMPRESS_EXTENSIONS='.txt,.log,.csv,.json,.tar,.xml,.bin'
+MINIO_COMPRESS_MIME_TYPES='text/*,application/json,application/xml'
+MINIO_UPDATE='off'
+</value>
+    <description>Complete environment configuration for the pinned MinIO 2021-04-22 server. Root credentials, listener and data directory remain in Basic Settings. The legacy browser is served on the API port at /minio/ when MINIO_BROWSER is on.</description>
+    <value-attributes>
+      <type>content</type>
+      <empty-value-valid>true</empty-value-valid>
+      <property-file-name>minio.env</property-file-name>
+      <property-file-type>environment</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

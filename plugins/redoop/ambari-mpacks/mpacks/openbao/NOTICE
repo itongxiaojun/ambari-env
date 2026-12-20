@@ -1,0 +1,10 @@
+Apache Ambari OpenBao Service Extension
+Copyright 2026 The Apache Software Foundation
+
+This product includes software developed by the OpenBao project
+(https://openbao.org/), licensed under the Mozilla Public License 2.0.
+The OpenBao 2.7.4 Linux amd64 release archive is installed unmodified from
+https://github.com/openbao/openbao/releases/tag/v2.7.4 and verified by its
+published SHA-256 digest before extraction.
+
+Apache Ambari is licensed under the Apache License 2.0.

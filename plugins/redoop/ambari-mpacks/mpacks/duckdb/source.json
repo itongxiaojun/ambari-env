@@ -1,0 +1,54 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "software": "DuckDB",
+  "software_version": "2.0.1",
+  "software_license": "MIT",
+  "upstream_repository": "https://github.com/duckdb/duckdb",
+  "source_tag": "v2.0.1",
+  "source_commit": "8d78114e90a53823803660bf821f6073ac87da8c",
+  "release_date": "2026-11-20",
+  "reported_version": "v2.0.1 (Cyanoptera) 8d78114e90",
+  "binary": {
+    "url": "https://install.duckdb.org/v2.0.1/duckdb-cli-linux-amd64.tar.gz",
+    "official_url": "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-linux-amd64.tar.gz",
+    "sha512": "e7ea23dc7f13bb9bc09e59b4ac0af2722de5d4ed3b95e3c6d9d83b8c94cf0880ab8c0467ada60ef1ddc7e3438eeb1ec8325351c4e3b1def7bd87a6a8dfa49a77",
+    "sha256": "b676268be4d39e4e41a904442c9796c9914e645cc085c7505f048f2c992b5eca",
+    "size_bytes": 24797496,
+    "archive_member": "duckdb",
+    "installed_sha256": "47d96c334a04beb3b6b9d6571eb49b97af9f6ab2d4f96d4d8eb9a3f406962117",
+    "installed_size_bytes": 78117056
+  },
+  "extensions": {
+    "quack": {
+      "name": "quack",
+      "url": "https://extensions.duckdb.org/v2.0.1/linux_amd64/quack.duckdb_extension.gz",
+      "gzip_sha512": "afc476e447f95226eec6187d164525175075786c835ea938794aefb1358948ce694ea969d4762c591a10e0c020d3451e1f3468f44bf2b7eae3e74fc1743e6b52",
+      "gzip_sha256": "f213adc7c1a810599604f39f1d9a4bdbc70f366dd159883092ef72d223fab9b5",
+      "gzip_size_bytes": 19252446,
+      "sha512": "b855c86ad57cbea6c2ff19a2a1bf1a476c74ee0c4cffe49f4265df91cffd5f6b9251eb223116dd3ff9fee6ced1375ad8e7655800521a525533f8ca9c61418499",
+      "sha256": "3b6d81cbde2e5296ad389fed6a880fad5e331a3f6c6237a7c4c9fe5c91d91a5d",
+      "size_bytes": 60038054
+    },
+    "httpfs": {
+      "name": "httpfs",
+      "url": "https://extensions.duckdb.org/v2.0.1/linux_amd64/httpfs.duckdb_extension.gz",
+      "gzip_sha512": "4d90137ad04136b2b816b75fbc8da2f2713b674517510eee2348d0b8a1f2943ba3bc690f77d2dee3d70ec102bdae930e3ce44b1c8021425d2dc92be792b0c5df",
+      "gzip_sha256": "c88a9686336b93d2cde3ef574ad7101f1c7be5396a2af8a6eb53c9cad1db2dc2",
+      "gzip_size_bytes": 8521226,
+      "sha512": "fcf3257e2ca8deed2c35401dccb49ffbe6c9ae8bafddaf9dd85fe5b35c94edccbbaad7be5125224df42bdf6de9609705bdbafdc981b86a97bdc69e91cd01dc7e",
+      "sha256": "b66f800b84197768a9cc4d65c293d824c94f37f04b3d640c970d2e79aad8f7b0",
+      "size_bytes": 26161078
+    }
+  },
+  "topology": "MULTI_NODE_INDEPENDENT_QUACK",
+  "default_port": 9494,
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

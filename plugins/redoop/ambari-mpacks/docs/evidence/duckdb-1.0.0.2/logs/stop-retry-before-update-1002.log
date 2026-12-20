@@ -1,0 +1,5 @@
+{"event": "state_submitted", "http": 202, "request_id": 1035, "state": "INSTALLED"}
+{"context": "", "event": "poll", "label": "STOP", "request_id": 1035, "status": "PENDING"}
+{"context": "", "event": "poll", "label": "STOP", "request_id": 1035, "status": "COMPLETED"}
+{"command": "STOP", "event": "task", "host": "node4.ambari-cluster.local", "id": 2370, "request_id": 1035, "role": "DUCKDB_SERVER", "status": "COMPLETED", "structured_out": {"software_observation": {"action": "stop", "definition_snapshot": "b52f01604564f63383652464173f21f7b42bfe9aaa1d7dc9e21ba95b520a17bb", "execution_id": "5365c1ef-c681-4e31-8e8c-d13af1e2fdd4", "observations": {"stop": {"database_preserved": "/var/lib/ambari-duckdb/duckdb.duckdb", "host": "node4.ambari-cluster.local", "systemd": {"active_state": "inactive", "job": {"job_id": 5559, "job_path": "/org/freedesktop/systemd1/job/5559", "result": "done", "unit": "ambari-duckdb.service"}, "unit": "ambari-duckdb.service"}}}, "outcome": "APPLIED", "schema_version": 1, "task_id": 2370}}}
+{"event": "stop_result", "status": "COMPLETED"}

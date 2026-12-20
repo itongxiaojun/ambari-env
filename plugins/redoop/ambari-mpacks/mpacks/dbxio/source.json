@@ -1,0 +1,46 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "DBX/1.0",
+  "service": "DBX",
+  "component": "DBX_SERVER",
+  "software": "DBX",
+  "software_version": "0.6.81",
+  "build_version": "0.6.81-beta.20261214.1",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/t8y2/dbx",
+  "tag": "v0.6.81",
+  "source_commit": "b7755a8a0dba6a73c925f3a16833050edbd0eb62",
+  "source": {
+    "url": "https://dl.dbxio.com/releases/stable/v0.6.81/DBX_0.6.81_x64-browser-static.tar.gz?v=0.6.81",
+    "sha256": "cea7eeddb65cd189eda66e348250ca9d088d5d672ddb9d0352d2832217ec88a2",
+    "size_bytes": 51807374,
+    "archive_prefix": "dbx-linux-x64-browser-static",
+    "required_files": [
+      "dbx",
+      "bin/dbx-web-bin",
+      "README.txt"
+    ],
+    "file_sha256": {
+      "dbx": "2d571c1d72241ab3a3f505e39bce33024922641022bc2ab018d918dbf714c876",
+      "bin/dbx-web-bin": "46f50c6d7103f6949af520bb47a4e068d1378a09c59bd4b900449eb192b45394",
+      "README.txt": "363d3963aedfe66576a21d7737bc7e5c6ee02dfb475edf430bf48a2a1c3b690f"
+    },
+    "symlinks": {
+      "dbx-web": "dbx"
+    }
+  },
+  "binaries": {
+    "dbx-web-bin": "46f50c6d7103f6949af520bb47a4e068d1378a09c59bd4b900449eb192b45394"
+  },
+  "topology": "SINGLE_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

@@ -1,0 +1,8 @@
+Apache Ambari ONLYOFFICE Docs Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, ONLYOFFICE Docs Community
+(DocumentServer) 9.0.2 from the official GitHub Release RPM. ONLYOFFICE Docs is
+licensed under AGPL-3.0; the RPM and any downloaded files retain their own
+licenses and notices. This pack does not relicense ONLYOFFICE software and
+does not provide enterprise or commercial edition features.

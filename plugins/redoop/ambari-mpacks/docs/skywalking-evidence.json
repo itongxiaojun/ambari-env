@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "service": "SKYWALKING",
+  "extension": "SKYWALKING/1.0",
+  "package": {
+    "name": "skywalking",
+    "version": "1.0.0.0",
+    "software": "Apache SkyWalking",
+    "software_version": "11.1.0"
+  },
+  "date": "2026-12-19",
+  "cluster": "ambari-cluster",
+  "stack": "BIGTOP/3.3.0",
+  "host": "node1.ambari-cluster.local",
+  "validation": {
+    "static": {
+      "files": 15,
+      "validation": "STATIC",
+      "version": "1.0.0.0"
+    },
+    "package_tests": {
+      "count": 14,
+      "python_3_14_3": "OK",
+      "python_3_6_8": "OK"
+    },
+    "full_suite": {
+      "tests": 864,
+      "failures": 9,
+      "errors": 6,
+      "baseline_tests": 850,
+      "baseline_failures": 9,
+      "baseline_errors": 6,
+      "same_failure_and_error_test_names": true
+    },
+    "deterministic_build": true
+  },
+  "artifacts": {
+    "plugin": {
+      "name": "skywalking-1.0.0.0.tar.gz",
+      "sha256": "4f7e480f76b5dc751fd9ba02306e3ba1aa0c69ee47048c05d58a13ad94bd5e40"
+    },
+    "bundle": {
+      "name": "skywalking-mpackstore.bundle.tar.gz",
+      "sha256": "73f00bc8703c699585efd9b13fd6e574ce293522239fb8c8d12888852a2c20ac"
+    },
+    "program": {
+      "name": "apache-skywalking-apm-11.1.0-bin.tar.gz",
+      "sha256": "c9c3593ee38bc6c1a0f576e4f064f6c9f62a1214a37e0e6584cad994e9ad2156",
+      "sha512": "1ba4de809d9a4c6c0ed71cbf89e6773d4fce07c3829e3a5d7c83158839ea91be1d7d6cb9d4ad436907287870dd14c0d60ec8f48089dbba2560a336cfe20e2439"
+    }
+  },
+  "operations": {
+    "import": {
+      "id": "72543609-9e67-493f-a96f-21f330bdde60",
+      "plan_digest": "d048359c3612f6581def17aece38fe9d2c358460cde129090065101dac9cca5a",
+      "effective_snapshot": "1e0f1a8ccd426cdf2b19be6e8b4df435658650814157f26adb52ddf59c370385",
+      "phase": "SUCCEEDED"
+    },
+    "enable": {
+      "plan_id": "7d1c927b-9918-49d8-b002-326945e26d00",
+      "plan_digest": "1b1112554b85b6ecfaf45baf7171704aaeb611ab4506a830d31a897e15b30313",
+      "id": "3a907647-44f0-4249-abb0-43735bd49280",
+      "effective_snapshot": "10442c205ed2f01cbf663030fda6718729c6c93dca5344850e635da054704952",
+      "phase": "SUCCEEDED"
+    },
+    "bind": {
+      "plan_id": "134f390b-e093-4595-8ab6-1515053576e7",
+      "plan_digest": "9fdf064e3952dd84f4c1d6942ea04e920590c68370c9b86c8ca70ef4e3a7e08b",
+      "id": "0e2661ea-71e6-4367-9f76-62a2c974cbb4",
+      "binding": "BIGTOP/3.3.0 <-> SKYWALKING/1.0",
+      "effective_snapshot": "c602493322747c041b92cfc60e9b8fc76e038c0cfaa3f218f2463e55dac1ef32",
+      "phase": "SUCCEEDED"
+    }
+  },
+  "requests": [
+    {"id": 1104, "purpose": "start existing Elasticsearch", "status": "COMPLETED"},
+    {"id": 1150, "purpose": "ADD_SERVICE SKYWALKING", "status": "COMPLETED"},
+    {"id": 1153, "purpose": "start attempt", "status": "FAILED", "note": "OAP did not become ready; Elasticsearch index creation ClosedSessionException"},
+    {"id": 1154, "purpose": "start attempt", "status": "FAILED", "note": "OAP did not become ready"},
+    {"id": 1155, "purpose": "start attempt", "status": "FAILED", "note": "Elasticsearch index creation ResponseTimeoutException"},
+    {"id": 1156, "purpose": "start attempt", "status": "FAILED", "note": "ResponseTimeoutException and resource_already_exists_exception"},
+    {"id": 1157, "purpose": "start attempt after ES watermark adjustment", "status": "COMPLETED"},
+    {"id": 1158, "purpose": "SERVICE_CHECK", "status": "COMPLETED", "task_id": 3108, "exit_code": 0},
+    {"id": 1159, "purpose": "VERSION_CHECK", "status": "COMPLETED", "task_id": 3109, "exit_code": 0},
+    {"id": 1160, "purpose": "stop service", "status": "COMPLETED"},
+    {"id": 1161, "purpose": "SERVICE_CHECK while stopped", "status": "FAILED", "task_id": 3111, "error": "SkyWalking unit is not active on node1.ambari-cluster.local"},
+    {"id": 1162, "purpose": "start service", "status": "COMPLETED"},
+    {"id": 1165, "purpose": "SERVICE_CHECK after saved config drift", "status": "FAILED", "task_id": 3152, "error": "SkyWalking saved configuration has not been applied on node1.ambari-cluster.local"},
+    {"id": 1166, "purpose": "stop service to apply drifted config", "status": "COMPLETED"},
+    {"id": 1167, "purpose": "start service with drifted config", "status": "COMPLETED"},
+    {"id": 1168, "purpose": "SERVICE_CHECK after drift application", "status": "COMPLETED", "task_id": 3155, "exit_code": 0},
+    {"id": 1169, "purpose": "VERSION_CHECK after drift application", "status": "FAILED", "note": "Ambari Agent resource download Connection refused (transient environment failure)"},
+    {"id": 1171, "purpose": "VERSION_CHECK retry", "status": "COMPLETED", "task_id": 3202, "exit_code": 0},
+    {"id": 1175, "purpose": "stop service to restore config", "status": "COMPLETED"},
+    {"id": 1176, "purpose": "start service with restored config", "status": "COMPLETED"},
+    {"id": 1177, "purpose": "final SERVICE_CHECK", "status": "COMPLETED", "task_id": 3254, "exit_code": 0},
+    {"id": 1178, "purpose": "final VERSION_CHECK", "status": "COMPLETED", "task_id": 3255, "exit_code": 0}
+  ],
+  "final_state": {
+    "service": "STARTED",
+    "component": "STARTED",
+    "systemd_unit": "ambari-skywalking-oap.service",
+    "systemd_state": "active",
+    "healthcheck_http_status": 200,
+    "runtime": {
+      "configuration_sha256": "eeb3886cd59eb48e58da4e4baf76f73cffddcb791e5ac263d8afa863c74fab78",
+      "environment_sha256": "a3eead889e1391088f823834eca83058a230b5b9b004589eef1148f33327ccf3",
+      "started_marker_runtime_sha256": "55b931992c2d5f6ca2d98b67aec53e27f449afe11375dca5cfe3f245c8df79e1",
+      "java_home": "/usr/lib/jvm/java-17-openjdk-17.0.21.1.2-2.1.el8_10.x86_64",
+      "rest_port": 12800,
+      "grpc_port": 11800,
+      "storage": "https://node1.ambari-cluster.local:9200",
+      "storage_namespace": "skywalking",
+      "storage_authenticated": true
+    }
+  },
+  "elasticsearch": {
+    "version": "8.19.5",
+    "indices_green": [
+      "skywalking_log-20261218",
+      "skywalking_metrics-all-20261218",
+      "skywalking_browser_error_log-20261218",
+      "skywalking_zipkin_span-20261218",
+      "skywalking_segment-20261218",
+      "skywalking_otlp_span-20261218",
+      "skywalking_records-all-20261218",
+      "skywalking_gen_ai_evaluation_record-20261218",
+      "skywalking_ai_agent_session_flow-20261218",
+      "skywalking_ai_agent_session_data-20261218",
+      "skywalking_management"
+    ],
+    "environment_changes": [
+      "started the existing ELASTICSEARCH service (request 1104)",
+      "created dedicated Elasticsearch file user skywalking with superuser role for this lab",
+      "created /etc/skywalking/ambari/es-truststore.jks from the Elasticsearch CA certificate",
+      "set transient disk watermarks low=97%, high=98%, flood_stage=99% while the data filesystem was above the default high watermark"
+    ]
+  },
+  "nexus": {
+    "repository": "raw",
+    "base_path": "ambari-env/skywalking",
+    "plugin_path": "ambari-env/skywalking/1.0.0.0/",
+    "program_path": "ambari-env/skywalking/11.1.0/",
+    "anonymous_get_verified": true,
+    "all_sha256_matched": true,
+    "files": [
+      "1.0.0.0/INSTALL.md",
+      "1.0.0.0/LICENSE",
+      "1.0.0.0/NOTICE",
+      "1.0.0.0/README.md",
+      "1.0.0.0/SHA256SUMS",
+      "1.0.0.0/skywalking-1.0.0.0.tar.gz",
+      "1.0.0.0/skywalking-acceptance.md",
+      "1.0.0.0/skywalking-mpackstore.bundle.tar.gz",
+      "11.1.0/apache-skywalking-apm-11.1.0-bin.tar.gz",
+      "11.1.0/apache-skywalking-apm-11.1.0-bin.tar.gz.sha512",
+      "11.1.0/README.md",
+      "11.1.0/SHA256SUMS"
+    ]
+  },
+  "limitations": [
+    "browser UI acceptance not performed",
+    "single OAP; no HA, OAP TLS, authentication or authorization",
+    "SkyWalking 11.1.0 OAP distribution has no UI",
+    "Elasticsearch file user is superuser for this lab",
+    "Elasticsearch transient disk watermark settings remain elevated; production should expand or clean the data disk and restore normal thresholds"
+  ]
+}

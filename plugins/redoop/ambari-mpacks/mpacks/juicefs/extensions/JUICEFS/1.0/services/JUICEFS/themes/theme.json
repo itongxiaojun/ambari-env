@@ -1,0 +1,219 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "Edit JuiceFS FUSE mount options as a content document; Basic Settings retains the metadata engine, storage, paths and credentials.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "juicefs-options",
+                  "display-name": "juicefs-options",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "juicefs-options-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "juicefs-env",
+                  "display-name": "juicefs-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "juicefs-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "juicefs-options/content",
+          "subsection-name": "juicefs-options-fields"
+        },
+        {
+          "config": "juicefs-env/client_hosts",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/metadata_url",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/metadata_password",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/volume_name",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/storage",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/bucket",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/access_key",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/secret_key",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/mount_point",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/cache_dir",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/hadoop_conf_dir",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/adopt_existing_volume",
+          "subsection-name": "juicefs-env-fields"
+        },
+        {
+          "config": "juicefs-env/source_url",
+          "subsection-name": "juicefs-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "juicefs-options/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "juicefs-env/client_hosts",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/metadata_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/metadata_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "juicefs-env/volume_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/storage",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/bucket",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/access_key",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "juicefs-env/secret_key",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "juicefs-env/mount_point",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/cache_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/hadoop_conf_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/adopt_existing_volume",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "juicefs-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

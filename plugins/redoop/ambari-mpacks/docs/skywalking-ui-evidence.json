@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "status": "DEPLOYED_ACCEPTED",
+  "cluster": "ambari-cluster",
+  "host": "node1.ambari-cluster.local",
+  "service": {
+    "name": "SKYWALKING",
+    "state": "STARTED",
+    "components": [
+      {
+        "name": "SKYWALKING_SERVER",
+        "host_component_state": "STARTED"
+      },
+      {
+        "name": "SKYWALKING_UI",
+        "host_component_state": "STARTED"
+      }
+    ],
+    "host_component_count": 2
+  },
+  "package": {
+    "name": "skywalking",
+    "final_version": "1.1.0.1",
+    "design_deployed_version": "1.1.0.0",
+    "active_release": "skywalking/1.1.0.1",
+    "effective_snapshot": "eace2cc89699d721f21732bd5f2b8d701cbbe97c9adc6710c9966c040a50f69b",
+    "generation": 295
+  },
+  "software": {
+    "oap": "11.1.0",
+    "horizon_ui": "1.1.0",
+    "nodejs": "24.24.0",
+    "jdk": "17"
+  },
+  "ports": {
+    "ui": 18082,
+    "oap_rest": 12800,
+    "oap_grpc": 11800,
+    "oap_admin": 17128,
+    "haproxy_route": 18123
+  },
+  "configuration": {
+    "skywalking_env_tag": "SKYWALKING_UI_DEPLOY_1797645936",
+    "ui_templates_mode": "live",
+    "ui_port": 18082,
+    "ui_admin_username": "admin",
+    "admin_password_file": "/home/fireflyer/.config/skywalking-ui-admin.pw",
+    "admin_hash_file": "/home/fireflyer/.config/skywalking-ui-admin.hash",
+    "oap_admin_templates": {
+      "count": 420,
+      "bytes": 1519756
+    }
+  },
+  "migration": {
+    "user_selected_path": "方案 B：保留单服务架构，停止/删除旧 SKYWALKING 元数据后重新添加 OAP+UI",
+    "direct_update_rejected": {
+      "code": "UNSUPPORTED_OPERATION",
+      "message": "Changing an in-use component set requires an explicit migration"
+    },
+    "backup_directory": "/home/fireflyer/skywalking-ui-migration-backup-20261219",
+    "backup_protected": true,
+    "backup_includes": [
+      "service/config JSON",
+      "OAP /etc and unit archive",
+      "Ambari database dump",
+      "SHA256SUMS"
+    ],
+    "backup_ambari_db_dump_size": "394M",
+    "elasticsearch_data_deleted": false
+  },
+  "artifacts": {
+    "1.1.0.1": {
+      "archive": "skywalking-1.1.0.1.tar.gz",
+      "archive_sha256": "68269585a467c201bf8264a9bc586b34f1faf2b3134d751faa6d186d1ed63338",
+      "bundle": "mpackstore.bundle.tar.gz",
+      "bundle_sha256": "0797644dcd3293a1104d19be4b9fb2e7a3f3f4b1afdff5f7ea64af3047e78aae",
+      "archive_files": 28
+    },
+    "1.1.0.0": {
+      "archive": "skywalking-1.1.0.0.tar.gz",
+      "archive_sha256": "fac6ff154cf9b67f757338a31323c914a2609136aa20f48fb3cb17a8380e2116",
+      "bundle": "mpackstore.bundle.tar.gz",
+      "bundle_sha256": "3fb25f60a72330949281544c9d32d308b5730b11f2eacc21adc23906f49a9532"
+    }
+  },
+  "tests": {
+    "static_validation": {
+      "files": 20,
+      "version": "1.1.0.1"
+    },
+    "package_tests": {
+      "count": 25,
+      "python": [
+        "3.14.3",
+        "3.6.8"
+      ],
+      "status": "OK"
+    },
+    "full_suite": {
+      "count": 875,
+      "failures": 9,
+      "errors": 6,
+      "skywalking_tests": "25 passed"
+    },
+    "deterministic_build": true
+  },
+  "operations": {
+    "import_1_1_0_0": {
+      "id": "331507b6-b492-4503-8782-73dd9fd47cb5",
+      "phase": "SUCCEEDED",
+      "generation": 292
+    },
+    "update_1_1_0_0": {
+      "id": "627ee93a-3834-4eeb-9e3c-6387957d3d93",
+      "phase": "SUCCEEDED",
+      "generation": 293
+    },
+    "import_1_1_0_1": {
+      "id": "d9673067-7720-4b55-9c59-75b9ec060b94",
+      "phase": "SUCCEEDED",
+      "generation": 294
+    },
+    "update_1_1_0_1": {
+      "id": "81584a7f-ccd9-4014-ac6f-9903fa8d0192",
+      "phase": "SUCCEEDED",
+      "generation": 295
+    }
+  },
+  "requests": {
+    "stop_old_service": {
+      "id": 1222,
+      "task": 3323,
+      "status": "COMPLETED"
+    },
+    "add_service": {
+      "id": 1223,
+      "tasks": [
+        3324,
+        3325
+      ],
+      "status": "COMPLETED"
+    },
+    "start_1_1_0_0": {
+      "id": 1226,
+      "tasks": [
+        3326,
+        3327
+      ],
+      "status": "COMPLETED"
+    },
+    "service_check_1_1_0_0_failed": {
+      "id": 1227,
+      "task": 3328,
+      "status": "FAILED"
+    },
+    "first_haproxy_refresh": {
+      "id": 1228,
+      "task": 3329,
+      "status": "COMPLETED"
+    },
+    "final_service_check": {
+      "id": 1229,
+      "task": 3330,
+      "status": "COMPLETED"
+    },
+    "final_version_check_oap": {
+      "id": 1230,
+      "task": 3331,
+      "status": "COMPLETED"
+    },
+    "final_version_check_ui": {
+      "id": 1231,
+      "task": 3332,
+      "status": "COMPLETED"
+    },
+    "final_haproxy_refresh": {
+      "id": 1232,
+      "task": 3333,
+      "status": "COMPLETED"
+    },
+    "final_haproxy_service_check": {
+      "id": 1233,
+      "task": 3334,
+      "status": "COMPLETED"
+    }
+  },
+  "failed_check": {
+    "request": 1227,
+    "task": 3328,
+    "error": "SkyWalking UI verification failed on node1.ambari-cluster.local: SkyWalking OAP admin template API returned an invalid response",
+    "root_cause": "live mode OAP /ui-management/templates returned 420 templates (~1519756 bytes), exceeding the 1 MiB small-health MAX_RESPONSE cap in 1.1.0.0",
+    "fixed_in": "1.1.0.1"
+  },
+  "verification": {
+    "oap": {
+      "configuration_applied": true,
+      "storage_authenticated": true,
+      "rest_health": 200,
+      "admin_templates": 200
+    },
+    "ui": {
+      "health_http": 200,
+      "health_status": "ok",
+      "version": "1.1.0",
+      "templates_mode": "live",
+      "root_http": 200
+    },
+    "haproxy": {
+      "portal_links_before": 33,
+      "portal_links_after": 33,
+      "skywalking_label": "SkyWalking UI",
+      "skywalking_url": "http://192.168.100.103:18123/",
+      "other_link_urls_unchanged": true,
+      "manifest_sha256": "38047529ea07db06054885b95ebb8b371135ed09544b646651dcc687b4adcc45"
+    },
+    "login_via_portal": {
+      "http": 200,
+      "auth_source": "local",
+      "username": "admin",
+      "roles": [
+        "admin"
+      ],
+      "landing_route": "/operate/cluster",
+      "api_auth_me_http": 200,
+      "api_cluster_state_http": 200,
+      "root_http": 200
+    },
+    "local_workspace_route": {
+      "api_health_http": 200,
+      "root_http": 200
+    }
+  },
+  "not_executed": [
+    "Nexus publication of 1.1.0.1",
+    "browser click-through UI acceptance",
+    "additional OAP/UI restart after the 1.1.0.1 definition-only update"
+  ],
+  "limitations": [
+    "No UI HA, multi-instance session sharing, LDAP/SSO, AI/MCP management, login audit or debug wire log",
+    "cookieSecure=false for the current HTTP lab portal"
+  ]
+}

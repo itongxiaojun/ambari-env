@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>observer_hosts</name>
+    <value></value>
+    <description>Comma-separated OCEANBASE_SERVER hosts. Derived from the Ambari topology; leave empty. A configured list must match the assigned hosts exactly. Adding or removing hosts after bootstrap is not supported by this release.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cluster_name</name>
+    <value>ambari_oceanbase</value>
+    <description>OceanBase cluster application name passed with -n. It must match [A-Za-z][A-Za-z0-9_]{0,63} and is immutable after bootstrap.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cluster_id</name>
+    <value>1</value>
+    <description>OceanBase cluster ID passed with -c. It is immutable after bootstrap and must not be changed on a running cluster.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>4294967295</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_port</name>
+    <value>2881</value>
+    <description>OceanBase observer MySQL protocol SQL port passed with -p. It must be free on every assigned host and distinct from rpc_port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>rpc_port</name>
+    <value>2882</value>
+    <description>OceanBase observer RPC port passed with -P. It must be free on every assigned host and distinct from mysql_port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>memory_limit</name>
+    <value>4G</value>
+    <description>Observer memory_limit capacity passed through -o. Must be at least 2G and greater than system_memory. It is verified against GV$OB_PARAMETERS by the service check.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>system_memory</name>
+    <value>1G</value>
+    <description>Observer system_memory capacity reserved for the sys tenant. Must be at least 512M and lower than memory_limit.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>datafile_size</name>
+    <value>2G</value>
+    <description>Initial observer datafile_size capacity. Existing cluster data is preserved; shrinking it on an existing data directory is not validated by this release.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>log_disk_size</name>
+    <value>4G</value>
+    <description>Observer clog/log_disk_size capacity. Existing cluster logs are preserved across stop and restart.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cpu_count</name>
+    <value>2</value>
+    <description>Observer cpu_count. Choose a value that fits the assigned host and leaves capacity for existing cluster services.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>4096</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>min_full_resource_pool_memory</name>
+    <value>1G</value>
+    <description>Minimum full resource pool memory rendered as __min_full_resource_pool_memory. OceanBase 4.4.2 rejects values below 1G.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/ambari-oceanbase/data</value>
+    <description>Persistent OceanBase data root below /var/lib/ambari-oceanbase/. The observer store is DATA_DIRECTORY/store with clog, slog, ilog and sstable subdirectories. Stop, uninstall or definition removal never deletes it.</description>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value>http://192.168.100.103:8081/repository/raw/ambari-env/oceanbase/1.0.0.2/oceanbase-ce-4.4.2.3-103000052026090811.el8.x86_64.rpm</value>
+    <description>HTTP(S) source of the pinned OceanBase CE 4.4.2.3 EL8 x86_64 RPM. The default is the verified internal Nexus raw mirror; the official oceanbase mirror URL may be restored if needed. Every download is verified against the fixed 178,018,816-byte size and SHA-256 bbdb9d3887fee13a8d93da8b6c588babebfa5c9a44a814e3a6d51c27be59161e before extraction; the observer binary is verified again against its own pinned SHA-256.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>root_password</name>
+    <value></value>
+    <description>Mandatory sys tenant root password used to initialize ALTER USER after bootstrap and by the service check. Use 12 to 128 characters with lowercase, uppercase and a digit and no line breaks. The value is never written to package files, runtime documents, logs or observations. Changing this property after the database is bootstrapped does not rotate the database password; the service reports the drift and requires an explicit manual rotation.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

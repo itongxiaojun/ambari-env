@@ -1,0 +1,268 @@
+{
+  "name": "default",
+  "description": "Edit the complete native local.json content; connection values and credentials remain in Basic Settings.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "onlyoffice-settings",
+                  "display-name": "onlyoffice-settings",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "onlyoffice-settings-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "onlyoffice-env",
+                  "display-name": "onlyoffice-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "onlyoffice-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "onlyoffice-settings/content",
+          "subsection-name": "onlyoffice-settings-fields"
+        },
+        {
+          "config": "onlyoffice-env/server_host",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/scheme",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/port",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/jwt_secret",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/db_host",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/db_port",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/db_name",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/db_user",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/db_password",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/rabbitmq_host",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/rabbitmq_port",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/rabbitmq_vhost",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/rabbitmq_user",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/rabbitmq_password",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/redis_host",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/redis_port",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/redis_password",
+          "subsection-name": "onlyoffice-env-fields"
+        },
+        {
+          "config": "onlyoffice-env/source_url",
+          "subsection-name": "onlyoffice-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "onlyoffice-settings/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "onlyoffice-env/server_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/scheme",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/jwt_secret",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "onlyoffice-env/db_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/db_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/db_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/db_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/db_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "onlyoffice-env/rabbitmq_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/rabbitmq_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/rabbitmq_vhost",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/rabbitmq_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/rabbitmq_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "onlyoffice-env/redis_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/redis_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "onlyoffice-env/redis_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "onlyoffice-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

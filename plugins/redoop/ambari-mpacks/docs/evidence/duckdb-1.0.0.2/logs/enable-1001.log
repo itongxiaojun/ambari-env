@@ -1,0 +1,4 @@
+{"digest": "2149fff9c76541484dbb31aa6b11e000f56bda917b2a6770431571077c977884", "event": "plan", "id": "16c84bca-b0cf-4765-b38f-525b3521d640"}
+{"event": "operation", "generation": 240, "id": "9d091d54-b3e5-4b84-ab23-65c7e26f26a0", "phase": "ACCEPTED"}
+{"event": "operation_poll", "generation": 240, "phase": "SUCCEEDED"}
+{"effective_snapshot": "b52f01604564f63383652464173f21f7b42bfe9aaa1d7dc9e21ba95b520a17bb", "error_code": null, "event": "enable_result", "generation": 240, "phase": "SUCCEEDED"}

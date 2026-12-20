@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>config.properties</display-name>
+    <value># Edit the native configuration below. Save a version and restart to apply.
+query.max-memory=512MB
+query.max-memory-per-node=256MB
+query.max-history=100
+query.max-length=1000000
+query.max-stage-count=150
+query.max-run-time=100d
+task.concurrency=4
+node-scheduler.include-coordinator=true
+</value>
+    <description>Complete properties configuration. Existing scalar properties are converted using their current values when opening the current configuration version. Management identity and listener settings remain in Basic Settings.</description>
+    <value-attributes><type>content</type><empty-value-valid>true</empty-value-valid><property-file-name>config.properties</property-file-name><property-file-type>properties</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

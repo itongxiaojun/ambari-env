@@ -1,0 +1,136 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit the native SkyWalking OAP environment and JVM options; Basic Settings retains the listener, storage endpoint, credentials, paths and sizing.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 2,
+              "sections": [
+                {
+                  "name": "skywalking-oap-env",
+                  "display-name": "skywalking-oap-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "skywalking-oap-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "skywalking-jvm",
+                  "display-name": "skywalking-jvm",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "skywalking-jvm-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "skywalking-env",
+                  "display-name": "skywalking-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "skywalking-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "skywalking-oap-env/content", "subsection-name": "skywalking-oap-env-fields"},
+        {"config": "skywalking-jvm/content", "subsection-name": "skywalking-jvm-fields"},
+        {"config": "skywalking-env/server_host", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/rest_port", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/grpc_port", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_host", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_port", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_protocol", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_namespace", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_user", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_password", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_truststore_path", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/storage_truststore_password", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/java_home", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/heap_size", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/metaspace_size", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/data_directory", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/log_directory", "subsection-name": "skywalking-env-fields"},
+        {"config": "skywalking-env/source_url", "subsection-name": "skywalking-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "skywalking-oap-env/content", "widget": {"type": "text-area"}},
+      {"config": "skywalking-jvm/content", "widget": {"type": "text-area"}},
+      {"config": "skywalking-env/server_host", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/rest_port", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/grpc_port", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_host", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_port", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_protocol", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_namespace", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_user", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_password", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_truststore_path", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/storage_truststore_password", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/java_home", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/heap_size", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/metaspace_size", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/data_directory", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/log_directory", "widget": {"type": "text-field"}},
+      {"config": "skywalking-env/source_url", "widget": {"type": "text-field"}}
+    ]
+  }
+}

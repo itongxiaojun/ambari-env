@@ -1,0 +1,22 @@
+Apache Ambari
+Copyright 2011-2013 The Apache Software Foundation
+
+This product includes software developed at The Apache Software
+Foundation (http://www.apache.org/).
+
+Resource management library derived from Kokki, which is under following copyright:
+
+Copyright (c) 2009 Samuel Stauffer <samuel@descolada.com>
+All rights reserved.
+
+Jinja2 and MarkupSafe, used by the resource management library:
+
+Copyright 2007 Pallets
+Copyright 2010 Pallets
+
+Apache Gravitino
+Copyright 2017-2026 The Apache Software Foundation
+
+This management pack installs the official Apache Gravitino 1.3.0 binary
+distribution at runtime. That distribution retains its own LICENSE and
+NOTICE files and the third-party notices shipped in the 1.3.0 archive.

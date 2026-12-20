@@ -1,0 +1,23 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Apache SkyWalking Horizon UI. SkyWalking 11.1.0 OAP does not bundle a UI; this component is the separately managed next-generation web console.",
+  "configuration": {
+    "protocol": {"type": "http"},
+    "links": [
+      {
+        "name": "skywalking-ui",
+        "label": "SkyWalking UI",
+        "requires_user_name": "false",
+        "component_name": "SKYWALKING_UI",
+        "url": "%@://%@:%@/",
+        "port": {
+          "http_property": "ui_port",
+          "http_default_port": "8081",
+          "regex": "^(\\d+)$",
+          "site": "skywalking-env"
+        }
+      }
+    ]
+  }
+}

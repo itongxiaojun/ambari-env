@@ -1,0 +1,3 @@
+login 200
+set 200 {"mode":"custom","custom_java_path":"/usr/lib/jvm/jre-21/bin/java"}
+get {"mode":"custom","custom_java_path":"/usr/lib/jvm/jre-21/bin/java"}

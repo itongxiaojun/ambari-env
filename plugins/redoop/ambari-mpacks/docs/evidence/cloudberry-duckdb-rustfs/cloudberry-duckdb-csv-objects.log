@@ -1,0 +1,5 @@
+objects 4
+2026-12-18T06:55:05.508000+00:00 35294 cloudberry-s3-poc-20261218/duckdb-csv/part_0001.csv
+2026-12-18T06:55:05.614000+00:00 37508 cloudberry-s3-poc-20261218/duckdb-csv/part_0002.csv
+2026-12-18T06:55:05.742000+00:00 37508 cloudberry-s3-poc-20261218/duckdb-csv/part_0003.csv
+2026-12-18T06:55:05.854000+00:00 37510 cloudberry-s3-poc-20261218/duckdb-csv/part_0004.csv

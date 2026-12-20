@@ -1,0 +1,10 @@
+Apache Ambari HAProxy BIGTOP Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, HAProxy 3.4.9 from its
+official source distribution (GPLv2 with an OpenSSL exception; some header
+files are LGPLv2.1). The downloaded source archive retains its own LICENSE.
+
+The optional portal page embeds the Wujie micro-frontend runtime
+(https://github.com/Tencent/wujie, MIT licensed). Its license text is
+distributed with the portal assets as LICENSE.wujie.txt.

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>etcd_hosts</name>
+    <value></value>
+    <description>Derived from the assigned ETCD component hosts; leave empty. This ETCD package version supports exactly one or three assigned members.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>etcd_user</name>
+    <value>etcd</value>
+    <description>Dedicated ETCD service user and group. Default etcd. The account must not be root; changing it requires restarting and aligning ownership of an existing data directory.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_dir</name>
+    <value>/var/lib/etcd</value>
+    <description>Persistent etcd member data directory. Default /var/lib/etcd. Stopping or removing the definition does not delete it.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>client_port</name>
+    <value>2379</value>
+    <description>TCP port for etcd client traffic. The managed listen list includes the assigned host address and loopback.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>peer_port</name>
+    <value>2380</value>
+    <description>TCP port for etcd peer traffic. Must differ from client_port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cluster_token</name>
+    <value></value>
+    <description>Optional etcd cluster token. Leave empty to derive a stable token from the assigned hosts and ports. All members must use the same value.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTP(S) mirror of the pinned etcd 3.5.18 Linux amd64 release archive. Leave empty for the official GitHub release URL. The archive is always verified against the fixed SHA-256 and SHA-512 before use.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>conf_content</name>
+    <value></value>
+    <description>Legacy content input kept for compatibility with the old etcd-env interface. Prefer the etcd-conf configuration type; if etcd-conf/content is empty this value is accepted as the complete etcd YAML document and must use the same documented placeholders and managed values.</description>
+    <value-attributes><type>content</type><empty-value-valid>true</empty-value-valid><property-file-name>etcd.yaml</property-file-name><property-file-type>yaml</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

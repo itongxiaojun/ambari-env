@@ -1,0 +1,17 @@
+Apache Ambari DBX Web Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, DBX Web 0.6.81
+(browser-static, x86_64) from the upstream HTTPS release at
+https://dl.dbxio.com/releases/stable/v0.6.81/DBX_0.6.81_x64-browser-static.tar.gz?v=0.6.81
+DBX is distributed under the Apache License, Version 2.0; the upstream
+source is https://github.com/t8y2/dbx at tag v0.6.81.
+
+The downloaded archive does not contain a LICENSE or NOTICE file. This
+management pack carries the upstream LICENSE in both LICENSE and
+extensions/DBX/1.0/services/DBX/package/scripts/third_party/dbx/LICENSE,
+and the upstream NOTICE in
+extensions/DBX/1.0/services/DBX/package/scripts/third_party/dbx/NOTICE.
+The installer copies both files into /opt/ambari-dbx/0.6.81 beside the
+installed software. The management pack itself is distributed under the
+Apache License, Version 2.0.

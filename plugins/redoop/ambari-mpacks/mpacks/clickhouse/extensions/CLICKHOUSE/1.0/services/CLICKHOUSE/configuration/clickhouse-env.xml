@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_hosts</name>
+    <value></value>
+    <description>Comma-separated CLICKHOUSE_SERVER hosts. Derived from the Ambari topology; leave empty. A configured list must match the assigned hosts exactly.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>zookeeper_hosts</name>
+    <value></value>
+    <description>Comma-separated ZooKeeper server hosts. Derived from the required ZOOKEEPER service; leave empty. A configured list must match the assigned ZooKeeper hosts exactly.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>zookeeper_port</name>
+    <value>2181</value>
+    <description>ZooKeeper client port used by ClickHouse distributed DDL. The current ZOOKEEPER service listens on 2181.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>listen_host</name>
+    <value>0.0.0.0</value>
+    <description>Single ClickHouse listen address. The default binds IPv4 on every interface so the assigned host and the service check can reach it. Use 127.0.0.1 only for a deliberately local-only installation.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>tcp_port</name>
+    <value>9100</value>
+    <description>ClickHouse native protocol port. The default avoids 9000, which is used by MinIO on every current cluster node. The port must be free on the assigned host.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>http_port</name>
+    <value>8123</value>
+    <description>ClickHouse HTTP interface port used by the service check. The port must be free on the assigned host.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>interserver_http_port</name>
+    <value>9009</value>
+    <description>ClickHouse interserver HTTP port. It is bound on every ClickHouse server and must be free on each assigned host.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/ambari-clickhouse</value>
+    <description>Persistent ClickHouse data root. ClickHouse stores its data, tmp, user_files, format_schemas and access subdirectories below this path. Stopping or removing the definition does not delete it. It must be empty or created by this service.</description>
+    <value-attributes><type>directory</type><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>log_directory</name>
+    <value>/var/log/ambari-clickhouse</value>
+    <description>ClickHouse server and error log directory. It must be empty or created by this service.</description>
+    <value-attributes><type>directory</type><editable-only-at-install>true</editable-only-at-install></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>max_server_memory_mb</name>
+    <value>4096</value>
+    <description>ClickHouse server memory limit in MiB. It is rendered as max_server_memory_usage and verified against the running server by the service check; changing it requires a restart. Defaults are deliberately conservative for the shared lab host.</description>
+    <value-attributes><type>int</type><minimum>256</minimum><maximum>1048576</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>max_memory_usage_mb</name>
+    <value>2048</value>
+    <description>Per-user query memory limit in MiB. It must not exceed max_server_memory_mb and is rendered into the managed profiles.</description>
+    <value-attributes><type>int</type><minimum>64</minimum><maximum>1048576</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value>http://192.168.100.103:8081/repository/raw/ambari-env/clickhouse/1.1.0.0/clickhouse-common-static-26.8.66.20-amd64.tgz</value>
+    <description>HTTP(S) mirror of the pinned ClickHouse 26.8.66.20 LTS common-static archive. The default is the verified internal Nexus mirror; the official GitHub release URL can be restored in this field. Every download is verified against the SHA-512 pinned in the service definition; the archive prefix and required binary are also verified.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>clickhouse_admin_password</name>
+    <value></value>
+    <description>Password for the ClickHouse admin user (admin). Supply 12 to 256 characters without line breaks and do not use a default or dictionary password. The rendered users.xml stores only its SHA-256 hash. The admin account is restricted to localhost by default in the managed users content. Never echoed in observations.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>clickhouse_readonly_password</name>
+    <value></value>
+    <description>Password for the ClickHouse read-only user (ck) used by the service check and read-only clients. Supply 12 to 256 characters without line breaks and do not use a default or dictionary password. It must differ from the admin and cluster passwords. The rendered users.xml stores only its SHA-256 hash. Never echoed in observations.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>clickhouse_cluster_password</name>
+    <value></value>
+    <description>Password for the dedicated ClickHouse cluster user referenced by the generated remote_servers block for inter-node queries. Supply 12 to 256 characters without line breaks and do not use a default or dictionary password; it must differ from the admin and read-only passwords. ClickHouse remote_servers accepts plaintext credentials, so the rendered config.xml contains this value but is mode 0600 and the value is never echoed in observations. The rendered users.xml stores only its SHA-256 hash. Never reuse the admin password here.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

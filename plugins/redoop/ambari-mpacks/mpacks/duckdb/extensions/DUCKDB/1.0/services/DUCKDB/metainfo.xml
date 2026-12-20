@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>DUCKDB</name>
+      <displayName>DuckDB</displayName>
+      <version>2.0.1</version>
+      <comment>DuckDB 2.0.1 database instances served through the native Quack HTTP protocol. DUCKDB_SERVER cardinality 1+; each assigned host runs an independent database (no distributed query, replication or failover). Token authentication; database, thread and memory settings are managed by Ambari. There is no built-in TLS, SQL authorization or browser UI in this release.</comment>
+      <components>
+        <component>
+          <name>DUCKDB_SERVER</name>
+          <displayName>DuckDB Server</displayName>
+          <category>MASTER</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>true</versionAdvertised>
+          <commandScript>
+            <script>scripts/server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>3600</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/server.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>900</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+      </components>
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>redhat8</osFamily>
+          <packages>
+            <package><name>python3-dbus</name></package>
+            <package><name>python3-gobject-base</name></package>
+            <package><name>ca-certificates</name></package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+      <commandScript>
+        <script>scripts/service_check.py</script>
+        <scriptType>PYTHON</scriptType>
+        <timeout>900</timeout>
+      </commandScript>
+      <configuration-dependencies>
+        <config-type>duckdb-env</config-type>
+      </configuration-dependencies>
+      <restartRequiredAfterChange>true</restartRequiredAfterChange>
+      <themes>
+        <theme>
+          <fileName>theme.json</fileName>
+          <default>true</default>
+        </theme>
+      </themes>
+    </service>
+  </services>
+</metainfo>

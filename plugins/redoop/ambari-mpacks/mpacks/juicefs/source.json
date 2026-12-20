@@ -1,0 +1,39 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "JUICEFS/1.0",
+  "service": "JUICEFS",
+  "component": "JUICEFS_CLIENT",
+  "software": "JuiceFS",
+  "software_version": "1.4.2",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/juicedata/juicefs",
+  "tag": "v1.4.2",
+  "source": {
+    "url": "https://github.com/juicedata/juicefs/releases/download/v1.4.2/juicefs-1.4.2-linux-amd64.tar.gz",
+    "sha256": "79648a0a67145bf42ca4e8336578c13a5bbc9a0bd34df340b3b93dac1e975247",
+    "sha512": "6911e13b9f1297ff9fb27b279e6701bc9ca05c64e07e6114e21ba66c0e9ce41262f6e18e43805d48b45869dae02b621667498594507cdfc0398290e413c078f6"
+  },
+  "checksums": {
+    "url": "https://github.com/juicedata/juicefs/releases/download/v1.4.2/checksums.txt",
+    "sha256": "b2ce3a5fa0cb2a2f45c58c0cc41f01f9cc9b0f990fdf8a6a4c8eaff4d0aa4baa"
+  },
+  "build": {
+    "binary_version": "1.4.2+2026-10-22.46af7af",
+    "binary_sha256": "6d450d3c151b6affede364d9a198d2505111b0612a5fb4d31613444c635174cc",
+    "binary_sha512": "cfceb073f18197eee4db0b9c7b024dc590eb4106ec8cc571dc43d738fec84534a404e7dd5ca67ac663bfe08f3002254d938db8cbc2c9c44e1de035087063da3b",
+    "os": "linux",
+    "arch": "amd64"
+  },
+  "topology": "ONE_OR_MORE_CLIENTS_SHARED_VOLUME",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "validation_notes": "Static validation, focused tests and a live single-client acceptance are recorded in docs/juicefs-acceptance.md. Package 1.0.0.2 deploys JUICEFS/JUICEFS_CLIENT on node1 with SQLite metadata (single host) and the existing MinIO service, mounts /mnt/juicefs through FUSE, passes read/write and service checks, and passes VERSION_CHECK. Multi-client shared-volume acceptance and the wider failure-path matrix remain pending."
+}

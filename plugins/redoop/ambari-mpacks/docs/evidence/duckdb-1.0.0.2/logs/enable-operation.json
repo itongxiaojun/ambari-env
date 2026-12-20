@@ -1,0 +1,18 @@
+{
+  "created_at": 1797524138296,
+  "effective_snapshot": "b52f01604564f63383652464173f21f7b42bfe9aaa1d7dc9e21ba95b520a17bb",
+  "error_code": null,
+  "error_details": {},
+  "generation": 240,
+  "hook_history": [],
+  "hooks": {},
+  "id": "9d091d54-b3e5-4b84-ab23-65c7e26f26a0",
+  "owner_id": 1,
+  "owner_name": "admin",
+  "parent_id": null,
+  "phase": "SUCCEEDED",
+  "plan_digest": "2149fff9c76541484dbb31aa6b11e000f56bda917b2a6770431571077c977884",
+  "plan_id": "16c84bca-b0cf-4765-b38f-525b3521d640",
+  "schema_version": 1,
+  "updated_at": 1797524141178
+}

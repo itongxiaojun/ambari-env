@@ -1,0 +1,58 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "Configure the Rancher UI hostname, one-time bootstrap password, replica count and HTTPS NodePort. Rancher is deployed into the Kubernetes cluster managed by the K8S service.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "rancher-env",
+                  "display-name": "rancher-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "rancher-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {"config": "rancher-env/rancher_hostname", "subsection-name": "rancher-env-fields"},
+        {"config": "rancher-env/bootstrap_password", "subsection-name": "rancher-env-fields"},
+        {"config": "rancher-env/rancher_replicas", "subsection-name": "rancher-env-fields"},
+        {"config": "rancher-env/https_node_port", "subsection-name": "rancher-env-fields"}
+      ]
+    },
+    "widgets": [
+      {"config": "rancher-env/rancher_hostname", "widget": {"type": "text-field"}},
+      {"config": "rancher-env/bootstrap_password", "widget": {"type": "password"}},
+      {"config": "rancher-env/rancher_replicas", "widget": {"type": "text-field"}},
+      {"config": "rancher-env/https_node_port", "widget": {"type": "text-field"}}
+    ]
+  }
+}

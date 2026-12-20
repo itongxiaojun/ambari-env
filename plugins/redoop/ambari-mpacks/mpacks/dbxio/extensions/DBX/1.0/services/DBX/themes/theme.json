@@ -1,0 +1,140 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "DBX Web basic settings; credentials, port, CAPTCHA mode, data placement and software source are managed here.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "dbx-env",
+                  "display-name": "dbx-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "dbx-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "dbx-env/server_host",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_port",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_password",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_public_base_path",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_web_captcha",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_web_cookie_secure",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_log_level",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/dbx_disable_password_viewer",
+          "subsection-name": "dbx-env-fields"
+        },
+        {
+          "config": "dbx-env/source_url",
+          "subsection-name": "dbx-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "dbx-env/server_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_public_base_path",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_web_captcha",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_web_cookie_secure",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_log_level",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/dbx_disable_password_viewer",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "dbx-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

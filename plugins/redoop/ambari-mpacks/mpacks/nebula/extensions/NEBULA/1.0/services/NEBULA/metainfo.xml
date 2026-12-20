@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>NEBULA</name>
+      <displayName>NebulaGraph</displayName>
+      <version>1.0</version>
+      <comment>NebulaGraph 3.8.0 graph database with separate Meta, Storage and Graph services. One or three Meta hosts, one or more Storage hosts and one or more Graph hosts. Password authentication is always enabled and the root password is mandatory.</comment>
+      <components>
+        <component>
+          <name>NEBULA_METAD</name>
+          <displayName>NebulaGraph Meta Service</displayName>
+          <category>MASTER</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/metad.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/metad.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+        <component>
+          <name>NEBULA_STORAGED</name>
+          <displayName>NebulaGraph Storage Service</displayName>
+          <category>SLAVE</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/storaged.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/storaged.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+        <component>
+          <name>NEBULA_GRAPHD</name>
+          <displayName>NebulaGraph Graph Service</displayName>
+          <category>SLAVE</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/graphd.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/graphd.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+      </components>
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>redhat8</osFamily>
+          <packages>
+            <package><name>python3-dbus</name></package>
+            <package><name>python3-gobject-base</name></package>
+            <package><name>tar</name></package>
+            <package><name>gzip</name></package>
+            <package><name>ca-certificates</name></package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+      <commandScript>
+        <script>scripts/service_check.py</script>
+        <scriptType>PYTHON</scriptType>
+        <timeout>900</timeout>
+      </commandScript>
+      <configuration-dependencies>
+        <config-type>nebula-env</config-type>
+        <config-type>nebula-metad-conf</config-type>
+        <config-type>nebula-storaged-conf</config-type>
+        <config-type>nebula-graphd-conf</config-type>
+      </configuration-dependencies>
+      <restartRequiredAfterChange>true</restartRequiredAfterChange>
+      <themes>
+        <theme><fileName>theme.json</fileName><default>true</default></theme>
+      </themes>
+    </service>
+  </services>
+</metainfo>

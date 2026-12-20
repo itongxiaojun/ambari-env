@@ -1,0 +1,28 @@
+=== node1
+test 200 "Connection successful"
+save 200 null
+list 200 {"connection_string": "jdbc:quack://node1.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node1.ambari-cluster.local", "id": "ambari-dbx-duckdb-node1", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node1", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node2.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node2.ambari-cluster.local", "id": "ambari-dbx-duckdb-node2", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node2", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node3.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node3.ambari-cluster.local", "id": "ambari-dbx-duckdb-node3", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node3", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node4.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node4.ambari-cluster.local", "id": "ambari-dbx-duckdb-node4", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node4", "port": 9494, "read_only": true, "username": ""}
+=== node2
+test 200 "Connection successful"
+save 200 null
+list 200 {"connection_string": "jdbc:quack://node1.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node1.ambari-cluster.local", "id": "ambari-dbx-duckdb-node1", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node1", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node2.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node2.ambari-cluster.local", "id": "ambari-dbx-duckdb-node2", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node2", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node3.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node3.ambari-cluster.local", "id": "ambari-dbx-duckdb-node3", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node3", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node4.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node4.ambari-cluster.local", "id": "ambari-dbx-duckdb-node4", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node4", "port": 9494, "read_only": true, "username": ""}
+=== node3
+test 200 "Connection successful"
+save 200 null
+list 200 {"connection_string": "jdbc:quack://node1.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node1.ambari-cluster.local", "id": "ambari-dbx-duckdb-node1", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node1", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node2.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node2.ambari-cluster.local", "id": "ambari-dbx-duckdb-node2", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node2", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node3.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node3.ambari-cluster.local", "id": "ambari-dbx-duckdb-node3", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node3", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node4.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node4.ambari-cluster.local", "id": "ambari-dbx-duckdb-node4", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node4", "port": 9494, "read_only": true, "username": ""}
+=== node4
+test 200 "Connection successful"
+save 200 null
+list 200 {"connection_string": "jdbc:quack://node1.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node1.ambari-cluster.local", "id": "ambari-dbx-duckdb-node1", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node1", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node2.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node2.ambari-cluster.local", "id": "ambari-dbx-duckdb-node2", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node2", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node3.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node3.ambari-cluster.local", "id": "ambari-dbx-duckdb-node3", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node3", "port": 9494, "read_only": true, "username": ""}
+list 200 {"connection_string": "jdbc:quack://node4.ambari-cluster.local:9494", "db_type": "jdbc", "host": "node4.ambari-cluster.local", "id": "ambari-dbx-duckdb-node4", "is_production": true, "jdbc_driver_class": "com.gizmodata.quack.jdbc.sql.QuackDriver", "name": "Ambari - DuckDB node4", "port": 9494, "read_only": true, "username": ""}

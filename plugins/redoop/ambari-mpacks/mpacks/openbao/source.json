@@ -1,0 +1,31 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "OPENBAO/1.0",
+  "service": "OPENBAO",
+  "component": "OPENBAO_SERVER",
+  "software": "OpenBao",
+  "software_version": "2.7.4",
+  "software_license": "MPL-2.0",
+  "repository": "https://github.com/openbao/openbao",
+  "tag": "v2.7.4",
+  "source_commit": "d4c90227aed1b223f313500d5aaccef7c39fdc3f",
+  "source": {
+    "url": "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_amd64.tar.gz",
+    "sha256": "07da74902ea02b35acf06dd5e446e02fd8dd982f82ca06a0ae6c4e27a38d0cd4",
+    "size_bytes": 75120019,
+    "archive_prefix": "",
+    "required_files": ["bao", "LICENSE", "README.md"],
+    "binary_sha256": "5c89a3f9548bcde54f33f2c55b7eb378814d100c63a7ce8f332ba9330f9ec04a"
+  },
+  "topology": "SINGLE_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

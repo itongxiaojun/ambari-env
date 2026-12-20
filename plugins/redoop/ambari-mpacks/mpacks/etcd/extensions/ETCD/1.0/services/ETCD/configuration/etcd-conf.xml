@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>etcd.yaml</display-name>
+    <value># Complete etcd 3.5 YAML configuration for this member.
+# Ambari renders the placeholders below per host and owns the member
+# identity, listener, initial-cluster, token and bootstrap-state settings.
+# Other etcd settings remain editable. Save a version and restart to apply.
+name: '{{member_name}}'
+data-dir: '{{data_dir}}'
+wal-dir: ''
+snapshot-count: 10000
+heartbeat-interval: 100
+election-timeout: 1000
+quota-backend-bytes: 0
+listen-peer-urls: '{{listen_peer_urls}}'
+listen-client-urls: '{{listen_client_urls}}'
+max-snapshots: 5
+max-wals: 5
+initial-advertise-peer-urls: '{{advertise_peer_urls}}'
+advertise-client-urls: '{{advertise_client_urls}}'
+initial-cluster: '{{initial_cluster}}'
+initial-cluster-token: '{{cluster_token}}'
+initial-cluster-state: '{{initial_cluster_state}}'
+strict-reconfig-check: true
+enable-v2: false
+enable-pprof: false
+logger: zap
+log-level: info
+log-outputs: [stderr]
+</value>
+    <description>Complete native etcd 3.5 YAML configuration. Keep the documented placeholders and managed identity/listener/bootstrap keys. Unknown placeholders, empty content, duplicate keys and invalid YAML fail before replacing the current file. TLS/mTLS, discovery, proxy mode, wal-dir and force-new-cluster are not supported by this package version.</description>
+    <value-attributes><type>content</type><property-file-name>etcd.yaml</property-file-name><property-file-type>yaml</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>server_hosts</name>
+    <value></value>
+    <description>Comma-separated STREAMPARK_SERVER hosts assigned by Ambari topology; leave empty. One host may use H2; two or more hosts require shared MySQL metadata and a shared workspace.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>server_port</name>
+    <value>10010</value>
+    <description>TCP port of the StreamPark console and API. Every STREAMPARK_SERVER host uses the same port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/ambari-streampark</value>
+    <description>Persistent local data root on each STREAMPARK_SERVER host. H2 uses its h2-data subdirectory. Stop or definition removal does not delete this directory.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>workspace_directory</name>
+    <value>/var/lib/ambari-streampark/workspace</value>
+    <description>StreamPark local workspace. For two or more servers this must be a shared filesystem visible to every STREAMPARK_SERVER host (the lab uses a JuiceFS mount), writable by the streampark service user; the plugin does not create or chown a shared directory.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_mode</name>
+    <value>h2</value>
+    <description>Metadata storage: h2 (embedded, exactly one server only) or mysql (external MySQL-compatible database, required for multiple servers). The live lab uses TiDB 8.5.0 in MySQL protocol mode.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_host</name>
+    <value></value>
+    <description>External MySQL-compatible database host when db_mode=mysql. Leave empty for h2.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_port</name>
+    <value>3306</value>
+    <description>External MySQL-compatible database TCP port when db_mode=mysql.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_name</name>
+    <value>streampark</value>
+    <description>External metadata database name. The pinned StreamPark SQL scripts create and use the database name streampark, so this release requires streampark.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_user</name>
+    <value>streampark</value>
+    <description>External database user with privileges on the streampark database. The operator must pre-create the database and user.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>db_password</name>
+    <value></value>
+    <description>External database password when db_mode=mysql. Supplied as an Ambari PASSWORD property; written only to the protected native config.yaml, never to observations or logs.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jvm_min_mb</name>
+    <value>512</value>
+    <description>Minimum StreamPark console heap in MiB.</description>
+    <value-attributes><type>int</type><minimum>128</minimum><maximum>65536</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jvm_max_mb</name>
+    <value>1024</value>
+    <description>Maximum StreamPark console heap in MiB. Must be greater than or equal to jvm_min_mb.</description>
+    <value-attributes><type>int</type><minimum>128</minimum><maximum>65536</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>java_home</name>
+    <value></value>
+    <description>Optional JDK 17 home under /usr/lib/jvm. Leave empty to discover the installed JDK 17.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value>https://archive.apache.org/dist/streampark/2.1.7/apache-streampark_2.12-2.1.7-bin.tar.gz</value>
+    <description>HTTPS mirror of the pinned Apache StreamPark 2.1.7 Scala 2.12 binary archive. Every download is verified against the SHA-512 pinned in the service definition.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mysql_driver_url</name>
+    <value>https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar</value>
+    <description>HTTPS source of MySQL Connector/J used only when db_mode=mysql. Verified against SHA-256 e2a3b2fc...77bd9; the driver keeps its GPLv2 + Universal FOSS Exception license.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>admin_password</name>
+    <value></value>
+    <description>Password for the StreamPark console user admin. Supply 8 to 256 characters and do not use the upstream default. The first start signs in with the upstream default and changes it to this value; later starts reconcile it, and the service check signs in with it. Never echoed in observations.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes>
+      <type>password</type>
+      <empty-value-valid>false</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

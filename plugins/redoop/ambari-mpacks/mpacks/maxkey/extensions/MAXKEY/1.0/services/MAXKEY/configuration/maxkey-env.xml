@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>maxkey_hosts</name>
+    <value></value>
+    <description>Comma-separated assigned MAXKEY_SERVER hostnames. Leave empty: Ambari topology maxkey_server_hosts supplies the sorted list, and a configured value that differs from the assignment is rejected. The first sorted host bootstraps the shared schema; every assigned host runs its own gateway, backend and management backend.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>gateway_port</name>
+    <value>9527</value>
+    <description>External HTTP port of the MaxKey gateway (nginx). Serves /maxkey/, /maxkey-mgt/, /sign/ and /maxkey-mgt-api/ and must differ from the two loopback backend ports.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>sign_port</name>
+    <value>19527</value>
+    <description>Loopback HTTP port of the MaxKey authentication backend; the gateway proxies /sign/ here. Must differ from gateway_port and mgt_port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mgt_port</name>
+    <value>19526</value>
+    <description>Loopback HTTP port of the MaxKey management backend; the gateway proxies /maxkey-mgt-api/ here. Must differ from gateway_port and sign_port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>data_directory</name>
+    <value>/var/lib/ambari-maxkey</value>
+    <description>Persistent data root for runtime state, the local admin-password fingerprint, nginx temp files and work directories on the MaxKey host. JWT secrets are supplied as Ambari PASSWORD properties, not stored here. Must be an absolute path under /var/lib. The database is external and its data is not stored here. Stop/uninstall never deletes this directory; changing it does not migrate existing state.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>log_directory</name>
+    <value>/var/log/ambari-maxkey</value>
+    <description>Log root for nginx and MaxKey on the MaxKey host. Must be an absolute path under /var/log. Rotate with the operating system; the package does not delete or truncate existing logs.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>database_host</name>
+    <value></value>
+    <description>Optional OceanBase observer host. Leave empty to use the first host supplied by Ambari topology oceanbase_server_hosts (the OCEANBASE service). Set it explicitly to a reachable observer or OBProxy host. Must be a plain hostname or IP without scheme, credentials, port or whitespace. No database server is installed by this package.</description>
+    <value-attributes><type>string</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>database_port</name>
+    <value>2881</value>
+    <description>TCP port of the external OceanBase/MySQL-protocol endpoint. Default 2881 is the OceanBase observer MySQL port; use the OBProxy port when one is supplied. This package does not install or start the database.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>database_name</name>
+    <value>maxkey</value>
+    <description>Schema name in the external OceanBase database. Must be 1-64 ASCII letters, digits or underscores, start with a letter, and not be a MySQL/OceanBase system schema. The package can create it only when the configured account has CREATE DATABASE; otherwise it must already exist. MaxKey tables are all prefixed mxk_; unrelated existing tables are left untouched.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>database_user</name>
+    <value>maxkey</value>
+    <description>Existing OceanBase/MySQL-protocol account used by MaxKey. Must be an existing account with privileges on database_name (CREATE/ALTER/DROP/INDEX/INSERT/UPDATE/DELETE/SELECT as needed for the first schema import, the ambari_maxkey_meta cluster-readiness table and runtime). The package does not create, drop or alter this account; a dedicated least-privilege account is recommended and root is not recommended. Avoid quotes, commas and whitespace.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>database_password</name>
+    <value></value>
+    <description>Mandatory password of the existing database_user account, 12-128 characters using A-Z, a-z, 0-9 and ._@#!^&amp;*+=:- with at least three character classes. Stored as an Ambari PASSWORD property and rendered only into the protected native properties files; never logged or returned. This package does not rotate the OceanBase account: change the password in OceanBase first, then in Ambari and restart.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>admin_password</name>
+    <value></value>
+    <description>Mandatory initial password for the MaxKey built-in admin account, 12-128 characters with the same alphabet and strength rules as database_password and it must differ from database_password. Used once when the schema is first imported to replace the upstream default admin/maxkey with a bcrypt hash. After initialization it is immutable here (change it in the MaxKey console); changing it in Ambari is rejected. Never logged or returned.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jwt_secret</name>
+    <value></value>
+    <description>Mandatory shared MaxKey JWT signing secret for every assigned MAXKEY_SERVER host. Must be 86-512 unpadded Base64URL characters using A-Z, a-z, 0-9, _ and - and must decode to at least 64 bytes (512 bits) for MaxKey 4.2.0 HS512 JWT signing; generate it with a CSPRNG, for example Python secrets.token_urlsafe(96). Stored as an Ambari PASSWORD property and rendered only into the protected native properties files; never logged or returned. Every node must receive the same value; changing it requires restarting all MaxKey nodes and invalidates existing JWT sessions.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jwt_refresh_secret</name>
+    <value></value>
+    <description>Mandatory shared MaxKey JWT refresh-signing secret for every assigned MAXKEY_SERVER host. Must be 86-512 unpadded Base64URL characters using A-Z, a-z, 0-9, _ and - and decode to at least 64 bytes (512 bits) for HS512; generate it with a CSPRNG. It must differ from jwt_secret and from the database/admin passwords. Stored as an Ambari PASSWORD property and rendered only into the protected native properties files; never logged or returned. Every node must receive the same value.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>external_url</name>
+    <value></value>
+    <description>Optional external base URL that all MaxKey nodes use in generated links (for example https://sso.example.com). Must be http(s)://host[:port] with no path, query, fragment or credentials. Leave empty to derive http://&lt;local-assigned-host&gt;:&lt;gateway_port&gt; on each node. For a single multi-node SSO endpoint, configure an external load balancer with sticky sessions and set this value. This does not enable TLS or change nginx.</description>
+    <value-attributes><type>string</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>java_home</name>
+    <value></value>
+    <description>Optional JDK 21 home under /usr/lib/jvm. Leave empty to discover the installed java-21-openjdk-headless runtime on the host.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jvm_min_mb</name>
+    <value>512</value>
+    <description>Initial JVM heap (MiB) for each MaxKey backend JVM.</description>
+    <value-attributes><type>int</type><minimum>128</minimum><maximum>65536</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>jvm_max_mb</name>
+    <value>2048</value>
+    <description>Maximum JVM heap (MiB) for each MaxKey backend JVM; must be greater than or equal to jvm_min_mb.</description>
+    <value-attributes><type>int</type><minimum>128</minimum><maximum>65536</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>maxkey_source_url</name>
+    <value>http://192.168.100.103:8081/repository/raw/ambari-env/maxkey/4.2.0/maxkey-4.2.0-linux-x64.tar.gz</value>
+    <description>HTTP(S) URL of the pinned deterministic Linux MaxKey 4.2.0 program archive. The installer verifies its SHA-512, extracts only the selected cross-platform members (two backend jars, two prebuilt Angular frontends, LICENSE, NOTICE and 3rdpartylicenses.txt), never runs Windows JDK, MySQL, nginx or bat files, and verifies the selected SHA-256 files plus the complete frontend-tree receipt. Must end in .tar.gz with no credentials, query or fragment. The upstream official Windows release ZIP remains recorded as provenance in source.json and is not installed directly.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>sql_source_url</name>
+    <value>http://192.168.100.103:8081/repository/raw/ambari-env/maxkey/4.2.0/maxkey-4.2.0.sql</value>
+    <description>HTTP(S) URL of the pinned MaxKey 4.2.0 schema SQL. The official release archive does not contain it; the installer downloads it separately and verifies its size and SHA-256/SHA-512 before the first schema import. The default is the internal Nexus ambari-env mirror of the pinned source SQL. Must end in .sql with no credentials, query or fragment.</description>
+    <value-attributes><type>string</type><empty-value-valid>false</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

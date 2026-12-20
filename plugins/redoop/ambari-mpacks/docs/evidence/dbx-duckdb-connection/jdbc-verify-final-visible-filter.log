@@ -1,0 +1,32 @@
+=== node1
+login 200
+databases 200 [{"name":"duckdb"},{"name":"system"},{"name":"temp"}]
+schemas 200 ["ambari_duckdb_runtime","main"]
+tables 200 [{"name":"identity","table_type":"TABLE","comment":null,"parent_schema":null,"parent_name":null}]
+query 200 {"affected_rows": 0, "columns": ["version", "database"], "execution_time_ms": 33, "rows": [["v2.0.1", "duckdb"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["hostname", "port", "software_version"], "execution_time_ms": 22, "rows": [["node1.ambari-cluster.local", 9494, "2.0.1"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["n"], "execution_time_ms": 15, "rows": [[1]], "truncated": false}
+=== node2
+login 200
+databases 200 [{"name":"duckdb"},{"name":"system"},{"name":"temp"}]
+schemas 200 ["ambari_duckdb_runtime","main"]
+tables 200 [{"name":"identity","table_type":"TABLE","comment":null,"parent_schema":null,"parent_name":null}]
+query 200 {"affected_rows": 0, "columns": ["version", "database"], "execution_time_ms": 27, "rows": [["v2.0.1", "duckdb"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["hostname", "port", "software_version"], "execution_time_ms": 23, "rows": [["node2.ambari-cluster.local", 9494, "2.0.1"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["n"], "execution_time_ms": 16, "rows": [[1]], "truncated": false}
+=== node3
+login 200
+databases 200 [{"name":"duckdb"},{"name":"system"},{"name":"temp"}]
+schemas 200 ["ambari_duckdb_runtime","main"]
+tables 200 [{"name":"identity","table_type":"TABLE","comment":null,"parent_schema":null,"parent_name":null}]
+query 200 {"affected_rows": 0, "columns": ["version", "database"], "execution_time_ms": 32, "rows": [["v2.0.1", "duckdb"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["hostname", "port", "software_version"], "execution_time_ms": 41, "rows": [["node3.ambari-cluster.local", 9494, "2.0.1"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["n"], "execution_time_ms": 14, "rows": [[1]], "truncated": false}
+=== node4
+login 200
+databases 200 [{"name":"duckdb"},{"name":"system"},{"name":"temp"}]
+schemas 200 ["ambari_duckdb_runtime","main"]
+tables 200 [{"name":"identity","table_type":"TABLE","comment":null,"parent_schema":null,"parent_name":null}]
+query 200 {"affected_rows": 0, "columns": ["version", "database"], "execution_time_ms": 13, "rows": [["v2.0.1", "duckdb"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["hostname", "port", "software_version"], "execution_time_ms": 13, "rows": [["node4.ambari-cluster.local", 9494, "2.0.1"]], "truncated": false}
+query 200 {"affected_rows": 0, "columns": ["n"], "execution_time_ms": 11, "rows": [[1]], "truncated": false}

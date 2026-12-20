@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property><name>coordinator_host</name><value></value><description>Derived from the assigned CloudBerry coordinator. Leave empty.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>standby_host</name><value></value><description>Derived from the optional standby coordinator assignment. Leave empty when no standby is installed.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>segment_hosts</name><value></value><description>Derived from the assigned CloudBerry segment hosts. Leave empty.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>gpadmin_password</name><value></value><description>Required CloudBerry gpadmin operating-system and database superuser password. It is applied through chpasswd/psql standard input and is never written to logs, command arguments, configuration files or the observation result.</description><property-type>PASSWORD</property-type><value-attributes><type>password</type></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>gpadmin_uid</name><value>2000</value><description>UID for the gpadmin operating-system user. It must be free on every assigned host and identical across all hosts.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>gpadmin_gid</name><value>2000</value><description>GID for the gpadmin operating-system group. It must be free on every assigned host and identical across all hosts.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>coordinator_port</name><value>15432</value><description>Coordinator and standby coordinator PostgreSQL protocol port. The default avoids the existing 5432 listeners on node1 and node2.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>segment_port_base</name><value>20000</value><description>Base port for primary segment instances. Instances use consecutive ports beginning at this value on each segment host.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>mirror_port_base</name><value>21000</value><description>Base port for mirror segment instances.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>replication_port_base</name><value>22000</value><description>Base port for primary-to-mirror replication connections.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>mirror_replication_port_base</name><value>23000</value><description>Base port for mirror-to-primary replication connections.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>coordinator_data_dir</name><value>/data/cloudberry/coordinator</value><description>Parent data directory for the coordinator and standby coordinator. gpinitsystem creates gpseg-1 beneath it.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>segment_primary_dir</name><value>/data/cloudberry/primary</value><description>Base data directory for primary segment instances. It must already exist and be owned by gpadmin.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>segment_mirror_dir</name><value>/data/cloudberry/mirror</value><description>Base data directory for mirror segment instances when mirroring is enabled.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>segments_per_host</name><value>1</value><description>Number of primary segment data directories (and therefore primary instances) per segment host. The mirror count is identical when mirroring is enabled.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>mirror_mode</name><value>spread</value><description>Mirror placement mode. Allowed values are spread (requires more segment hosts than segment instances per host) and none. With none the rendered gpinitsystem configuration contains no mirror block.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>database_name</name><value>cloudberry</value><description>Default database created by gpinitsystem. Internal service checks use the postgres database.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>segment_prefix</name><value>gpseg</value><description>Prefix for gpinitsystem-generated instance directories and configuration keys.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>binary_url</name><value></value><description>Optional HTTPS mirror for the pinned CloudBerry 2.2.0 el8 x86_64 distribution. Its SHA-512 must still match the value pinned in source.json.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+</configuration>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>client_hosts</name>
+    <value></value>
+    <description>Derived from the assigned JUICEFS_CLIENT hosts; leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metadata_url</name>
+    <value></value>
+    <description>JuiceFS metadata engine URL without a password. Supported 1.4.2 schemes: redis, rediss, unix, mysql, postgres, sqlite3, tikv, etcd, badger and fdb. Put the metadata password in metadata_password, not in the URL. SQLite and badger paths must be under /var/lib/juicefs/ and are single-host only.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metadata_password</name>
+    <value></value>
+    <description>Optional metadata engine password for redis, rediss, unix, mysql or postgres. It is passed to JuiceFS through the protected META_PASSWORD environment variable.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>volume_name</name>
+    <value></value>
+    <description>JuiceFS volume name. 3 to 63 lowercase letters, digits and hyphens; it must begin and end with a letter or digit.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storage</name>
+    <value>s3</value>
+    <description>Object storage type supported by this package: file, s3, minio or hdfs. The file type is single-host only. S3 and MinIO credentials are supplied through protected properties and provider-specific environment variables.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>bucket</name>
+    <value></value>
+    <description>Object storage endpoint or bucket URL for s3/minio, hdfs:// or host:port[/path] for hdfs, or an absolute directory under /var/lib/juicefs/ for file. Do not embed credentials in this URL.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>access_key</name>
+    <value></value>
+    <description>Optional object storage access key for s3 or minio, or the HDFS username for hdfs. Access and secret keys must be supplied together for s3/minio.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>secret_key</name>
+    <value></value>
+    <description>Optional object storage secret key for s3 or minio. Leave empty when using an instance profile, IAM role or another non-static credential source.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>mount_point</name>
+    <value>/mnt/juicefs</value>
+    <description>Local FUSE mount point. It must be an empty directory under /mnt/, /srv/ or /var/lib/juicefs/ before the first mount.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>cache_dir</name>
+    <value>/var/lib/juicefs/cache</value>
+    <description>Local JuiceFS data cache directory under /var/lib/juicefs/ or /var/cache/juicefs/.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>hadoop_conf_dir</name>
+    <value>/etc/hadoop/conf</value>
+    <description>HDFS client configuration directory used only when storage is hdfs. It is exposed to the JuiceFS process as HADOOP_CONF_DIR.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>adopt_existing_volume</name>
+    <value>false</value>
+    <description>Set to true only when intentionally mounting a JuiceFS volume that was formatted outside this management pack. Without this flag a pre-existing volume with no owned volume record is refused instead of silently adopted.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned juicefs-1.4.2-linux-amd64.tar.gz archive. The same pinned SHA-256 and SHA-512 are always verified.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

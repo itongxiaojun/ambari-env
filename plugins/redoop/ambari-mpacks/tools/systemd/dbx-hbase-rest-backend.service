@@ -1,0 +1,20 @@
+[Unit]
+Description=Loopback writable HBase REST backend for DBX scan gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hbase
+Group=hadoop
+Environment=BIGTOP_DEFAULTS_DIR=/etc/dbx-hbase/bigtop-defaults
+Environment=HBASE_CONF_DIR=/etc/hbase/conf-dbx-rw
+ExecStart=/usr/bin/hbase rest start -p 18080
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+TimeoutStopSec=60
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

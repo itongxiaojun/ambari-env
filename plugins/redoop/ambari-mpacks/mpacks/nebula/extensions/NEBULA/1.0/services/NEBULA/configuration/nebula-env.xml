@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>metad_hosts</name>
+    <value></value>
+    <description>Derived from the assigned NEBULA_METAD hosts. Leave empty. Ambari supplies one or three Meta hosts.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storaged_hosts</name>
+    <value></value>
+    <description>Derived from the assigned NEBULA_STORAGED hosts. Leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>graphd_hosts</name>
+    <value></value>
+    <description>Derived from the assigned NEBULA_GRAPHD hosts. Leave empty.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metad_port</name>
+    <value>9559</value>
+    <description>Meta service RPC listener port. The next port (metad_port + 1) is used by Meta Raft and must also be free.</description>
+    <value-attributes><type>int</type><minimum>2</minimum><maximum>65534</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>metad_http_port</name>
+    <value>19559</value>
+    <description>Meta service HTTP listener port, used for the native /flags health observation.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storaged_port</name>
+    <value>9779</value>
+    <description>Storage service RPC listener port. Adjacent ports (port - 1 and port + 1) are used by the admin and Raft listeners and must also be free.</description>
+    <value-attributes><type>int</type><minimum>2</minimum><maximum>65534</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>storaged_http_port</name>
+    <value>19779</value>
+    <description>Storage service HTTP listener port, used for the native /flags health observation.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>graphd_port</name>
+    <value>9669</value>
+    <description>Graph service client RPC listener port.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>graphd_http_port</name>
+    <value>19669</value>
+    <description>Graph service HTTP listener port, used for the native /flags health observation.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>root_password</name>
+    <value></value>
+    <description>Mandatory NebulaGraph root password. Use 12 to 24 ASCII characters from letters, digits and ._~!@#$%^&amp;*()+-=. The upstream default and weak passwords are rejected. The password is stored in a root-only file on component hosts and is never written to logs or the bundle.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>source_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned NebulaGraph 3.8.0 el8 x86_64 tar.gz. Its SHA-256 and SHA-512 must match the pinned values.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>console_url</name>
+    <value></value>
+    <description>Optional HTTPS mirror of the pinned nebula-console 3.8.0 linux-amd64 binary. Its SHA-256 and SHA-512 must match the pinned values.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

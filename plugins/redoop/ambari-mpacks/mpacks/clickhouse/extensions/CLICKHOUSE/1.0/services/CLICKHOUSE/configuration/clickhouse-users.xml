@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>users.xml</display-name>
+    <value><![CDATA[<?xml version="1.0"?>
+<!-- Complete ClickHouse users.xml configuration. Ambari renders the password hashes
+     and per-user memory limit below. Passwords must be configured in clickhouse-env;
+     plaintext passwords and no_password users are rejected by this service definition.
+     The service check uses the ck read-only user; the cluster user is only referenced by
+     remote_servers for inter-node queries. Save and restart to apply changes. -->
+<clickhouse>
+    <profiles>
+        <default>
+            <max_memory_usage>{{max_memory_usage}}</max_memory_usage>
+            <load_balancing>random</load_balancing>
+        </default>
+        <readonly>
+            <readonly>1</readonly>
+            <max_memory_usage>{{max_memory_usage}}</max_memory_usage>
+            <load_balancing>random</load_balancing>
+        </readonly>
+    </profiles>
+
+    <quotas>
+        <default>
+            <interval>
+                <duration>3600</duration>
+                <errors>0</errors>
+                <execution_time>0</execution_time>
+                <queries>0</queries>
+                <read_rows>0</read_rows>
+                <result_rows>0</result_rows>
+            </interval>
+        </default>
+    </quotas>
+
+    <users>
+        <!-- Local-only administrator. Edit networks in this editor for remote admin access. -->
+        <admin>
+            <password_sha256_hex>{{clickhouse_admin_password_sha256}}</password_sha256_hex>
+            <networks>
+                <ip>127.0.0.1/32</ip>
+                <ip>::1/128</ip>
+            </networks>
+            <profile>default</profile>
+            <quota>default</quota>
+            <access_management>1</access_management>
+        </admin>
+        <!-- Read-only user used by the Ambari service check and read-only clients. -->
+        <ck>
+            <password_sha256_hex>{{clickhouse_readonly_password_sha256}}</password_sha256_hex>
+            <networks>
+                <ip>0.0.0.0/0</ip>
+                <ip>::/0</ip>
+            </networks>
+            <profile>readonly</profile>
+            <quota>default</quota>
+        </ck>
+        <!-- Dedicated inter-node user referenced by the generated remote_servers block.
+             It is intentionally separate from the local-only admin password. -->
+        <cluster>
+            <password_sha256_hex>{{clickhouse_cluster_password_sha256}}</password_sha256_hex>
+            <networks>
+                <ip>0.0.0.0/0</ip>
+                <ip>::/0</ip>
+            </networks>
+            <profile>default</profile>
+            <quota>default</quota>
+        </cluster>
+    </users>
+</clickhouse>
+]]></value>
+    <description>Complete native ClickHouse XML users configuration. The admin, ck and cluster password hashes and the per-user memory limit are rendered from clickhouse-env. Unknown placeholders, empty content, malformed XML, plaintext passwords, no_password users, missing networks, mismatched managed credentials and a non-read-only ck profile fail before replacement. The cluster user uses the default profile and is reachable from the cluster network because remote_servers requires its plaintext password; it is a separate credential from the local-only administrator.</description>
+    <value-attributes><type>content</type><property-file-name>users.xml</property-file-name><property-file-type>xml</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

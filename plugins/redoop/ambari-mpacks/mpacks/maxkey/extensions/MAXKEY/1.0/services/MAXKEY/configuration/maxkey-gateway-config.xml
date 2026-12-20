@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>nginx.conf</display-name>
+    <value># MaxKey gateway native nginx configuration.
+# Managed placeholders are rendered from maxkey-env. The gateway listens on
+# gateway_port, serves both built frontends, and proxies /sign/ and
+# /maxkey-mgt-api/ to the loopback backend ports. Keep the backend routes on
+# loopback addresses; never expose the backend ports directly.
+worker_processes  auto;
+
+pid        {{data_directory}}/run/nginx.pid;
+error_log  {{log_directory}}/nginx-error.log warn;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    access_log    {{log_directory}}/nginx-access.log;
+
+    client_body_temp_path  {{data_directory}}/nginx/client_body;
+    proxy_temp_path        {{data_directory}}/nginx/proxy;
+    fastcgi_temp_path      {{data_directory}}/nginx/fastcgi;
+    uwsgi_temp_path        {{data_directory}}/nginx/uwsgi;
+    scgi_temp_path         {{data_directory}}/nginx/scgi;
+
+    sendfile           on;
+    keepalive_timeout  65;
+    client_max_body_size 64m;
+    server_tokens      off;
+
+    server {
+        listen      {{gateway_port}};
+        server_name _;
+        root        {{frontend_root}};
+
+        location = / {
+            return 302 /maxkey/;
+        }
+
+        location /maxkey/ {
+            try_files $uri $uri/ /maxkey/index.html;
+        }
+
+        location /maxkey-mgt/ {
+            try_files $uri $uri/ /maxkey-mgt/index.html;
+        }
+
+        location /sign/ {
+            proxy_pass http://127.0.0.1:{{sign_port}}/sign/;
+            proxy_http_version 1.1;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_read_timeout 300s;
+            proxy_send_timeout 300s;
+            proxy_buffering off;
+        }
+
+        location /maxkey-mgt-api/ {
+            proxy_pass http://127.0.0.1:{{mgt_port}}/maxkey-mgt-api/;
+            proxy_http_version 1.1;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_read_timeout 300s;
+            proxy_send_timeout 300s;
+            proxy_buffering off;
+        }
+    }
+}
+</value>
+    <description>Complete native nginx configuration for the MaxKey gateway. Required placeholders gateway_port, sign_port, mgt_port, data_directory, log_directory and frontend_root are rendered from maxkey-env; gateway_port, sign_port and mgt_port must stay distinct and backend proxies must remain on loopback. The staged file is validated with nginx -t before atomic replacement. Additional nginx directives may be appended.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>nginx.conf</property-file-name>
+      <property-file-type>text</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

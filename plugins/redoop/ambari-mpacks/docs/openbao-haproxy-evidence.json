@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "service": "OPENBAO",
+  "component": "OPENBAO_SERVER",
+  "haproxy": {
+    "service": "HAPROXY",
+    "version": "3.4.9",
+    "host": "node1.ambari-cluster.local",
+    "mode": "port",
+    "public_host": "192.168.100.103",
+    "portal_origin": "http://192.168.100.103:18080",
+    "refresh": {
+      "request_id": 1264,
+      "task_id": 3363,
+      "status": "COMPLETED",
+      "exit_code": 0,
+      "action": "refresh_proxy",
+      "outcome": "APPLIED",
+      "execution_id": "742789b5-10cc-483f-8aba-8ecb118bb56f",
+      "definition_snapshot": "b5b5c98dc7d81bb498f1f9baeaa728314bf2238a248b595b096414ea0b07a473",
+      "config_sha256": "1fd41cb6c423382d27aadf9eb7700af681450308f3aa179f8eb9e0e76efcec24",
+      "proxy_manifest_sha256": "7e4d5ae014fab3f2c87df7208d000ca3aebd36c6e2f8ab689f8be3a70f2c526d",
+      "reloaded": true,
+      "proxy_links": 34
+    },
+    "service_check": {
+      "request_id": 1265,
+      "task_id": 3364,
+      "status": "COMPLETED",
+      "outcome": "APPLIED",
+      "execution_id": "30bdb74c-a0b9-4a7d-9674-24adbbadd870",
+      "portal_checked": true,
+      "proxy_links": 34,
+      "proxy_manifest_sha256": "7e4d5ae014fab3f2c87df7208d000ca3aebd36c6e2f8ab689f8be3a70f2c526d",
+      "listeners_checked": [
+        18080,
+        18100,
+        18101,
+        18102,
+        18103,
+        18104,
+        18105,
+        18106,
+        18107,
+        18108,
+        18109,
+        18110,
+        18111,
+        18112,
+        18113,
+        18114,
+        18115,
+        18116,
+        18117,
+        18118,
+        18119,
+        18120,
+        18121,
+        18122,
+        18123,
+        18124,
+        18125,
+        18126,
+        18127,
+        18128,
+        18129,
+        18130,
+        18131,
+        18132,
+        18133
+      ]
+    }
+  },
+  "openbao_ui": {
+    "portal_link": {
+      "id": "openbao-openbao-server",
+      "label": "OpenBao UI",
+      "name": "openbao_ui",
+      "service": "OPENBAO",
+      "component": "OPENBAO_SERVER",
+      "url": "http://192.168.100.103:18115/ui/",
+      "frontend_port": 18115,
+      "backend": "node1.ambari-cluster.local:8200",
+      "paths": [
+        "/ui/",
+        "/v1/sys/health"
+      ],
+      "embed": "iframe",
+      "embed_verified": false,
+      "in_proxy_manifest": true,
+      "in_portal_json": true,
+      "openbao_skipped_entries": []
+    },
+    "http_verification": {
+      "host_url": "http://192.168.100.103:18115/ui/",
+      "host_http_status": 200,
+      "host_bytes": 1081845,
+      "host_content_type": "text/html; charset=utf-8",
+      "page_title": "OpenBao",
+      "health_url": "http://192.168.100.103:18115/v1/sys/health",
+      "health_http_status": 200,
+      "health": {
+        "initialized": true,
+        "sealed": false,
+        "standby": false,
+        "version": "2.7.4"
+      },
+      "node1_direct_url": "http://192.168.48.3:18115/ui/",
+      "node1_direct_http_status": 200,
+      "portal_url": "http://192.168.100.103:18080/",
+      "portal_http_status": 200,
+      "portal_link_count": 34
+    }
+  },
+  "host_nginx": {
+    "new_config": "/etc/nginx/conf.d/ambari-haproxy-18128-18133.conf",
+    "published_ports": [
+      18128,
+      18129,
+      18130,
+      18131,
+      18132,
+      18133
+    ],
+    "backend": "http://192.168.48.3:<same-port>",
+    "nginx_test": "successful",
+    "reloaded": true,
+    "note": "Ports 18100-18127 were already published by existing host nginx files. The new file publishes the additional shifted links; some existing backends return 503 independently (Trino UI, VMUI, ResourceManager)."
+  },
+  "port_shifts": {
+    "opensearch-opensearch-dashboards": {
+      "before": 18115,
+      "after": 18116
+    },
+    "opensearch-opensearch-server": {
+      "before": 18116,
+      "after": 18117
+    },
+    "pinpoint-pinpoint-web": {
+      "before": 18117,
+      "after": 18118
+    },
+    "presto-presto-coordinator": {
+      "before": 18118,
+      "after": 18119
+    },
+    "ranger-ranger-admin": {
+      "before": 18119,
+      "after": 18120
+    },
+    "rustfs-rustfs-server": {
+      "before": 18120,
+      "after": 18121
+    },
+    "rustfs-rustfs-server-2": {
+      "before": 18121,
+      "after": 18122
+    },
+    "seatunnel-seatunnel-server": {
+      "before": 18122,
+      "after": 18123
+    },
+    "skywalking-skywalking-ui": {
+      "before": 18123,
+      "after": 18124
+    },
+    "streampark-streampark-server": {
+      "before": 18124,
+      "after": 18125
+    },
+    "tidb-tidb": {
+      "before": 18125,
+      "after": 18126
+    },
+    "tidb-tidb-pd": {
+      "before": 18126,
+      "after": 18127
+    },
+    "tidb-tikv": {
+      "before": 18127,
+      "after": 18128
+    },
+    "trino-trino-coordinator": {
+      "before": 18128,
+      "after": 18129
+    },
+    "victoriametrics-victoriametrics-server": {
+      "before": 18129,
+      "after": 18130
+    },
+    "victoriametrics-vmagent": {
+      "before": 18130,
+      "after": 18131
+    },
+    "yarn-resourcemanager": {
+      "before": 18131,
+      "after": 18132
+    },
+    "zookeeper-zookeeper-server": {
+      "before": 18132,
+      "after": 18133
+    }
+  },
+  "limitations": [
+    "Browser click-through acceptance of OpenBao UI login/operations was not executed; HTTP fetch and page title verification only.",
+    "HAProxy port mode reallocates later portal ports when a new link is inserted; all affected URLs and host nginx publication were updated.",
+    "OpenBao remains HTTP-only; no TLS termination was added by this change."
+  ]
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>application.yml</display-name>
+    <value># Native Apache Seata 2.5.0 seata-server application.yml.
+# Listener, Spring web mode, file registry/config/store modes and file paths
+# are managed by Basic Settings and are written into the saved file at configure.
+# The console and naming server are not managed by this package.
+spring:
+  application:
+    name: seata-server
+logging:
+  extend:
+    logstash-appender:
+      enabled: false
+      destination: 127.0.0.1:4560
+    kafka-appender:
+      enabled: false
+      bootstrap-servers: 127.0.0.1:9092
+      topic: logback_to_logstash
+      producer:
+        acks: 0
+        linger-ms: 1000
+        max-block-ms: 0
+    metric-appender:
+      enabled: false
+seata:
+  metrics:
+    enabled: false
+  server:
+    enable-check-auth: true
+    max-commit-retry-timeout: -1
+    max-rollback-retry-timeout: -1
+  transport:
+    rpc-tc-request-timeout: 15000
+    enable-tc-server-batch-send-response: false
+    shutdown:
+      wait: 3
+</value>
+    <description>Complete native YAML for seata-server on the file registry, file config and file store. Basic Settings owns server.port, spring.main.web-application-type, registry/config/store modes, seata.server.service-port, logging.config, logging.file.path and the file-store directory; values with those keys must match Basic Settings. Ambari {{...}} placeholders and unimplemented registry/config/store providers are rejected. Save a version and restart to apply.</description>
+    <value-attributes>
+      <type>content</type>
+      <empty-value-valid>true</empty-value-valid>
+      <property-file-name>application.yml</property-file-name>
+      <property-file-type>yaml</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

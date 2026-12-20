@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property><name>s3_endpoint</name><value>192.168.100.103:18116</value><description>S3 API endpoint in host:port form for the S3-compatible object store used by PXF. Do not include a URL scheme.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>s3_access_key</name><value></value><description>Access key for the S3-compatible object store. Use a dedicated least-privilege key, not the root credential, for production.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>s3_secret_key</name><value></value><description>Secret key for the S3-compatible object store. It is written only to the mode-0600 PXF server configuration and is never logged.</description><property-type>PASSWORD</property-type><value-attributes><type>password</type></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>s3_region</name><value>us-east-1</value><description>S3 region name presented to the client.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>s3_use_ssl</name><value>false</value><description>Whether PXF connects to the S3 endpoint over HTTPS. The lab object store uses plain HTTP.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>s3_path_style</name><value>true</value><description>Use path-style bucket addressing, required by the lab object store.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>s3_verify_ssl</name><value>false</value><description>Verify the TLS certificate when HTTPS is used. Ignored for HTTP endpoints.</description><on-ambari-upgrade add="true"/></property>
+</configuration>

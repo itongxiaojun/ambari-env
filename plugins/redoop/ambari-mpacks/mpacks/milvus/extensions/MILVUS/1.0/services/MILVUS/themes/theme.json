@@ -1,0 +1,169 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit the complete native milvus.yaml content and Basic Settings for the single Milvus standalone.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "milvus-config",
+                  "display-name": "milvus.yaml",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "milvus-config-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "milvus-env",
+                  "display-name": "milvus-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "milvus-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "milvus-config/content",
+          "subsection-name": "milvus-config-fields"
+        },
+        {
+          "config": "milvus-env/server_host",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/grpc_port",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/metrics_port",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/embedded_etcd_port",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/listen_address",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/data_directory",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/root_password",
+          "subsection-name": "milvus-env-fields"
+        },
+        {
+          "config": "milvus-env/source_url",
+          "subsection-name": "milvus-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "milvus-config/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "milvus-env/server_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "milvus-env/grpc_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "milvus-env/metrics_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "milvus-env/embedded_etcd_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "milvus-env/listen_address",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "milvus-env/data_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "milvus-env/root_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "milvus-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>RANCHER</name>
+      <displayName>Rancher</displayName>
+      <version>2.16.0</version>
+      <comment>Rancher v2.16.0 management server installed with Helm into the Kubernetes cluster owned by the existing K8S Ambari service. This release manages Rancher with three replicas by default (or one lab replica) and a dedicated Traefik ingress controller. The Ambari component remains one deployment coordinator; Kubernetes schedules and spreads the Rancher server pods. It does not create or upgrade Kubernetes, provide Kubernetes control-plane HA, full Rancher HA or multi-cluster provisioning, and does not adopt an existing Rancher installation.</comment>
+      <components>
+        <component>
+          <name>RANCHER_SERVER</name>
+          <displayName>Rancher Server</displayName>
+          <category>MASTER</category>
+          <cardinality>1</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/server.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>900</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+      </components>
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>redhat8</osFamily>
+          <packages>
+            <package><name>ca-certificates</name></package>
+            <package><name>curl</name></package>
+            <package><name>openssl</name></package>
+            <package><name>tar</name></package>
+            <package><name>gzip</name></package>
+            <package><name>util-linux</name></package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+      <commandScript>
+        <script>scripts/service_check.py</script>
+        <scriptType>PYTHON</scriptType>
+        <timeout>900</timeout>
+      </commandScript>
+      <requiredServices>
+        <service>K8S</service>
+      </requiredServices>
+      <configuration-dependencies>
+        <config-type>rancher-env</config-type>
+      </configuration-dependencies>
+      <restartRequiredAfterChange>true</restartRequiredAfterChange>
+      <quickLinksConfigurations>
+        <quickLinksConfiguration>
+          <fileName>quicklinks.json</fileName>
+          <default>true</default>
+        </quickLinksConfiguration>
+      </quickLinksConfigurations>
+      <themes>
+        <theme>
+          <fileName>theme.json</fileName>
+          <default>true</default>
+        </theme>
+      </themes>
+    </service>
+  </services>
+</metainfo>

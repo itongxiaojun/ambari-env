@@ -1,0 +1,81 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "SKYWALKING/1.0",
+  "service": "SKYWALKING",
+  "component": "SKYWALKING_SERVER",
+  "software": "Apache SkyWalking",
+  "software_version": "11.1.0",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/apache/skywalking",
+  "tag": "v11.1.0",
+  "source": {
+    "url": "https://downloads.apache.org/skywalking/11.1.0/apache-skywalking-apm-11.1.0-bin.tar.gz",
+    "sha512": "1ba4de809d9a4c6c0ed71cbf89e6773d4fce07c3829e3a5d7c83158839ea91be1d7d6cb9d4ad436907287870dd14c0d60ec8f48089dbba2560a336cfe20e2439",
+    "checksum_url": "https://downloads.apache.org/skywalking/11.1.0/apache-skywalking-apm-11.1.0-bin.tar.gz.sha512",
+    "archive_prefix": "apache-skywalking-apm-bin"
+  },
+  "jdk": {
+    "selected_major": 17,
+    "upstream_supported": [
+      11,
+      17,
+      21,
+      25
+    ],
+    "installation": "java-17-openjdk-headless",
+    "evidence": "The 11.1.0 backend documentation requires Java 11, 17, 21 or 25. The OAP is compiled for Java 11, so the package prefers the installed JDK 17 and accepts the other documented majors."
+  },
+  "storage": {
+    "default": "external Elasticsearch/OpenSearch through the elasticsearch provider",
+    "embedded": "none; SkyWalking removed H2/JDBC embedded storage in 2025",
+    "configuration": "Storage endpoint, credentials and optional JKS truststore are basic settings; extra SW_* environment settings are a native content editor."
+  },
+  "ui": {
+    "included": true,
+    "component": "SKYWALKING_UI",
+    "software": "Apache SkyWalking Horizon UI",
+    "software_version": "1.1.0",
+    "software_license": "Apache-2.0",
+    "repository": "https://github.com/apache/skywalking-horizon-ui",
+    "source": {
+      "url": "https://downloads.apache.org/skywalking/horizon-ui/1.1.0/apache-skywalking-horizon-ui-1.1.0-bin.tar.gz",
+      "sha512": "5b2d1469aa4ba5a6b84f49bc2d08e80b5bd348c03d9ffca0fb479bcae7946df30188fdb3a9c6428eab77184b4bb8426fccafcc5cf84b7da4b1292a78d107f3c3",
+      "checksum_url": "https://downloads.apache.org/skywalking/horizon-ui/1.1.0/apache-skywalking-horizon-ui-1.1.0-bin.tar.gz.sha512",
+      "archive_prefix": "apache-skywalking-horizon-ui-1.1.0-bin"
+    },
+    "node": {
+      "software": "Node.js",
+      "version": "24.24.0",
+      "software_license": "MIT",
+      "repository": "https://nodejs.org",
+      "source": {
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.gz",
+        "sha512": "9cbfe27b408a4689affe2fc6a64cf07d183235ac2c1079cd2324715190d78447ab34156ac730657ecbb963c0060fb830cc4f11624dff25d88554b7e3f0ac1978",
+        "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
+        "checksum_url": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
+        "archive_prefix": "node-v24.24.0-linux-x64"
+      }
+    },
+    "default_port": 8081,
+    "topology": "SINGLE_UI",
+    "authentication": "Local administrator with a required Argon2id password hash; Horizon UI has no default account",
+    "notes": "Separate process and systemd unit inside the SKYWALKING service. The initial component exposes local authentication and basic OAP wiring only; LDAP, SSO, AI, MCP management, login audit, debug wire log, multi-UI session sharing and UI HA are not configured.",
+    "archive_notes": "The official Horizon UI 1.1.0 binary archive contains one dangling pnpm workspace symlink: node_modules/.pnpm/node_modules/@skywalking-horizon-ui/bff -> ../../../../../apps/bff. This package verifies the official SHA-512 and skips exactly that member while rejecting every other archive member or symlink that could leave the distribution root."
+  },
+  "topology": "SINGLE_OAP",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "quicklinks": "Ambari Quick Link and HAProxy portal entry SkyWalking UI (component SKYWALKING_UI, port property ui_port from skywalking-env, default 8081). The OAP /healthcheck remains an internal service-check endpoint.",
+  "components": [
+    "SKYWALKING_SERVER",
+    "SKYWALKING_UI"
+  ]
+}

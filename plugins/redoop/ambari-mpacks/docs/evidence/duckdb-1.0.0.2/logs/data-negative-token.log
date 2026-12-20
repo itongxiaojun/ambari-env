@@ -1,0 +1,1 @@
+{"hosts": [{"host": "node1.ambari-cluster.local", "wrong_token_rejected": true}, {"host": "node2.ambari-cluster.local", "wrong_token_rejected": true}, {"host": "node3.ambari-cluster.local", "wrong_token_rejected": true}, {"host": "node4.ambari-cluster.local", "wrong_token_rejected": true}], "mode": "negative", "run_id": "20261218-multinode"}

@@ -1,0 +1,45 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "ORACLE/1.0",
+  "service": "ORACLE",
+  "component": "ORACLE_SERVER",
+  "software": "Oracle AI Database 26ai",
+  "software_edition": "Free",
+  "software_version": "23.26.4",
+  "software_license": "Oracle Free Use Terms and Conditions",
+  "repository": "https://www.oracle.com/database/free/",
+  "source": {
+    "url": "https://download.oracle.com/otn-pub/otn_software/db-free/oracle-ai-database-free-26ai-23.26.4-1.el8.x86_64.rpm",
+    "sha256": "2d8e6e9e1a8b65b1f7f77295db4856a81262f9e77efe235ee3edd3f714e1bae1",
+    "size_bytes": 1528894184,
+    "file": "oracle-ai-database-free-26ai-23.26.4-1.el8.x86_64.rpm",
+    "package": "oracle-ai-database-free-26ai",
+    "package_version": "23.26.4-1"
+  },
+  "preinstall": {
+    "url": "https://yum.oracle.com/repo/OracleLinux/OL8/appstream/x86_64/getPackage/oracle-ai-database-preinstall-26ai-1.0-1.el8.x86_64.rpm",
+    "sha256": "050f1c3f3214f5979519147d08661d5670317288bd9a09d0863f3419206158e4",
+    "size_bytes": 30036,
+    "file": "oracle-ai-database-preinstall-26ai-1.0-1.el8.x86_64.rpm",
+    "package": "oracle-ai-database-preinstall-26ai",
+    "package_version": "1.0-1.el8"
+  },
+  "limits": {
+    "cpus": 2,
+    "memory_gib": 2,
+    "user_data_gib": 12,
+    "support": "none",
+    "patches": "none"
+  },
+  "topology": "SINGLE_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

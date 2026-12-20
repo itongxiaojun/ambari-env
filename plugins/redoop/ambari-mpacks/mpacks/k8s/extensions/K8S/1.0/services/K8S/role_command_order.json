@@ -1,0 +1,6 @@
+{
+  "general_deps": {
+    "_comment": "Workers must not start before the control plane that they join.",
+    "KUBE_NODE-START": ["KUBE_MASTER-START"]
+  }
+}

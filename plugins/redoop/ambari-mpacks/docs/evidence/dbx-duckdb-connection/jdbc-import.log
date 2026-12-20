@@ -1,0 +1,5 @@
+login 200
+import 200 [{"name":"presto-jdbc-350.jar","path":"/var/lib/ambari-dbx/data/plugins/jdbc/drivers/maven/io.prestosql_presto-jdbc_350/jars/presto-jdbc-350.jar","size":6656599,"bundle_id":"io.prestosql_presto-jdbc_350"},{"name":"quack-jdbc-0.14.1.jar","path":"/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar","size":300586,"bundle_id":null}]
+drivers 200
+{"bundle_id": "io.prestosql_presto-jdbc_350", "name": "presto-jdbc-350.jar", "path": "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/maven/io.prestosql_presto-jdbc_350/jars/presto-jdbc-350.jar", "size": 6656599}
+{"bundle_id": null, "name": "quack-jdbc-0.14.1.jar", "path": "/var/lib/ambari-dbx/data/plugins/jdbc/drivers/quack-jdbc-0.14.1.jar", "size": 300586}

@@ -1,0 +1,347 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements.  See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership.  The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License.  You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0",
+  "name": "default",
+  "description": "Edit the native MaxKey backend, management and gateway configuration files and the multi-node external OceanBase deployment settings.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 3,
+              "sections": [
+                {
+                  "name": "maxkey-config",
+                  "display-name": "maxkey-config",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "maxkey-config-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "maxkey-mgt-config",
+                  "display-name": "maxkey-mgt-config",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "maxkey-mgt-config-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "maxkey-gateway-config",
+                  "display-name": "maxkey-gateway-config",
+                  "row-index": 2,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "maxkey-gateway-config-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "maxkey-env",
+                  "display-name": "maxkey-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "maxkey-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "maxkey-config/content",
+          "subsection-name": "maxkey-config-fields"
+        },
+        {
+          "config": "maxkey-mgt-config/content",
+          "subsection-name": "maxkey-mgt-config-fields"
+        },
+        {
+          "config": "maxkey-gateway-config/content",
+          "subsection-name": "maxkey-gateway-config-fields"
+        },
+        {
+          "config": "maxkey-env/maxkey_hosts",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/gateway_port",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/sign_port",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/mgt_port",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/data_directory",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/log_directory",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/database_host",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/database_port",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/database_name",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/database_user",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/database_password",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/admin_password",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/jwt_secret",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/jwt_refresh_secret",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/external_url",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/java_home",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/jvm_min_mb",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/jvm_max_mb",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/maxkey_source_url",
+          "subsection-name": "maxkey-env-fields"
+        },
+        {
+          "config": "maxkey-env/sql_source_url",
+          "subsection-name": "maxkey-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "maxkey-config/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "maxkey-mgt-config/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "maxkey-gateway-config/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "maxkey-env/maxkey_hosts",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/gateway_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/sign_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/mgt_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/data_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/log_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/database_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/database_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/database_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/database_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/database_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "maxkey-env/admin_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "maxkey-env/jwt_secret",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "maxkey-env/jwt_refresh_secret",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "maxkey-env/external_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/java_home",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/jvm_min_mb",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/jvm_max_mb",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/maxkey_source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "maxkey-env/sql_source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ]
+  }
+}

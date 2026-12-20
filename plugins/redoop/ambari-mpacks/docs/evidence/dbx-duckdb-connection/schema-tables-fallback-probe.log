@@ -1,0 +1,503 @@
+login 200 {"ok":true}
+=== /api/schema/tables?connection_id=ambari-dbx-duckdb-node4&database=duckdb HTTP 200
+[
+  {
+    "name": "identity",
+    "table_type": "TABLE",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  }
+]
+=== /api/schema/tables?connection_id=ambari-dbx-duckdb-node4&database=temp HTTP 200
+[
+  {
+    "name": "character_sets",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "check_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "columns",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "constraint_column_usage",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "constraint_table_usage",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "key_column_usage",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "referential_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "schemata",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "table_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "tables",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "views",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_columns",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_databases",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_indexes",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_logs",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_schemas",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_tables",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_types",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_views",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pragma_database_list",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_master",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_schema",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_temp_master",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_temp_schema",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_am",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_attrdef",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_attribute",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_class",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_collation",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_constraint",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_database",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_depend",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_description",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_enum",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_
+=== /api/schema/tables?connection_id=ambari-dbx-duckdb-node4&database=system HTTP 200
+[
+  {
+    "name": "character_sets",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "check_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "columns",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "constraint_column_usage",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "constraint_table_usage",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "key_column_usage",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "referential_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "schemata",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "table_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "tables",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "views",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_columns",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_constraints",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_databases",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_indexes",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_logs",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_schemas",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_tables",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_types",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "duckdb_views",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pragma_database_list",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_master",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_schema",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_temp_master",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "sqlite_temp_schema",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_am",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_attrdef",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_attribute",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_class",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_collation",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_constraint",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_database",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_depend",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_description",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_name": null
+  },
+  {
+    "name": "pg_enum",
+    "table_type": "SYSTEM VIEW",
+    "comment": null,
+    "parent_schema": null,
+    "parent_

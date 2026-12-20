@@ -1,0 +1,34 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "repository": "https://git.openldap.org/openldap/openldap.git",
+  "tag": "OPENLDAP_REL_ENG_2_6_16",
+  "service_definition_version": "1.0",
+  "software_version": "2.6.16",
+  "source": {
+    "url": "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.6.16.tgz",
+    "sha512": "7e932d77618f22d4907aaa276f99a97b80151423895d99b0edcde7f755b597a3ccaa5fac050e88b7cf39101d1ab0cd2bc9627994a2e58149c10962cc137229d6",
+    "sha256": "8d8452bc3f56aa7a392c62dd377733f83d1314eed6c52fe44028439a3bb4df18",
+    "sha3_512": "e160488ef0dc24beb5addfbdf7f0f65e08ddc3e73b54bc5f68f3488895a5681b3b82f983c53b20aed0a3de204a4f104bbdca8d5091e8eed76cb383207d5c7322"
+  },
+  "build": {
+    "prefix": "/opt/ambari-openldap",
+    "sysconfdir": "/etc/ambari-openldap",
+    "localstatedir": "/var",
+    "options": [
+      "--enable-mdb",
+      "--enable-modules=no",
+      "--without-cyrus-sasl",
+      "--with-tls=openssl",
+      "--disable-sql"
+    ]
+  },
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

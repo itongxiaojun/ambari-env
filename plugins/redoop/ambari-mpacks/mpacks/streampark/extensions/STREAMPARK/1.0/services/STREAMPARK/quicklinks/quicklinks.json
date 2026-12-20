@@ -1,0 +1,23 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0.\n",
+  "name": "default",
+  "description": "Apache StreamPark console on the managed server",
+  "configuration": {
+    "protocol": {"type": "http"},
+    "links": [
+      {
+        "name": "streampark_ui",
+        "label": "StreamPark UI",
+        "requires_user_name": "false",
+        "component_name": "STREAMPARK_SERVER",
+        "url": "%@://%@:%@/",
+        "port": {
+          "http_property": "server_port",
+          "http_default_port": "10000",
+          "regex": "^(\\d+)$",
+          "site": "streampark-env"
+        }
+      }
+    ]
+  }
+}

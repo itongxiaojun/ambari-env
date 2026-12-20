@@ -1,0 +1,2 @@
+login 200
+query 200 {"affected_rows": 0, "column_sortables": [], "column_types": ["bigint"], "columns": ["rows"], "execution_time_ms": 842, "has_more": false, "query_timings_ms": {"agent_total": 730.656034, "core_lock": 0.155286, "fetch": 457.94161, "jdbc_execute": 270.817402, "metadata": 0.085051, "pool_acquire": 0.143328, "pool_release": 0.375268, "schema": 0.039752, "session_prepare": 0.027564, "statement_prepare": 0.100938}, "rows": [["10000"]], "session_id": null, "truncated": false}

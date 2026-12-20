@@ -1,0 +1,36 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "ETCD/1.0",
+  "service": "ETCD",
+  "component": "ETCD",
+  "software": "etcd",
+  "software_version": "3.5.18",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/etcd-io/etcd",
+  "tag": "v3.5.18",
+  "source_commit": "5bca08ec10d2ffcc658a5002381a3e5600d7132f",
+  "source": {
+    "url": "https://github.com/etcd-io/etcd/releases/download/v3.5.18/etcd-v3.5.18-linux-amd64.tar.gz",
+    "sha256": "6ddde039a7a506badf34e7edfb38e1ea90e36f05c8cfceba602045df623d86fa",
+    "sha512": "1e421e5818c68047fe7242fc8ca6a3335cb5a9d7b33dfa1a7cdae6f40814b28584c423716987f669de0097b4aa693d5de29f9879724d7fa43bf856624b6b58f8",
+    "size_bytes": 20498865,
+    "archive_prefix": "etcd-v3.5.18-linux-amd64",
+    "required_files": ["etcd", "etcdctl", "etcdutl", "README.md"]
+  },
+  "binaries": {
+    "etcd": "741c620c3116c402b0d4ac5731ee0eaad8c3283872442bbce2ee8046287b70c2",
+    "etcdctl": "d55d2aa8fd57d64bb4515262ff993ab346561badc41981d3fb59679be0198511",
+    "etcdutl": "7e480995147d9674abb4dd446c12d3d6bde3332e175d3f131be9f2d535acd0fa"
+  },
+  "topology": "SINGLE_OR_THREE_MEMBER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

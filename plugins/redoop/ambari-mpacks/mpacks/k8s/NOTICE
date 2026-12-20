@@ -1,0 +1,12 @@
+Apache Ambari Kubernetes BIGTOP Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, Kubernetes v1.37.4
+(Apache-2.0), containerd 2.4.3 (Apache-2.0), runc 1.6.0 (Apache-2.0), the
+Kubernetes CNI plugins 1.10.0 (Apache-2.0), and the Flannel 0.28.11 manifest
+and images (Apache-2.0). It also uses the registry.k8s.io control-plane, etcd,
+CoreDNS, pause and kube-proxy images at the versions recorded in source.json,
+and a digest-pinned BusyBox image for the network service check. Downloaded
+artifacts retain their own LICENSE and NOTICE files. The distribution of the
+images and their aggregated third-party licenses remains with their upstream
+publishers.

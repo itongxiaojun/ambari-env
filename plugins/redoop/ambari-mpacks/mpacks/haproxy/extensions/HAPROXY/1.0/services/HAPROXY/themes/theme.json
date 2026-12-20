@@ -1,0 +1,586 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "Edit complete native configuration files; Basic Settings retains ports, proxy generation, portal and credentials.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "haproxy-conf",
+                  "display-name": "haproxy-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "haproxy-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "haproxy-links",
+                  "display-name": "haproxy-links",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "haproxy-links-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "haproxy-env",
+                  "display-name": "haproxy-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "haproxy-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "haproxy-proxy",
+                  "display-name": "haproxy-proxy",
+                  "row-index": 1,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "haproxy-proxy-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                },
+                {
+                  "name": "haproxy-portal",
+                  "display-name": "haproxy-portal",
+                  "row-index": 2,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "haproxy-portal-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "haproxy-conf/content",
+          "subsection-name": "haproxy-conf-fields"
+        },
+        {
+          "config": "haproxy-links/content",
+          "subsection-name": "haproxy-links-fields"
+        },
+        {
+          "config": "haproxy-env/management_port",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/enable_stats",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/stats_port",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/stats_username",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/stats_password",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/runtime_socket",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/maxconn",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/nbthread",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/log_level",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-env/source_url",
+          "subsection-name": "haproxy-env-fields"
+        },
+        {
+          "config": "haproxy-proxy/enabled",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/mode",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/base_domain",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/public_scheme",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/public_port",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/public_host",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/include_services",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/exclude_services",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/include_links",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/exclude_links",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/include_diagnostics",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/ambari_source",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/ambari_url",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/ambari_user",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/ambari_password",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/health_path",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/health_status_regex",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/rewrite_internal_redirects",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/refresh_on_configure",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/refresh_on_start",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/reload_on_change",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-proxy/port_base",
+          "subsection-name": "haproxy-proxy-fields"
+        },
+        {
+          "config": "haproxy-portal/enabled",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/title",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/portal_vhost",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/portal_host",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/portal_port",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/portal_backend_port",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/portal_origin",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/default_embed",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/allow_iframe_fallback",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/iframing_allowlist",
+          "subsection-name": "haproxy-portal-fields"
+        },
+        {
+          "config": "haproxy-portal/cors_for_wujie",
+          "subsection-name": "haproxy-portal-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "haproxy-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "haproxy-links/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "haproxy-env/management_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/enable_stats",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-env/stats_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/stats_username",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/stats_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "haproxy-env/runtime_socket",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/maxconn",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/nbthread",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/log_level",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/enabled",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-proxy/mode",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/base_domain",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/public_scheme",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/public_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/public_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/include_services",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/exclude_services",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/include_links",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/exclude_links",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/include_diagnostics",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-proxy/ambari_source",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/ambari_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/ambari_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/ambari_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "haproxy-proxy/health_path",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/health_status_regex",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-proxy/rewrite_internal_redirects",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-proxy/refresh_on_configure",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-proxy/refresh_on_start",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-proxy/reload_on_change",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-proxy/port_base",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/enabled",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-portal/title",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/portal_vhost",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/portal_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/portal_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/portal_backend_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/portal_origin",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/default_embed",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/allow_iframe_fallback",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "haproxy-portal/iframing_allowlist",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "haproxy-portal/cors_for_wujie",
+        "widget": {
+          "type": "checkbox"
+        }
+      }
+    ]
+  }
+}

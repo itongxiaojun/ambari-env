@@ -1,0 +1,279 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0",
+  "name": "default",
+  "description": "Edit the native JumpServer config.txt and the protected deployment properties.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "jumpserver-conf",
+                  "display-name": "jumpserver-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "jumpserver-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "jumpserver-env",
+                  "display-name": "jumpserver-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "jumpserver-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "jumpserver-conf/content",
+          "subsection-name": "jumpserver-conf-fields"
+        },
+        {
+          "config": "jumpserver-env/http_port",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/https_port",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/ssh_port",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/web_proxy_port",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/volume_dir",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/data_volume_dir",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/db_expose_host",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/db_expose_port",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/redis_expose_port",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/docker_dir",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/image_pull_prefix",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/registry_mirrors",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/installer_url",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/docker_url",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/compose_url",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/secret_key",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/bootstrap_token",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/db_password",
+          "subsection-name": "jumpserver-env-fields"
+        },
+        {
+          "config": "jumpserver-env/redis_password",
+          "subsection-name": "jumpserver-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "jumpserver-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "jumpserver-env/http_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/https_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/ssh_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/web_proxy_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/volume_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/data_volume_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/db_expose_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/db_expose_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/redis_expose_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/docker_dir",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/image_pull_prefix",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/registry_mirrors",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/installer_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/docker_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/compose_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "jumpserver-env/secret_key",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "jumpserver-env/bootstrap_token",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "jumpserver-env/db_password",
+        "widget": {
+          "type": "password"
+        }
+      },
+      {
+        "config": "jumpserver-env/redis_password",
+        "widget": {
+          "type": "password"
+        }
+      }
+    ]
+  }
+}

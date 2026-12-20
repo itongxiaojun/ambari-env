@@ -1,0 +1,18 @@
+Apache Ambari Oracle AI Database 26ai Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, Oracle AI Database 26ai
+Free 23.26.4 from the official Oracle Linux 8 / Red Hat Enterprise Linux 8 RPM.
+The RPM is downloaded at installation time on the target host and verified
+against pinned digests. Oracle, Java, and Oracle AI Database are trademarks or
+registered trademarks of Oracle and/or its affiliates. The Oracle software is
+licensed under the Oracle Free Use Terms and Conditions, not the Apache License.
+
+The service scripts, configuration templates, documentation and other original
+work in this management pack are licensed to the Apache Software Foundation
+under the Apache License, Version 2.0. The Apache-2.0 LICENSE file in this
+package applies to that original work; it does not relicense Oracle software.
+
+Oracle AI Database Free is limited to two CPUs, 2 GB of RAM (SGA and PGA) and
+12 GB of user data, receives no patches and is not supported by Oracle Support.
+This management pack does not redistribute Oracle software or credentials.

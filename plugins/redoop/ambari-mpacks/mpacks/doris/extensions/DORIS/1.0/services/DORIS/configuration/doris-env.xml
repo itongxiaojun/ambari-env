@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property><name>fe_host</name><value></value><description>Derived from the assigned Doris FE.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>be_host</name><value></value><description>Derived from the assigned Doris BE.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>fe_http_port</name><value>8030</value><description>FE web and HTTP port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>fe_rpc_port</name><value>9020</value><description>FE RPC port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>fe_query_port</name><value>9030</value><description>FE MySQL-compatible query port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>fe_edit_log_port</name><value>9010</value><description>FE edit-log port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>be_port</name><value>9060</value><description>BE service port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>be_http_port</name><value>8040</value><description>BE HTTP port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>be_heartbeat_port</name><value>9050</value><description>BE heartbeat port registered with FE.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>be_brpc_port</name><value>8060</value><description>BE BRPC port.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>java_home</name><value>/usr/lib/jvm/jre-17-openjdk</value><description>Java 17 runtime; the default resolves through the Rocky Linux alternatives link to the installed JDK. The package rejects a runtime that is not Java 17.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>fe_heap_size</name><value>2G</value><description>FE JVM maximum heap; written into JAVA_OPTS_FOR_JDK_17 in fe.conf for Java 17.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>be_memory_limit</name><value>2G</value><description>BE process memory limit.</description><on-ambari-upgrade add="true"/></property>
+  <property><name>root_password</name><value></value><description>Explicit Doris root password applied during initial FE bootstrap; it is never written to logs or configuration files.</description><property-type>PASSWORD</property-type><value-attributes><type>password</type></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>binary_url</name><value></value><description>Optional HTTPS mirror of the pinned 4.1.5 distribution for the host architecture; its SHA-512 must match the pinned value for that architecture.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+</configuration>

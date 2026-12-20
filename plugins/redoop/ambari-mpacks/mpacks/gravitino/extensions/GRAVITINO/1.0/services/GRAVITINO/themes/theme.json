@@ -1,0 +1,400 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "name": "default",
+  "description": "Edit the native Gravitino gravitino.conf; Basic Settings retains the listener, JDBC store, paths and JVM sizing.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "files",
+            "display-name": "Configuration Files",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "gravitino-conf",
+                  "display-name": "gravitino-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "gravitino-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "gravitino-env",
+                  "display-name": "gravitino-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "gravitino-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "gravitino-conf/content",
+          "subsection-name": "gravitino-conf-fields"
+        },
+        {
+          "config": "gravitino-env/server_host",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/server_port",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/data_directory",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/log_directory",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/heap_size",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/metaspace_size",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/java_home",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/jdbc_url",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/jdbc_driver",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/jdbc_user",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/jdbc_password",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/jdbc_driver_url",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/jdbc_driver_sha512",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/source_url",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_enabled",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_agent_jar",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_service_name",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_application_name",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_agent_id",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_collector_host",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_agent_port",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_metadata_port",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_stat_port",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_span_port",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/pinpoint_profile",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/skywalking_enabled",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/skywalking_agent_jar",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/skywalking_service_name",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/skywalking_collector_backend_services",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/skywalking_instance_name",
+          "subsection-name": "gravitino-env-fields"
+        },
+        {
+          "config": "gravitino-env/skywalking_namespace",
+          "subsection-name": "gravitino-env-fields"
+        }
+      ]
+    },
+    "widgets": [
+      {
+        "config": "gravitino-conf/content",
+        "widget": {
+          "type": "text-area"
+        }
+      },
+      {
+        "config": "gravitino-env/server_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/server_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/data_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/log_directory",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/heap_size",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/metaspace_size",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/java_home",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/jdbc_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/jdbc_driver",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/jdbc_user",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/jdbc_password",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/jdbc_driver_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/jdbc_driver_sha512",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/source_url",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_enabled",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_agent_jar",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_service_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_application_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_agent_id",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_collector_host",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_agent_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_metadata_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_stat_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_span_port",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/pinpoint_profile",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/skywalking_enabled",
+        "widget": {
+          "type": "checkbox"
+        }
+      },
+      {
+        "config": "gravitino-env/skywalking_agent_jar",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/skywalking_service_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/skywalking_collector_backend_services",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/skywalking_instance_name",
+        "widget": {
+          "type": "text-field"
+        }
+      },
+      {
+        "config": "gravitino-env/skywalking_namespace",
+        "widget": {
+          "type": "text-field"
+        }
+      }
+    ],
+    "description": "Edit the native Gravitino gravitino.conf; Basic Settings retains the listener, JDBC store, paths, JVM sizing, Pinpoint agent settings and SkyWalking agent settings."
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-19",
+  "recorded_timezone": "Asia/Shanghai",
+  "status": "DEPLOYED_SKYWALKING_VERIFIED_PINPOINT_BLOCKED",
+  "package": {
+    "name": "gravitino",
+    "version": "1.0.0.5",
+    "extension": "GRAVITINO/1.0",
+    "service": "GRAVITINO",
+    "component": "GRAVITINO_SERVER",
+    "software": "Apache Gravitino 1.3.0"
+  },
+  "implementation": {
+    "monitoring_property_count": 17,
+    "pinpoint_property_count": 11,
+    "skywalking_property_count": 6,
+    "service_config_type": "gravitino-env",
+    "agent_distributions_external": true,
+    "legacy_drop_in_superseded": true
+  },
+  "tests": {
+    "gravitino_unit_test_count": 21,
+    "gravitino_unit_tests_passed": true,
+    "static_validation_files": 16,
+    "target_temporary_repo_tests_passed": true
+  },
+  "build_artifacts": {
+    "target_evidence_dir": "/home/fireflyer/gravitino-monitoring-deploy-20261219",
+    "published_to_nexus": false,
+    "files": [
+      {
+        "path": "/tmp/gravitino-build-1.0.0.5-a/gravitino-1.0.0.5.tar.gz",
+        "sha256": "e73fa0165b72c47d3abb5a936b567fdcb94840c350c9acd895b8ad8ce0914b7e"
+      },
+      {
+        "path": "/tmp/gravitino-build-1.0.0.5-a/gravitino-bundle.bundle.tar.gz",
+        "sha256": "80e4e662fa86fcd8d2fc178050370937a94563f2e7ec52d454e722b51817c133"
+      }
+    ]
+  },
+  "ambari_update": {
+    "from_release": "gravitino/1.0.0.4",
+    "to_release": "gravitino/1.0.0.5",
+    "action": "UPDATE",
+    "maintenance": true,
+    "activate": true,
+    "plan_id": "5bce6ae9-27aa-4925-990a-e6dffe749d85",
+    "plan_digest": "6f55299b3283dcb1325803bea08532b05ae2eea17d3fd508af060b77289808c8",
+    "catalog_revision": 896,
+    "plan_maintenance_required": true,
+    "plan_restart_required": false,
+    "operation_id": "fce4f9ed-3436-4904-b1ec-f055e56c994b",
+    "operation_generation": 300,
+    "operation_phase": "SUCCEEDED",
+    "effective_snapshot": "b5b5c98dc7d81bb498f1f9baeaa728314bf2238a248b595b096414ea0b07a473",
+    "previous_snapshot": "8ef481bac17a07041f6aecdb85a45fb50a32276a27cf39212619f754799a5c32",
+    "effective_definition_monitoring_properties": 17,
+    "effective_definition_theme_monitoring_references": 34
+  },
+  "configuration": {
+    "type": "gravitino-env",
+    "old_tag": "ADD_SERVICE_1797600796260",
+    "new_tag": "GRAVITINO_MONITORING_1797652965",
+    "property_count": 31,
+    "saved": true,
+    "explicit_agent_id": "node1-gravitino",
+    "explicit_skywalking_instance_name": "node1-gravitino",
+    "note": "Enable Ambari-managed Pinpoint and SkyWalking Java Agent monitoring for GRAVITINO"
+  },
+  "service_lifecycle": {
+    "first_stop": {
+      "request_id": 1263,
+      "task_id": 3362,
+      "status": "ABORTED",
+      "reason": "Ambari Agent heartbeat lost during command dispatch window"
+    },
+    "retried_stop": {
+      "request_id": 1266,
+      "task_id": 3365,
+      "status": "COMPLETED"
+    },
+    "legacy_dropin_removed": "/etc/systemd/system/ambari-gravitino.service.d/pinpoint.conf",
+    "legacy_dropin_backup": "/home/fireflyer/gravitino-monitoring-backup-20261219/pinpoint.conf",
+    "restart_start": {
+      "request_id": 1267,
+      "task_id": 3366,
+      "status": "COMPLETED"
+    },
+    "deployment_service_states": {
+      "GRAVITINO": "STARTED",
+      "GRAVITINO_SERVER": "STARTED"
+    },
+    "service_check": {
+      "request_id": 1268,
+      "task_id": 3367,
+      "command": "GRAVITINO_SERVICE_CHECK",
+      "status": "COMPLETED"
+    },
+    "version_check": {
+      "request_id": 1269,
+      "task_id": 3368,
+      "command": "VERSION_CHECK",
+      "status": "COMPLETED"
+    }
+  },
+  "runtime": {
+    "pid": 778443,
+    "both_agents_in_command_line": true,
+    "pinpoint_agent_jar": "/opt/pinpoint-agent/4.0.1/pinpoint-bootstrap-4.0.1.jar",
+    "skywalking_agent_jar": "/opt/skywalking-agent/9.8.0/skywalking-agent.jar",
+    "generated_env_file": "/etc/gravitino/ambari/gravitino-env.sh",
+    "skywalking_env_observed": [
+      "SW_AGENT_NAME",
+      "SW_AGENT_INSTANCE_NAME",
+      "SW_AGENT_COLLECTOR_BACKEND_SERVICES",
+      "SW_AGENT_NAMESPACE",
+      "SW_LOGGING_DIR"
+    ],
+    "api_version_http": 200,
+    "api_version": "1.3.0"
+  },
+  "skywalking": {
+    "oap_health_http": 200,
+    "service_name": "GRAVITINO",
+    "service_id": "R1JBVklUSU5P.1",
+    "oap_services_observed": [
+      "localhost:-1",
+      "GRAVITINO"
+    ],
+    "trace_query": {
+      "api": "queryBasicTraces",
+      "start": "2026-12-19 0445",
+      "end": "2026-12-19 0508",
+      "step": "MINUTE",
+      "page_size": 100,
+      "returned_trace_count": 100,
+      "endpoints": [
+        "/ui/",
+        "DBCP/Connection/close",
+        "H2/JDBC/Connection/commit",
+        "H2/JDBC/PreparedStatement/execute"
+      ]
+    },
+    "verified": true,
+    "observed_nonfatal_warnings": [
+      "Jetty 12 and Jersey 3 plugin witness method mismatches",
+      "SkyWalking could not enhance org.apache.commons.dbcp2.BasicDataSource because Pinpoint added a DataSourceMonitorAccessor interface"
+    ]
+  },
+  "pinpoint": {
+    "agent_attached": true,
+    "agent_name": "AaKMhmIXfQibXd0r8AhDiQ",
+    "pid": 778443,
+    "application_name": "GRAVITINO",
+    "service_name": "GRAVITINO",
+    "pingstream_observations": "Collector PingStream responses observed",
+    "agentinfo_send_success_observed": false,
+    "agentinfo_failures_observed_utc_range": "2026-12-19 04:19 to 05:04",
+    "metadata_rpc_failure": "DEADLINE_EXCEEDED to node1.ambari-cluster.local:9991",
+    "web_api": {
+      "services_http": 200,
+      "services": [
+        "AMBARI_PINPOINT_SMOKE",
+        "GRAVITINO"
+      ],
+      "applications_status": "timed out after 25-40 seconds"
+    },
+    "end_to_end_verified": false,
+    "blocked": true
+  },
+  "hbase_recovery_attempts": {
+    "1270": {
+      "status": "ABORTED",
+      "detail": "HBASE_CLIENT installs interrupted; HBASE_MASTER and region server START tasks did not execute"
+    },
+    "1273": {
+      "status": "COMPLETED",
+      "detail": "Three HBASE_CLIENT installs and node2 HBASE_REGIONSERVER START completed"
+    },
+    "1277": {
+      "status": "ABORTED",
+      "detail": "HBASE_MASTER START invalid from UNKNOWN; Ambari task 3386 rejected"
+    },
+    "direct_state_reset": "HBASE_MASTER host component transitioned UNKNOWN -> DISABLED -> INSTALLED via HostComponent API",
+    "1280": {
+      "status": "COMPLETED",
+      "detail": "HBASE_MASTER START completed, task 3387"
+    },
+    "1281": {
+      "status": "FAILED",
+      "detail": "node3 HBASE_REGIONSERVER START task failed, but node3:16020 was observed listening"
+    }
+  },
+  "blocking_dependency": {
+    "service": "HDFS",
+    "name_node_state": "active on node1; node2 NameNode UI refused connections during checks",
+    "safe_mode": "ON",
+    "reason": "NameNode low available disk space resource check",
+    "required_available_bytes": 104857600,
+    "observed_available_nonroot_bytes": 0,
+    "host_root_filesystem": "/dev/nvme0n1p2",
+    "host_root_filesystem_type": "ext4",
+    "observed_disk_used_percent": 100,
+    "ext4_total_blocks": 249919744,
+    "ext4_reserved_blocks": 12495987,
+    "ext4_free_blocks": 11026753,
+    "ext4_block_size": 4096,
+    "journal_cleanup": "vacuumed 688.0 MiB of archived systemd journals; non-root df availability stayed 0 because free blocks remained below the 5 percent reserved count",
+    "manual_safemode_leave_executed": false,
+    "user_decision": "stop and record blocker; do not modify disk or delete data",
+    "user_conditional_authorization": "safemode leave allowed only after free resources exceed the threshold; condition was not met"
+  },
+  "post_stop_observation": {
+    "time_local": "2026-12-19T21:37:00+08:00",
+    "root_filesystem_available": "122GiB (87 percent used)",
+    "hdfs_namenode_http_50070": "connection refused",
+    "pinpoint_web_28082": "connection refused",
+    "ambari_service_states": {
+      "GRAVITINO": "INSTALLED",
+      "HBASE": "INSTALLED",
+      "HDFS": "INSTALLED",
+      "PINPOINT": "INSTALLED"
+    },
+    "note": "Environment changed after the stop decision; no service or disk changes were made by this task after that decision."
+  },
+  "limitations": [
+    "Pinpoint end-to-end registration and trace storage were not verified; the HBase backend was unavailable because HDFS was in resource safe mode on a full host filesystem.",
+    "SkyWalking and Pinpoint share the Gravitino JVM; a non-fatal SkyWalking DBCP2 enhancement warning referencing Pinpoint's accessor was observed.",
+    "Agent distributions remain external host prerequisites.",
+    "No browser click-through verification of the Ambari form was performed; config API, active snapshot definitions and runtime behavior were verified.",
+    "The 1.0.0.5 artifacts were not published to Nexus.",
+    "source.json retains IMPLEMENTED_PENDING_ACCEPTANCE."
+  ]
+}

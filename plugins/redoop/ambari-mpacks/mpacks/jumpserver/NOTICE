@@ -1,0 +1,17 @@
+Apache Ambari JumpServer Service Extension
+Copyright 2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+The JumpServer Community Edition software, its installer, container images,
+Docker static binaries and Docker Compose are separate upstream works. They
+are downloaded at install time and are not bundled or redistributed in this
+management pack. JumpServer and its installer are licensed under the GNU
+General Public License version 3 (GPL-3.0-only). Docker Engine is licensed
+under the Apache License 2.0; Docker Compose is licensed under the Apache
+License 2.0. The management pack's own scripts and documentation are licensed
+under the Apache License 2.0.
+
+The service definitions in this pack are laboratory integration code. They do
+not grant rights to the upstream software beyond its own license terms.

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>OPENBAO</name>
+      <displayName>OpenBao</displayName>
+      <version>2.7.4</version>
+      <comment>Pinned OpenBao 2.7.4 Linux amd64 release managed as an independent BIGTOP 3.3.0 extension. This package version supports one OPENBAO_SERVER instance with integrated Raft storage, Shamir initialization and HTTPS-free lab listener. Service checks verify the assigned host's API health, seal state, applied-configuration marker, KV read/write probe and installed version.</comment>
+      <components>
+        <component>
+          <name>OPENBAO_SERVER</name>
+          <displayName>OpenBao Server</displayName>
+          <category>MASTER</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <commandScript>
+            <script>scripts/server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/server.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>300</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+      </components>
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>redhat8</osFamily>
+          <packages>
+            <package><name>python3-dbus</name></package>
+            <package><name>python3-gobject-base</name></package>
+            <package><name>ca-certificates</name></package>
+            <package><name>tar</name></package>
+            <package><name>gzip</name></package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+      <commandScript>
+        <script>scripts/service_check.py</script>
+        <scriptType>PYTHON</scriptType>
+        <timeout>900</timeout>
+      </commandScript>
+      <configuration-dependencies>
+        <config-type>openbao-env</config-type>
+        <config-type>openbao-conf</config-type>
+      </configuration-dependencies>
+      <restartRequiredAfterChange>true</restartRequiredAfterChange>
+      <quickLinksConfigurations>
+        <quickLinksConfiguration>
+          <fileName>quicklinks.json</fileName>
+          <default>true</default>
+        </quickLinksConfiguration>
+      </quickLinksConfigurations>
+      <themes>
+        <theme><fileName>theme.json</fileName><default>true</default></theme>
+      </themes>
+    </service>
+  </services>
+</metainfo>

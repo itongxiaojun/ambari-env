@@ -1,0 +1,1 @@
+{"hosts": [{"cleanup": true, "host": "node1.ambari-cluster.local"}, {"cleanup": true, "host": "node2.ambari-cluster.local"}, {"cleanup": true, "host": "node3.ambari-cluster.local"}, {"cleanup": true, "host": "node4.ambari-cluster.local"}], "mode": "cleanup", "run_id": "20261218-multinode"}

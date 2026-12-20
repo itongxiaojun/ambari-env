@@ -1,0 +1,2 @@
+{"event": "poll", "generation": 242, "id": "672d2ce8-06ea-4e50-a5a5-6bdb464dedd8", "phase": "ACCEPTED"}
+{"effective_snapshot": "5977baa440c71399f50a468feb40a502486d901f5256bb23836785c3d261b943", "error_code": null, "event": "operation_done", "generation": 242, "id": "672d2ce8-06ea-4e50-a5a5-6bdb464dedd8", "phase": "SUCCEEDED"}

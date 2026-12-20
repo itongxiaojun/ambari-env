@@ -1,0 +1,15 @@
+Apache Ambari Elasticsearch REDOOP 9.2.0 Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, the official Elasticsearch
+8.19.5 Linux x86_64 distribution from
+https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-8.19.5-linux-x86_64.tar.gz.
+Elasticsearch is not Apache-2.0 software. The LICENSE.txt shipped inside the
+8.19.5 binary distribution is the Elastic License 2.0, and its NOTICE.txt
+contains the upstream third-party notices. The Elasticsearch source repository
+at tag v8.19.5 additionally states a triple license (AGPL-3.0-only,
+SSPL-1.0, Elastic License 2.0) for source files, with x-pack files under the
+Elastic License 2.0 alone. The downloaded distribution retains its own
+LICENSE.txt and NOTICE.txt under /opt/ambari-mpacks/elasticsearch/8.19.5/.
+Operators must review the upstream license terms before use or redistribution;
+this notice is not legal advice.

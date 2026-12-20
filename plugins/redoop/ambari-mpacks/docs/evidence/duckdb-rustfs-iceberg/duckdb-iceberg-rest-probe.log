@@ -1,0 +1,21 @@
+[90m-- Loading resources from /tmp/duckdb_iceberg_probe.sql
+[00m
+┌─────────┐
+│ Success │
+│ boolean │
+├─────────┤
+│ true    │
+└─────────┘
+┌────────────────┬───────────┬───────────┬──────────────┬──────────────┬───────────┐
+│    database    │  schema   │   name    │ column_names │ column_types │ temporary │
+│    varchar     │  varchar  │  varchar  │  varchar[]   │  varchar[]   │  boolean  │
+├────────────────┼───────────┼───────────┼──────────────┼──────────────┼───────────┤
+│ rustfs_iceberg │ lakehouse │ trino_10k │ [__]         │ [UNKNOWN]    │ false     │
+└────────────────┴───────────┴───────────┴──────────────┴──────────────┴───────────┘
+┌────────────────┐
+│ trino_10k_rows │
+│     int64      │
+├────────────────┤
+│          10000 │
+└────────────────┘
+

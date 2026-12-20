@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration>
+  <property>
+    <name>kdc.realm</name>
+    <value>EXAMPLE.COM</value>
+    <display-name>Kerberos realm</display-name>
+    <description>Uppercase Kerberos realm served by this KDC, for example EXAMPLE.COM. The realm is recorded when the local database is first created; changing it later requires a new KDC service definition and database migration.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.domain</name>
+    <value>example.com</value>
+    <display-name>DNS domain</display-name>
+    <description>Lowercase DNS domain mapped to the realm in the generated krb5.conf. The domain_realm mapping can be edited in krb5-env/content.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.backend</name>
+    <value>local</value>
+    <display-name>KDC database backend</display-name>
+    <description>Database backend for this KDC: local uses the service-owned KDB under /var/lib/ambari-kdc; openldap uses the kldap plugin against an OpenLDAP directory. The default local preserves existing deployments; changing an initialized service requires an explicit database migration.</description>
+    <value-attributes><type>string</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ldap_kerberos_container_dn</name>
+    <value></value>
+    <display-name>LDAP Kerberos container DN</display-name>
+    <description>LDAP container that stores the realm and principals, for example cn=krbContainer,ou=Kerberos,dc=example,dc=com. Required when kdc.backend is openldap; ignored by the local backend.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ldap_kdc_dn</name>
+    <value></value>
+    <display-name>LDAP KDC service DN</display-name>
+    <description>LDAP entry used by krb5kdc for simple binding. It must already exist and have read access to the Kerberos container. Required when kdc.backend is openldap.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ldap_kadmind_dn</name>
+    <value></value>
+    <display-name>LDAP kadmind service DN</display-name>
+    <description>LDAP entry used by kadmind for simple binding. It must already exist and have write access to the Kerberos container. Required when kdc.backend is openldap.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.ldap_servers</name>
+    <value></value>
+    <display-name>LDAP server URLs</display-name>
+    <description>Optional whitespace- or comma-separated ldap:// or ldaps:// URLs without credentials or query, for example ldap://ldap1.example.com:389/. Leave empty to derive the URLs from the assigned OPENLDAP_SERVER hosts and openldap-env/ldap_port.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.ldap_admin_dn</name>
+    <value></value>
+    <display-name>LDAP administration DN</display-name>
+    <description>Optional LDAP identity with permission to create the Kerberos container and realm entries. Leave empty to use openldap-env/root_dn. Its password must be supplied separately and is never stored in observations.</description>
+    <value-attributes><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.ldap_admin_password</name>
+    <value></value>
+    <display-name>LDAP administration password</display-name>
+    <description>Password for kdc.ldap_admin_dn. Leave empty to use openldap-env/root_password; that value must be explicitly configured on the OpenLDAP service because a generated password stored only on the OpenLDAP host cannot be read by a remote KDC. Required for the openldap backend when no explicit OpenLDAP root password is available.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.ldap_kdc_password</name>
+    <value></value>
+    <display-name>LDAP KDC service password</display-name>
+    <description>Password of the existing ldap_kdc_dn entry. Required when kdc.backend is openldap. It is passed to kdb5_ldap_util through a protected stdin pipe and stored only in the root-only service password file.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.ldap_kadmind_password</name>
+    <value></value>
+    <display-name>LDAP kadmind service password</display-name>
+    <description>Password of the existing ldap_kadmind_dn entry. Required when kdc.backend is openldap. It is passed to kdb5_ldap_util through a protected stdin pipe and stored only in the root-only service password file.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type><empty-value-valid>true</empty-value-valid></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.admin</name>
+    <value>root/admin</value>
+    <display-name>Administrator principal</display-name>
+    <description>Administrator principal name without the realm, for example root/admin. The full principal is root/admin@REALM. It is created with all kadmind privileges and is intended for the Ambari Kerberos wizard and kadmin administration.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.adminpassword</name>
+    <value></value>
+    <display-name>Administrator password</display-name>
+    <description>Password for kdc.admin, at least eight characters. Leave empty to generate a random password once and store it in a root-only file at /etc/ambari-kdc/admin.secret on the KDC host; read that file from a root shell to configure the Ambari Kerberos wizard. The value is never written to logs, service checks or structured observations.</description>
+    <property-type>PASSWORD</property-type>
+    <value-attributes><type>password</type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.port</name>
+    <value>88</value>
+    <display-name>KDC port</display-name>
+    <description>TCP and UDP port used by krb5kdc.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.kadmin_port</name>
+    <value>749</value>
+    <display-name>kadmin port</display-name>
+    <description>TCP port used by kadmind for the administration protocol.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>kdc.kpasswd_port</name>
+    <value>464</value>
+    <display-name>kpasswd port</display-name>
+    <description>TCP and UDP port used for the Kerberos password-change protocol.</description>
+    <value-attributes><type>int</type><minimum>1</minimum><maximum>65535</maximum></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

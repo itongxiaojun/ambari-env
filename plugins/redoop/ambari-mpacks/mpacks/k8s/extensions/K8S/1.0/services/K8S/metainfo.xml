@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one or more
+contributor license agreements. See the NOTICE file distributed with
+this work for additional information regarding copyright ownership.
+The ASF licenses this file to You under the Apache License, Version 2.0
+(the "License"); you may not use this file except in compliance with
+the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>K8S</name>
+      <displayName>Kubernetes</displayName>
+      <version>1.37.4</version>
+      <comment>Kubernetes 1.37.4 single-control-plane cluster managed with kubeadm, containerd and Flannel. Optional workers join with a kubeadm bootstrap token. This release does not implement HA or a second event etcd cluster.</comment>
+      <components>
+        <component>
+          <name>KUBE_MASTER</name>
+          <displayName>Kubernetes Control Plane</displayName>
+          <category>MASTER</category>
+          <cardinality>1</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <reassignAllowed>false</reassignAllowed>
+          <commandScript>
+            <script>scripts/master.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/master.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>600</timeout>
+              </commandScript>
+            </customCommand>
+            <customCommand>
+              <name>HEADLAMP_DEPLOY</name>
+              <commandScript>
+                <script>scripts/master.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>1800</timeout>
+              </commandScript>
+            </customCommand>
+            <customCommand>
+              <name>HEADLAMP_UNDEPLOY</name>
+              <commandScript>
+                <script>scripts/master.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>600</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+        <component>
+          <name>KUBE_NODE</name>
+          <displayName>Kubernetes Worker Node</displayName>
+          <category>SLAVE</category>
+          <cardinality>0+</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <reassignAllowed>true</reassignAllowed>
+          <commandScript>
+            <script>scripts/node.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/node.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>600</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+        <component>
+          <name>KUBE_CLIENT</name>
+          <displayName>Kubernetes Client (co-located with Control Plane)</displayName>
+          <category>CLIENT</category>
+          <cardinality>1</cardinality>
+          <versionAdvertised>false</versionAdvertised>
+          <reassignAllowed>false</reassignAllowed>
+          <commandScript>
+            <script>scripts/client.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>7200</timeout>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+              <name>VERSION_CHECK</name>
+              <commandScript>
+                <script>scripts/client.py</script>
+                <scriptType>PYTHON</scriptType>
+                <timeout>600</timeout>
+              </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+      </components>
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>redhat8</osFamily>
+          <packages>
+            <package><name>ca-certificates</name></package>
+            <package><name>curl</name></package>
+            <package><name>tar</name></package>
+            <package><name>gzip</name></package>
+            <package><name>openssl</name></package>
+            <package><name>kmod</name></package>
+            <package><name>procps-ng</name></package>
+            <package><name>iproute</name></package>
+            <package><name>iptables</name></package>
+            <package><name>conntrack-tools</name></package>
+            <package><name>socat</name></package>
+            <package><name>ebtables</name></package>
+            <package><name>ethtool</name></package>
+            <package><name>libseccomp</name></package>
+            <package><name>python3</name></package>
+            <package><name>python3-dbus</name></package>
+            <package><name>python3-gobject-base</name></package>
+            <package><name>container-selinux</name></package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+      <commandScript>
+        <script>scripts/service_check.py</script>
+        <scriptType>PYTHON</scriptType>
+        <timeout>1800</timeout>
+      </commandScript>
+      <configuration-dependencies>
+        <config-type>k8s-env</config-type>
+        <config-type>k8s-flannel</config-type>
+      </configuration-dependencies>
+      <restartRequiredAfterChange>true</restartRequiredAfterChange>
+      <quickLinksConfigurations>
+        <quickLinksConfiguration>
+          <fileName>quicklinks.json</fileName>
+          <default>true</default>
+        </quickLinksConfiguration>
+      </quickLinksConfigurations>
+      <themes>
+        <theme><fileName>theme.json</fileName><default>true</default></theme>
+      </themes>
+    </service>
+  </services>
+</metainfo>

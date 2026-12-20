@@ -1,0 +1,8 @@
+Apache Ambari JuiceFS REDOOP 9.2.0 Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, the JuiceFS 1.4.2 client
+from the official juicedata/juicefs GitHub release. JuiceFS is licensed under
+the Apache License, Version 2.0. The downloaded release archive retains its
+own LICENSE, README.md and README_CN.md files. The package does not install or
+bundle any JuiceFS Enterprise Edition component.

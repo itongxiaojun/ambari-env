@@ -1,0 +1,189 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "name": "default",
+  "description": "Edit the complete PD, TiKV and TiDB TOML documents; Basic Settings retains the managed topology, directories, ports and root password input.",
+  "configuration": {
+    "layouts": [
+      {
+        "name": "default",
+        "tabs": [
+          {
+            "name": "pd",
+            "display-name": "PD Configuration",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "tidb-pd-conf",
+                  "display-name": "tidb-pd-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "tidb-pd-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "tikv",
+            "display-name": "TiKV Configuration",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "tidb-tikv-conf",
+                  "display-name": "tidb-tikv-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "tidb-tikv-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "tidb",
+            "display-name": "TiDB Configuration",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "tidb-tidb-conf",
+                  "display-name": "tidb-tidb-conf",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "tidb-tidb-conf-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "name": "basic",
+            "display-name": "Basic Settings",
+            "layout": {
+              "tab-columns": 1,
+              "tab-rows": 1,
+              "sections": [
+                {
+                  "name": "tidb-env",
+                  "display-name": "tidb-env",
+                  "row-index": 0,
+                  "column-index": 0,
+                  "row-span": 1,
+                  "column-span": 1,
+                  "section-rows": 1,
+                  "section-columns": 1,
+                  "subsections": [
+                    {
+                      "name": "tidb-env-fields",
+                      "row-index": 0,
+                      "column-index": 0,
+                      "row-span": 1,
+                      "column-span": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "placement": {
+      "configuration-layout": "default",
+      "configs": [
+        {
+          "config": "tidb-pd-conf/content",
+          "subsection-name": "tidb-pd-conf-fields"
+        },
+        {
+          "config": "tidb-tikv-conf/content",
+          "subsection-name": "tidb-tikv-conf-fields"
+        },
+        {
+          "config": "tidb-tidb-conf/content",
+          "subsection-name": "tidb-tidb-conf-fields"
+        },
+        {"config": "tidb-env/pd_hosts", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tikv_hosts", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tidb_hosts", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/service_user", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/pd_data_dir", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tikv_data_dir", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/log_dir", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/pd_client_port", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/pd_peer_port", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tikv_client_port", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tikv_status_port", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tidb_mysql_port", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/tidb_status_port", "subsection-name": "tidb-env-fields"},
+        {"config": "tidb-env/root_password", "subsection-name": "tidb-env-fields"}
+      ]
+    },
+    "widgets": [
+      {
+        "config": "tidb-pd-conf/content",
+        "widget": {"type": "text-area"}
+      },
+      {
+        "config": "tidb-tikv-conf/content",
+        "widget": {"type": "text-area"}
+      },
+      {
+        "config": "tidb-tidb-conf/content",
+        "widget": {"type": "text-area"}
+      },
+      {"config": "tidb-env/pd_hosts", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tikv_hosts", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tidb_hosts", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/service_user", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/pd_data_dir", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tikv_data_dir", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/log_dir", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/pd_client_port", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/pd_peer_port", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tikv_client_port", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tikv_status_port", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tidb_mysql_port", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/tidb_status_port", "widget": {"type": "text-field"}},
+      {"config": "tidb-env/root_password", "widget": {"type": "password"}}
+    ]
+  }
+}

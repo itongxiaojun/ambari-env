@@ -1,0 +1,54 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "STREAMPARK/1.0",
+  "service": "STREAMPARK",
+  "component": "STREAMPARK_SERVER",
+  "software": "Apache StreamPark",
+  "software_version": "2.1.7",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/apache/streampark",
+  "tag": "v2.1.7",
+  "source": {
+    "url": "https://archive.apache.org/dist/streampark/2.1.7/apache-streampark_2.12-2.1.7-bin.tar.gz",
+    "sha512": "29757587579b40a29b5f96c4f59be39e18075fc096f494071ec4e7a9b61b4864c346bdae4a59951374b0238a1a7c77139cc4e0fc1e3ab709de45c823e03088be",
+    "sha256": "8c59d8b73e72f29b21f500c4ac58862dc7b1e583588641f86f65a0e088b7fe19",
+    "archive_prefix": "apache-streampark_2.12-2.1.7-bin"
+  },
+  "jdk": {
+    "selected_major": 17,
+    "installation": "java-17-openjdk-headless",
+    "evidence": "StreamPark 2.1.7 startup.sh accepts Java 8 or newer; this package pins JDK 17, which was exercised against the official 2.1.7 binary archive on Rocky Linux 8 x86_64 with H2."
+  },
+  "database": {
+    "selected": "h2 for one server; mysql for one or more servers sharing metadata",
+    "supported_upstream": [
+      "h2",
+      "mysql",
+      "pgsql"
+    ],
+    "managed_in_this_release": [
+      "h2",
+      "mysql"
+    ],
+    "live_backend": "TiDB 8.5.0 in MySQL protocol mode (lab)",
+    "note": "Multi-server deployments require an external MySQL-compatible metadata database and a shared workspace. The plugin does not bundle a MySQL server or the MySQL connector. The connector is downloaded from Maven Central and verified by SHA-256 when db_mode=mysql."
+  },
+  "topology": "SINGLE_OR_MULTI_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "mysql_driver": {
+    "artifact": "com.mysql:mysql-connector-j:8.0.33",
+    "url": "https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar",
+    "sha256": "e2a3b2fc726a1ac64e998585db86b30fa8bf3f706195b78bb77c5f99bf877bd9",
+    "license": "GPLv2 with Universal FOSS Exception; bundled license text is installed alongside the driver",
+    "license_sha256": "4a8d6cf7d48e20082b744f6127c1ec5c7248ea58906c197073ea4dc8c4b9f1a5"
+  }
+}

@@ -1,0 +1,14 @@
+--- CloudBerry
+PostgreSQL 14.10 (Apache Cloudberry 2.2.0-incubating build 13d3c58eaa0) on x86_64-pc-linux-gnu, compiled by gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-30), 64-bit compiled on Nov  3 2026 07:35:59
+--- DuckDB
+┌─────────┐
+│ version │
+│ varchar │
+├─────────┤
+│ v2.0.1  │
+└─────────┘
+--- PXF
+node1=absent
+node2=absent
+node3=absent
+node4=absent

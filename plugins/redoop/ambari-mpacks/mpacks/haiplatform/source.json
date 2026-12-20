@@ -1,0 +1,60 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto you under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0.0",
+  "extension": "HAIPLATFORM/1.0",
+  "service": "HAIPLATFORM",
+  "component": "HAIPLATFORM_SERVER",
+  "software": "HAI Platform",
+  "software_version": "1.0.0",
+  "software_license": "LGPL-3.0-only",
+  "redistributes_software": false,
+  "source_repository": "https://github.com/opendeepinfra/hai-platform",
+  "source_commit": "7589fb175ff6858e6a9ba66837e2f8cff647ce51",
+  "source_branch": "feature/hai-cli-workspace-server-design",
+  "install_documentation": "https://www.haiplatform.org/start/install.html",
+  "image": {
+    "repository": "192.168.100.103:8083/opendeepinfra/hai-platform",
+    "tag": "7589fb1",
+    "digest": "sha256:cd68706dd9718d432f2f27c38f01faf2b8d9623bd13b577af4bd4dfad84e102c",
+    "ref": "192.168.100.103:8083/opendeepinfra/hai-platform@sha256:cd68706dd9718d432f2f27c38f01faf2b8d9623bd13b577af4bd4dfad84e102c",
+    "platform": "linux/amd64",
+    "source_repository": "registry.cn-hangzhou.aliyuncs.com/opendeepinfra/hai-platform",
+    "source_ref": "registry.cn-hangzhou.aliyuncs.com/opendeepinfra/hai-platform@sha256:cd68706dd9718d432f2f27c38f01faf2b8d9623bd13b577af4bd4dfad84e102c",
+    "nexus_repository": "http://192.168.100.103:8081/repository/docker",
+    "nexus_registry": "192.168.100.103:8083"
+  },
+  "docker": {
+    "version": "29.7.2",
+    "url": "http://192.168.100.103:8081/repository/raw/ambari-env/jumpserver/1.1.0.0/docker-29.7.2.tgz",
+    "file": "docker-29.7.2.tgz",
+    "sha256": "803d433f226db4776e1768fd319fc6c6e4935a456acf84fcc0080818b854bc8f",
+    "size_bytes": 85700518,
+    "storage_driver": "vfs"
+  },
+  "compose": {
+    "version": "v2.40.3",
+    "url": "http://192.168.100.103:8081/repository/raw/ambari-env/jumpserver/1.1.0.0/docker-compose-linux-x86_64",
+    "file": "docker-compose-linux-x86_64",
+    "sha256": "dba9d98e1ba5bfe11d88c99b9bd32fc4a0624a30fafe68eea34d61a3e42fd372",
+    "size_bytes": 76593282
+  },
+  "topology": "SINGLE_ALL_IN_ONE_SERVER_WITH_MULTI_NODE_EXTERNAL_KUBERNETES_AND_SHARED_FS",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "reference_repository": {
+    "url": "https://github.com/redoop/redoop-services",
+    "branch": "dataops",
+    "commit": "3d3dfcf6bde4adefa0603ddd7f251945215e747b",
+    "service_present": false
+  },
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "components": [
+    "HAIPLATFORM_SERVER"
+  ]
+}

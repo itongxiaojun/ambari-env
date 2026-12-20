@@ -1,0 +1,39 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one\nor more contributor license agreements. See the NOTICE file\ndistributed with this work for additional information\nregarding copyright ownership. The ASF licenses this file\nto You under the Apache License, Version 2.0 (the\n\"License\"); you may not use this file except in compliance\nwith the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "GRAVITINO/1.0",
+  "service": "GRAVITINO",
+  "component": "GRAVITINO_SERVER",
+  "software": "Apache Gravitino",
+  "software_version": "1.3.0",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/apache/gravitino",
+  "tag": "v1.3.0",
+  "source": {
+    "url": "https://github.com/apache/gravitino/releases/download/v1.3.0/gravitino-1.3.0-bin.tar.gz",
+    "sha512": "96f53b7dbbc95a80e29d6878be145f8de6d76c84f037f00668d24074a932f1e7bafcf9d147733743de38359b1da2af32e5ed259b1819b5c0f6bde8164cd9fe6e",
+    "checksum_url": "https://github.com/apache/gravitino/releases/download/v1.3.0/gravitino-1.3.0-bin.tar.gz.sha512",
+    "archive_prefix": "gravitino-1.3.0-bin"
+  },
+  "jdk": {
+    "selected_major": 17,
+    "upstream_supported": [17],
+    "installation": "java-17-openjdk-headless",
+    "evidence": "The 1.3.0 documentation states Gravitino runs on Java 17; higher versions are not fully tested. The package pins JDK 17."
+  },
+  "metadata_store": {
+    "default": "embedded H2 under /var/lib/gravitino/data/jdbc",
+    "optional": "external JDBC (MySQL-compatible or PostgreSQL) with an operator-supplied driver jar and a schema initialized outside this package",
+    "reference_deployment": "Redoop Datasophon GRAVITINO 1.3.1-SNAPSHOT uses MySQL for the entity store and the lineage store; this Ambari package keeps the same JDBC configuration keys but does not claim that deployment is an Ambari acceptance."
+  },
+  "topology": "SINGLE_SERVER",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

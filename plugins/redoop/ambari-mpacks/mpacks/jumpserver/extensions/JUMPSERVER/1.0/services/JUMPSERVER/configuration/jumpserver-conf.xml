@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>config.txt</display-name>
+    <value># JumpServer Community Edition v5.2.1 native configuration.
+# Managed by the Ambari JUMPSERVER management pack.
+# Values in double-brace placeholders come from jumpserver-env and must be kept.
+# Save and restart the JUMPSERVER service to apply changes. Saving alone does not
+# recreate the running containers and the service check will report the drift.
+# Secrets are never stored in this content editor.
+
+############################## Installation Configuration ##############################
+VOLUME_DIR={{volume_dir}}
+DOCKER_DIR={{docker_dir}}
+
+# Keep this value secret. It must be identical across nodes and when restoring.
+SECRET_KEY={{secret_key}}
+BOOTSTRAP_TOKEN={{bootstrap_token}}
+
+LOG_LEVEL=ERROR
+DOCKER_SUBNET=192.168.250.0/24
+DOCKER_EXECUTOR_SUBNET=192.168.252.0/24
+USE_IPV6=0
+
+############################## Database and Cache ######################################
+# The database and cache are provided by the separate JUMPSERVER_DATA node.
+DB_ENGINE=postgresql
+DB_HOST={{db_host}}
+DB_PORT={{db_port}}
+DB_USER=postgres
+DB_PASSWORD={{db_password}}
+DB_NAME=jumpserver
+
+REDIS_HOST={{redis_host}}
+REDIS_PORT={{redis_port}}
+REDIS_PASSWORD={{redis_password}}
+
+############################## Access Ports ############################################
+HTTP_PORT={{http_port}}
+HTTPS_PORT={{https_port}}
+KOKO_SSH_PORT={{ssh_port}}
+KOKO_WEB_PROXY_PORT={{web_proxy_port}}
+
+############################## Edition and Components ##################################
+# Community Edition only. The xpack/JDMC components are not managed here.
+USE_XPACK=0
+CORE_HOST=http://core:8080
+CORE_ENABLED=1
+CELERY_ENABLED=1
+KOKO_ENABLED=1
+CHEN_ENABLED=1
+KAEL_ENABLED=1
+WEB_ENABLED=1
+ANSIBLE_EXECUTOR_ENABLED=1
+
+# OpenBao/Vault and SSH CA are not managed by this package.
+OPENBAO_EXTERNAL=false
+VAULT_ENABLED=false
+SSH_CA_ENABLED=false
+
+############################## Images and Runtime ######################################
+IMAGE_PULL_PREFIX={{image_pull_prefix}}
+IMAGE_PULL_POLICY=IfNotPresent
+LANGUAGE_CODE=zh
+TZ=Asia/Shanghai
+INSTALLATION_TELEMETRY_ENABLED=false</value>
+    <description>Complete native JumpServer config.txt. Keep every required key and keep the managed values as the exact {{...}} placeholders supplied by jumpserver-env; hard-coding a secret, port, path or image prefix here is rejected. Supported values require the external PostgreSQL and Redis supplied by JUMPSERVER_DATA (DB_ENGINE=postgresql). The service renders db_host, db_port, redis_host and redis_port per component; JUMPSERVER_SERVER nodes always receive the data node address, while the data node's local helper files are separate. Supported values require Community Edition (USE_XPACK=0), all local CE components enabled, and OpenBao/Vault/SSH CA disabled. Additional non-managed keys may be appended; they are rendered and included in the applied configuration digest. The installer and upgrader may add runtime keys such as HOST_IP, CURRENT_VERSION and SERVER_HOSTNAME; those are preserved outside this editor.</description>
+    <value-attributes>
+      <type>content</type>
+      <property-file-name>config.txt</property-file-name>
+      <property-file-type>text</property-file-type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

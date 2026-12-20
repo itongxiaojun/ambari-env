@@ -1,0 +1,55 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more contributor license agreements. See the NOTICE file distributed with this work for additional information regarding copyright ownership. The ASF licenses this file to You under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+  "schema_version": 1,
+  "service_definition_version": "1.0",
+  "extension": "NEBULA/1.0",
+  "service": "NEBULA",
+  "components": ["NEBULA_METAD", "NEBULA_STORAGED", "NEBULA_GRAPHD"],
+  "software": "NebulaGraph",
+  "software_version": "3.8.0",
+  "software_license": "Apache-2.0",
+  "repository": "https://github.com/vesoft-inc/nebula",
+  "tag": "v3.8.0",
+  "tag_commit": "fa928930ab34f150db522933323aa610e54f26e7",
+  "binary_git": "7458486",
+  "release_date": "2024-05-17",
+  "source": {
+    "url": "https://github.com/vesoft-inc/nebula/releases/download/v3.8.0/nebula-graph-3.8.0.el8.x86_64.tar.gz",
+    "sha256": "f994f7e4cddf03cc3c3f40d34a9c43644705fd60337015d12144a0f11f442957",
+    "sha512": "ebf70eb396156c974238fcb55abf51205ba27ae9c8bcaf5883ae2a995c19ddfe1e5c1e299a7dd314bcf7b1346b5c15741eca64e3489bbff68810b71af3263645",
+    "type": "tar.gz",
+    "prefix": "nebula-graph-3.8.0.el8.x86_64",
+    "required_files": [
+      "bin/nebula-metad",
+      "bin/nebula-storaged",
+      "bin/nebula-graphd",
+      "etc/nebula-metad.conf.default",
+      "etc/nebula-storaged.conf.default",
+      "etc/nebula-graphd.conf.default",
+      "scripts/nebula.service",
+      "scripts/utils.sh",
+      "share/resources/gflags.json"
+    ]
+  },
+  "rpm_reference": {
+    "url": "https://github.com/vesoft-inc/nebula/releases/download/v3.8.0/nebula-graph-3.8.0.el8.x86_64.rpm",
+    "sha256": "2a3db5b777d792b9f6d54e8e2a4d11a31a16e9fbf8ea2e4d7dd631c9ae699ef4",
+    "sha512": "fe29ead7961412e6040aeb3e3b217334fc4eef5a00abfc4d3f32531904433b7d0c441530aae97896db71e3fc25cf97019dd1f982833fd562c464001f12e1648e"
+  },
+  "console": {
+    "version": "3.8.0",
+    "url": "https://github.com/vesoft-inc/nebula-console/releases/download/v3.8.0/nebula-console-linux-amd64-v3.8.0",
+    "sha256": "8beb952e0b9a0e6bd47479d57680550dc36a4046c58fc5e28f74da3df4c4dfd1",
+    "sha512": "73e30afbc5d488e0bd9bbab8a714a30e6039030f7204744c9861fef468deab5c7183d9a96d5a1c1734467985ccb3ef3efe110f76e0397895525435491fa0fdec"
+  },
+  "topology": "one or three NEBULA_METAD hosts, one or more NEBULA_STORAGED hosts, and one or more NEBULA_GRAPHD hosts",
+  "target_stack": "REDOOP/9.2.0",
+  "platforms": [
+    {
+      "os": "rocky",
+      "major": 8,
+      "architecture": "x86_64"
+    }
+  ],
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE"
+}

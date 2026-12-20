@@ -1,0 +1,8 @@
+Apache Ambari RustFS BIGTOP Management Pack
+Copyright The Apache Software Foundation
+
+This management pack installs, but does not bundle, the RustFS 1.0.7
+x86_64 musl release archive (Apache-2.0) from its pinned upstream HTTPS
+release. The downloaded archive and the extracted `rustfs` binary retain
+their own upstream LICENSE and NOTICE files. No RustFS source tree or
+third-party source distribution is bundled in this pack.

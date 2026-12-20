@@ -1,0 +1,32 @@
+{
+  "$comment": "Licensed to the Apache Software Foundation (ASF) under one or more\ncontributor license agreements. See the NOTICE file distributed with\nthis work for additional information regarding copyright ownership.\nThe ASF licenses this file to You under the Apache License, Version 2.0\n(the \"License\"); you may not use this file except in compliance with\nthe License. You may obtain a copy of the License at\nhttp://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.",
+  "schema_version": 1,
+  "software_version": "4.1.5",
+  "source_tag": "4.1.5-release",
+  "source_commit": "d1cbb760d2680b17f8971c3bf396e94f1adbf32b",
+  "binary": {
+    "architecture": "x86_64",
+    "url": "https://apache-doris-downloads.oss-accelerate.aliyuncs.com/apache-doris-4.1.5-bin-x64.tar.gz",
+    "sha512": "ec7660a4cef05ec9134914941bb6c2f3df0d5c19319b31469fdc1b0edb7da697f225669a3f31f749178b15df5ef2bfca0cd985726c1c029bbab133eb5cb371b6",
+    "compressed_bytes": 4323043285,
+    "archive_prefix": "apache-doris-4.1.5-bin-x64"
+  },
+  "topology": "SINGLE_FE_SINGLE_BE",
+  "validation_status": "IMPLEMENTED_PENDING_ACCEPTANCE",
+  "binaries": {
+    "x86_64": {
+      "architecture": "x86_64",
+      "url": "https://apache-doris-downloads.oss-accelerate.aliyuncs.com/apache-doris-4.1.5-bin-x64.tar.gz",
+      "sha512": "ec7660a4cef05ec9134914941bb6c2f3df0d5c19319b31469fdc1b0edb7da697f225669a3f31f749178b15df5ef2bfca0cd985726c1c029bbab133eb5cb371b6",
+      "compressed_bytes": 4323043285,
+      "archive_prefix": "apache-doris-4.1.5-bin-x64"
+    },
+    "aarch64": {
+      "architecture": "aarch64",
+      "url": "https://apache-doris-downloads.oss-accelerate.aliyuncs.com/apache-doris-4.1.5-bin-arm64.tar.gz",
+      "sha512": "00ac18195fe23268276757cfd16e3a490e6dc7470348c553a5baf8f933aa0e7cd84c7a01fbe8fb3d5821686cff07242aef40436c553ebd3b4599ca3b49b35d3f",
+      "compressed_bytes": 4414472687,
+      "archive_prefix": "apache-doris-4.1.5-bin-arm64"
+    }
+  }
+}

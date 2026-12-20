@@ -1,0 +1,2 @@
+login 200
+query 200 {"columns": ["rows", "min_id", "max_id"], "column_types": ["int8", "int4", "int4"], "column_sortables": [], "rows": [[10000, 1, 10000]], "affected_rows": 0, "execution_time_ms": 110, "truncated": false, "session_id": null, "has_more": false}

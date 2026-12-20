@@ -1,0 +1,2 @@
+ERROR:  unsupported format 'PARQUET'
+HINT:  Available formats for external tables are "text", "csv" and "custom".

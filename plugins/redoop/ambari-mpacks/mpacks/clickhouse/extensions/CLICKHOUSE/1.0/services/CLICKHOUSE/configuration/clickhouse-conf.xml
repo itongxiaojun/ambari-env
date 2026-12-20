@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>config.xml</display-name>
+    <value><![CDATA[<?xml version="1.0"?>
+<!-- Complete ClickHouse server configuration. Ambari renders the placeholders below
+     per host. Keep the managed placeholders; edit other ClickHouse settings freely.
+     Save a configuration version and restart ClickHouse to apply changes. -->
+<clickhouse>
+    <logger>
+        <level>information</level>
+        <log>{{log_dir}}/server.log</log>
+        <errorlog>{{log_dir}}/error.log</errorlog>
+        <size>100M</size>
+        <count>10</count>
+    </logger>
+
+    <!-- Multi-server profile. Use an explicit address or 0.0.0.0; never bind only to IPv6. -->
+    <listen_host>{{listen_host}}</listen_host>
+
+    <http_port>{{http_port}}</http_port>
+    <tcp_port>{{tcp_port}}</tcp_port>
+    <interserver_http_port>{{interserver_http_port}}</interserver_http_port>
+    <interserver_http_host>{{local_host}}</interserver_http_host>
+
+    <max_connections>4096</max_connections>
+    <max_concurrent_queries>100</max_concurrent_queries>
+    <keep_alive_timeout>10</keep_alive_timeout>
+    <max_server_memory_usage>{{max_server_memory_usage}}</max_server_memory_usage>
+
+    <!-- Small caches for the shared lab environment. They can be tuned in this editor. -->
+    <mark_cache_size>536870912</mark_cache_size>
+    <uncompressed_cache_size>0</uncompressed_cache_size>
+
+    <path>{{data_dir}}/data/</path>
+    <tmp_path>{{data_dir}}/tmp/</tmp_path>
+    <user_files_path>{{data_dir}}/user_files/</user_files_path>
+    <format_schema_path>{{data_dir}}/format_schemas/</format_schema_path>
+
+    <!-- users.xml stays relative to this config file; it is staged and validated together. -->
+    <user_directories>
+        <users_xml>
+            <path>{{users_config}}</path>
+        </users_xml>
+        <local_directory>
+            <path>{{data_dir}}/access/</path>
+        </local_directory>
+    </user_directories>
+
+    <default_profile>default</default_profile>
+    <default_database>default</default_database>
+
+    <!-- Shared ZooKeeper metadata for multi-node DDL. It is a required Ambari service. -->
+    <zookeeper>
+{{zookeeper_servers}}
+    </zookeeper>
+
+    <distributed_ddl>
+        <path>/clickhouse/task_queue/ddl</path>
+    </distributed_ddl>
+
+    <!-- One shard per assigned ClickHouse host, no replicas. The cluster user password is
+         rendered here because ClickHouse remote_servers accepts plaintext credentials; the
+         file is mode 0600 and the value is never echoed in observations. -->
+    <remote_servers>
+        <ck_cluster>
+{{remote_cluster}}
+        </ck_cluster>
+    </remote_servers>
+
+    <!-- The service check reads this running-server macro to verify that the current
+         Ambari configuration has been applied on every node. -->
+    <macros>
+        <ambari_config_digest>{{configuration_digest}}</ambari_config_digest>
+    </macros>
+</clickhouse>
+]]></value>
+    <description>Complete native ClickHouse XML server configuration. Keep the documented placeholders; unknown placeholders, empty content, malformed XML, managed paths outside the configured data/log roots, ports or memory values that disagree with clickhouse-env, ZooKeeper nodes that differ from the required ZOOKEEPER service, or remote_servers shards that do not cover every assigned ClickHouse host fail before the current file is replaced. The cluster is the sharded topology one shard per host with internal_replication=false; it is not a replicated HA cluster. ClickHouse Keeper, TLS, object storage and external disks are not managed by this release.</description>
+    <value-attributes><type>content</type><property-file-name>config.xml</property-file-name><property-file-type>xml</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

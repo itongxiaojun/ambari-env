@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to You under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<configuration supports_adding_forbidden="true">
+  <property>
+    <name>content</name>
+    <display-name>config.hcl</display-name>
+    <value># Complete OpenBao 2.7.4 HCL server configuration.
+# Ambari renders the placeholders below per assigned host and owns the
+# listener address, API/cluster addresses, Raft path and node identity.
+# Keep the documented placeholders; save a new version and restart to apply.
+ui = true
+api_addr = "http://{{ip}}:{{api_port}}"
+cluster_addr = "http://{{ip}}:{{cluster_port}}"
+
+listener "tcp" {
+  address = "0.0.0.0:{{api_port}}"
+  cluster_address = "0.0.0.0:{{cluster_port}}"
+  tls_disable = true
+}
+
+storage "raft" {
+  path = "{{data_dir}}"
+  node_id = "{{node_id}}"
+}
+
+# Optional standard OpenBao settings may be added below.
+# default_lease_ttl = "168h"
+# max_lease_ttl = "720h"
+</value>
+    <description>Complete native OpenBao 2.7.4 HCL server configuration. Supported placeholders are {{host}}, {{ip}}, {{api_port}}, {{cluster_port}}, {{data_dir}}, {{node_id}}, {{openbao_user}} and {{version}}. The required placeholders {{ip}}, {{api_port}}, {{cluster_port}}, {{data_dir}} and {{node_id}} must remain present. Empty content, unknown/unresolved placeholders, invalid HCL or missing Raft/TCP listener settings fail before replacing the current file. TLS is disabled in this package version.</description>
+    <value-attributes><type>content</type><property-file-name>config.hcl</property-file-name><property-file-type>hcl</property-file-type></value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>
