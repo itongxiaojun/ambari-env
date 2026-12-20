@@ -12,10 +12,14 @@ README are in the `trino-1.0.2.0.tar.gz` archive and the published
 
 **Current status: `DEPLOYED / ACCEPTED_WITH_LIMITATIONS`.**
 
+> Historical note: this acceptance record covers releases through
+> `1.0.2.2`, where `TRINO_WORKER` had cardinality `0+`. Release `1.0.2.3`
+> requires at least one worker (`1+`); coordinator-only is no longer supported.
+
 The final topology is **one coordinator on node4 and two workers on node2 and
-node3**, all `STARTED`. The package's worker cardinality remains `0+` as
-specified in the prompt, so coordinator-only topology remains supported; this
-run deploys and accepts the multi-node form with two workers.
+node3**, all `STARTED`. At the time of this acceptance record the worker
+cardinality was `0+`; release `1.0.2.3` now requires `1+`. This run deploys
+and accepts the multi-node form with two workers.
 
 The Trino UI is also published through the existing HAProxy portal as `Trino UI`
 at `http://192.168.100.103:18123/ui/` (HTTP 200). Enabling that route required

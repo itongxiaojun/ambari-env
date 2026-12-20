@@ -23,6 +23,7 @@ import threading
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from xml.etree import ElementTree
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,6 +60,18 @@ class Opener:
 
     def open(self, request, timeout):
         return Response(next(self.values))
+
+
+class TrinoMetadataTests(unittest.TestCase):
+    def test_service_requires_at_least_one_worker(self):
+        metadata = ElementTree.parse(
+            ROOT / "mpacks/trino/extensions/TRINO/1.0/services/TRINO/metainfo.xml"
+        )
+        components = {
+            item.findtext("name"): item.findtext("cardinality")
+            for item in metadata.findall("services/service/components/component")
+        }
+        self.assertEqual(components, {"TRINO_COORDINATOR": "1", "TRINO_WORKER": "1+"})
 
 
 class TrinoArchiveTests(unittest.TestCase):

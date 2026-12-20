@@ -100,7 +100,7 @@ only registers the archive; it does not install a service.
 
 Use the Ambari Add Service wizard or the equivalent REST API. The tested
 topology was one coordinator on node4 and workers on node2 and node3. The
-worker component has cardinality `0+`; coordinator-only remains valid.
+worker component has cardinality `1+`; at least one worker is required.
 
 ```json
 {

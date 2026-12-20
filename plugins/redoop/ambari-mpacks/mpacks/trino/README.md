@@ -15,15 +15,15 @@ limitations under the License.
 
 # Trino Basic Package
 
-This pack (release 1.0.2.2) adds Trino 483 to REDOOP/9.2.0 on Linux
+This pack (release 1.0.2.3) adds Trino 483 to REDOOP/9.2.0 on Linux
 x86_64 and aarch64 with systemd. Assign exactly one coordinator and
-zero or more workers. The coordinator is allowed to run queries when there are
-no dedicated workers. Every assigned host must have a Java 25 runtime under
+one or more workers; at least one TRINO_WORKER is required. The coordinator may
+also execute tasks, but it is not a substitute for a worker. Every assigned host must have a Java 25 runtime under
 the configured `java_home`; Trino 483 rejects Java 24 and earlier. The
 installer downloads the official archive over HTTPS or from an operator's
 prepopulated `/var/cache/ambari-mpacks/trino-483.tar.gz`. Both paths require
 the exact SHA-512 in `source.json`. The default `binary_url` is the internal
-Nexus raw mirror; clear it to use the official HTTPS release URL. The 1.0.2.2
+Nexus raw mirror; clear it to use the official HTTPS release URL. The 1.0.2.3
 release selects the native launcher for the host architecture:
 `bin/linux-amd64/launcher` on x86_64 and `bin/linux-arm64/launcher` on aarch64.
 INSTALL also creates the idempotent nologin `trino` service account and group

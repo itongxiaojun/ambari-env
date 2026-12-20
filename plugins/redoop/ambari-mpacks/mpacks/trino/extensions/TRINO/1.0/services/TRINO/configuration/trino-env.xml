@@ -15,7 +15,7 @@ limitations under the License.
 -->
 <configuration>
   <property><name>coordinator_host</name><value></value><description>Derived from the assigned Trino Coordinator.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
-  <property><name>worker_hosts</name><value></value><description>Derived from assigned Trino Workers; empty means coordinator-only.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
+  <property><name>worker_hosts</name><value></value><description>Derived from assigned Trino Workers; at least one worker must be assigned.</description><value-attributes><empty-value-valid>true</empty-value-valid></value-attributes><on-ambari-upgrade add="true"/></property>
   <property><name>http_port</name><value>8086</value><description>Trino HTTP port on all nodes. Keep access on a trusted network until authentication and TLS are configured outside this basic pack.</description><on-ambari-upgrade add="true"/></property>
   <property><name>java_home</name><value>/usr/lib/jvm/temurin-25</value><description>Preinstalled Java 25 runtime. Older or newer Java releases are rejected.</description><on-ambari-upgrade add="true"/></property>
   <property><name>heap_size</name><value>2G</value><description>Trino JVM heap; minimum 2G.</description><on-ambari-upgrade add="true"/></property>

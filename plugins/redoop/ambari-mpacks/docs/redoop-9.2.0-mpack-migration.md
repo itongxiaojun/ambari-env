@@ -39,7 +39,7 @@ in Nexus.
 | onlyoffice | 1.0.0.4 | `32e82165787c2578628b941900a3e78b1ca57334732788ae5820337fc2e31afa` |
 | seata | 1.0.0.2 | `8551d95e892237282c960b65c46663c7dffc6961d06f756ee17074c0df87ad2f` |
 | tidb | 1.0.0.4 | `f6a68d6c4eeff5bd722f6a7c2df049f7c1bec2c61f9ab8ee505418f4be057878` |
-| trino | 1.0.2.2 | `3c16ed0c8e5882bf284ac843a3f8c519bfcd59f0a1fb18c65d0a0440b3b1e468` |
+| trino | 1.0.2.3 | `962edc5a87d7294455af1b81098564e0549f158e283a55b2a0b897247a4ac031` |
 
 ## Follow-up: remaining 26 packs
 
@@ -84,7 +84,7 @@ MinIO and Trino were enabled, installed, started, and service-checked:
 
 | Item | MinIO | Trino |
 | --- | --- | --- |
-| mpack | `minio/1.1.0.2` | `trino/1.0.2.2` |
+| mpack | `minio/1.1.0.2` | `trino/1.0.2.3` |
 | Host | node1.redoop92.local | node4.redoop92.local |
 | Add Service request / task | 57 / 184 COMPLETED | 65 / 189 COMPLETED |
 | Start request / task | 60 COMPLETED | 66 / 190 COMPLETED |
@@ -123,3 +123,10 @@ Each pack was published under
 Upload count: 46 objects. Every object was fetched anonymously after upload and
 its SHA-256 matched the local staged file. Existing inherited `BIGTOP/3.3.0`
 mpack paths were not overwritten.
+
+## Follow-up: Trino worker requirement (1.0.2.3)
+
+`TRINO_WORKER` cardinality was changed from `0+` to `1+`; the mpack version was
+bumped to `1.0.2.3` and the live `redoop92` service was migrated to coordinator
+node4 plus workers node2/node3. Details and evidence are in
+`docs/trino-worker-1.0.2.3-validation.md`.

@@ -3,8 +3,8 @@
   "schema_version": 1,
   "type": "full-release",
   "name": "trino",
-  "version": "1.0.2.2",
-  "description": "Trino 483 coordinator and optional workers on REDOOP 9.2.0 (Linux x86_64 and aarch64)",
+  "version": "1.0.2.3",
+  "description": "Trino 483 coordinator and one or more workers on REDOOP 9.2.0 (Linux x86_64 and aarch64)",
   "artifacts": [
     {
       "name": "trino-definitions",
