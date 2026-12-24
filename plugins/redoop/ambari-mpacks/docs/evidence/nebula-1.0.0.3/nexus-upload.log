@@ -1,0 +1,31 @@
+Nexus authentication: HTTP 200
+== Existing-asset preflight
+preflight OK
+== Upload plugin archive, metadata and documentation
+  ambari-env/nebula/1.0.0.3/nebula-1.0.0.3.tar.gz -> HTTP 204
+  ambari-env/nebula/1.0.0.3/nebula.bundle.tar.gz -> HTTP 204
+  ambari-env/nebula/1.0.0.3/README.md -> HTTP 204
+  ambari-env/nebula/1.0.0.3/LICENSE -> HTTP 204
+  ambari-env/nebula/1.0.0.3/NOTICE -> HTTP 204
+  ambari-env/nebula/1.0.0.3/nebula-acceptance.md -> HTTP 204
+  ambari-env/nebula/1.0.0.3/nebula-redoop92-autostart.md -> HTTP 204
+  ambari-env/nebula/1.0.0.3/SHA256SUMS -> HTTP 204
+== Anonymous download and SHA-256 verification
+  ambari-env/nebula/1.0.0.3/nebula-1.0.0.3.tar.gz: HTTP 200, 49854 bytes, SHA-256 32bf1f1746e4486ee3d48c8209039111db23e053a9e8c4090106c3740e57fead
+  ambari-env/nebula/1.0.0.3/nebula.bundle.tar.gz: HTTP 200, 50191 bytes, SHA-256 c0b68ce55b4b2bc50d4b81fb31614b87b7dc3ec63359ab773563ff4bf6ad8a24
+  ambari-env/nebula/1.0.0.3/README.md: HTTP 200, 12925 bytes, SHA-256 79bc213d1793143409676b90059a6462851c82a9f371c4fc2b08545296933f8a
+  ambari-env/nebula/1.0.0.3/LICENSE: HTTP 200, 42618 bytes, SHA-256 6fcb884c684c264416e1b6557af31c9d4c9ec9ce52f4d5339b88bb2f3055fbbd
+  ambari-env/nebula/1.0.0.3/NOTICE: HTTP 200, 336 bytes, SHA-256 158c540e71bacdc55f98a4d1d1e9af4d99efedb548a687a67644eda191ab87f5
+  ambari-env/nebula/1.0.0.3/nebula-acceptance.md: HTTP 200, 20654 bytes, SHA-256 de24c73d37ce5d4d48bed4bd7cc1807c9702153dca088f380e092d17644877c3
+  ambari-env/nebula/1.0.0.3/nebula-redoop92-autostart.md: HTTP 200, 6347 bytes, SHA-256 624b3e916e678f8927cb25d5bbd72f2e7a0c7fd7268cfd63c4833cb5fc2ec40a
+  ambari-env/nebula/1.0.0.3/SHA256SUMS: HTTP 200, 580 bytes, SHA-256 ca4e2884758380004fcb15a88526bcaed4b4d2a411ae26be6a555dc36b3dd3c5
+== Verify uploaded SHA256SUMS manifest
+nebula-1.0.0.3.tar.gz: 成功
+nebula.bundle.tar.gz: 成功
+README.md: 成功
+LICENSE: 成功
+NOTICE: 成功
+nebula-acceptance.md: 成功
+nebula-redoop92-autostart.md: 成功
+== Done
+Plugin: http://192.168.100.103:8081/repository/raw/ambari-env/nebula/1.0.0.3/
