@@ -181,6 +181,45 @@ def foreign_installation():
     return {"checked_processes": len(entries), "foreign_processes": []}
 
 
+def process_comm(pid):
+    """Return the kernel thread name for a PID."""
+    return (Path("/proc") / str(pid) / "comm").read_text(encoding="utf-8").strip()
+
+
+def clear_stale_pidfile(role):
+    """Remove a PID file that does not belong to this role's Nebula binary.
+
+    On an unclean host restart a recorded PID can be reused by an unrelated
+    process owned by another user. Nebula's ProcessUtils::isPidAvailable() then
+    gets EPERM from kill(pid, 0) and refuses to start ("already existed but
+    denied to access"). The PID file belongs to this component only while
+    /proc/<pid>/comm is the role binary; keep it in that case and remove it
+    when the PID is gone or belongs to another process.
+    """
+    path = cfg.RUN_DIR / ("nebula-" + role + ".pid")
+    try:
+        no_links(path)
+        content = path.read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return False
+    match = re.match(r"\s*(\d+)", content)
+    if not match:
+        return False
+    try:
+        comm = process_comm(int(match.group(1)))
+    except FileNotFoundError:
+        comm = None
+    except OSError:
+        return False
+    if comm == cfg.BINARIES[role]:
+        return False
+    try:
+        path.unlink()
+    except OSError:
+        return False
+    return True
+
+
 def secure_dir(path, owner, group, mode):
     path = Path(path)
     no_links(path)
@@ -1012,6 +1051,7 @@ def start(parameters, value):
             time.sleep(1)
     if role == "storaged":
         ensure_storaged_registered(value, only=host)
+    clear_stale_pidfile(role)
     try:
         observed = unit_observation(cfg.UNITS[role], "start")
     except Exception as error:

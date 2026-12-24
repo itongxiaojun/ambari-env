@@ -19,7 +19,7 @@ limitations under the License.
 # NebulaGraph 3.8.0 Service Extension for REDOOP 9.2.0
 
 This schema-1 mpack adds NebulaGraph 3.8.0 to an Apache Ambari REDOOP/9.2.0
-cluster on Rocky Linux 8 x86_64. The management pack version is `1.0.0.2`, the
+cluster on Rocky Linux 8 x86_64. The management pack version is `1.0.0.3`, the
 extension is `NEBULA/1.0`, the service definition version is `1.0`, and the
 service `NEBULA` contains three independent component roles:
 
@@ -155,6 +155,13 @@ authenticates, verifies the Meta quorum and leader, and runs the official
 unregistered Storage host. Each Storage start also verifies and registers its
 own host before starting its unit. `ADD HOSTS` is idempotent: already-registered
 hosts are not added again. This pack never runs `DROP HOSTS`.
+
+Before starting the systemd unit, the START action removes a per-role PID file
+when its recorded PID is dead or `/proc/<pid>/comm` is not the role binary. This
+allows Ambari's native Service Auto Start (`cluster-env.recovery_type=AUTO_START`
+with component `recovery_enabled=true`) to recover a NEBULA component after a
+host or container restart even if an unrelated process reused the old PID. A
+PID file whose live process is still the role binary is never removed.
 
 Lifecycle actions use the Ambari management-pack execution protocol and report
 structured observations:

@@ -92,9 +92,9 @@ class NebulaMetadataTests(unittest.TestCase):
         release = json.loads((ROOT / "release.json").read_text())["packs"]["nebula"]
         manifest = json.loads((ROOT / "mpacks/nebula/mpack.json").read_text())
         source = json.loads((ROOT / "mpacks/nebula/source.json").read_text())
-        self.assertEqual(release, {"path": "mpacks/nebula", "version": "1.0.0.2"})
+        self.assertEqual(release, {"path": "mpacks/nebula", "version": "1.0.0.3"})
         self.assertEqual(manifest["name"], "nebula")
-        self.assertEqual(manifest["version"], "1.0.0.2")
+        self.assertEqual(manifest["version"], "1.0.0.3")
         self.assertEqual(manifest["dependencies"], [])
         self.assertEqual(source["software_version"], "3.8.0")
         self.assertEqual(source["software_license"], "Apache-2.0")
@@ -720,6 +720,70 @@ class NebulaLifecycleTests(unittest.TestCase):
         self.assertEqual(unit.call_args[0], (cfg.UNITS["metad"], "stop"))
         unlink.assert_not_called()
         remove.assert_not_called()
+
+    def test_start_cleans_stale_pidfile_before_starting_unit(self):
+        value = cfg.settings(parameters(component="metad", hostname="node1"))
+        events = []
+
+        def observe(name, action=None):
+            events.append((name, action))
+            if action is None:
+                return {"active_state": "inactive"}
+            return {"active_state": "active"}
+
+        def clear(role):
+            events.append(("clear", role))
+            return True
+
+        with patch.object(runtime, "require_platform"), \
+                patch.object(runtime, "ownership"), \
+                patch.object(runtime, "installed"), \
+                patch.object(runtime, "installed_console"), \
+                patch.object(runtime, "foreign_installation"), \
+                patch.object(runtime, "unit_observation", side_effect=observe), \
+                patch.object(runtime, "wait_ports_free"), \
+                patch.object(runtime, "clear_stale_pidfile", side_effect=clear), \
+                patch.object(runtime, "wait_flags"), \
+                patch.object(runtime, "wait_tcp"), \
+                patch.object(runtime, "write_marker") as marker:
+            result = runtime.start({}, value)
+        self.assertFalse(result["idempotent"])
+        self.assertEqual(events, [
+            (cfg.UNITS["metad"], None),
+            ("clear", "metad"),
+            (cfg.UNITS["metad"], "start"),
+        ])
+        marker.assert_called_once_with(value)
+
+    def test_stale_pidfile_is_cleared_only_for_unrelated_or_dead_pid(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = Path(directory)
+            pidfile = run_dir / "nebula-metad.pid"
+            with patch.object(cfg, "RUN_DIR", run_dir), \
+                    patch.object(runtime, "no_links"):
+                pidfile.write_text("4511\n", encoding="utf-8")
+                with patch.object(runtime, "process_comm", return_value="GC task thread#"):
+                    self.assertTrue(runtime.clear_stale_pidfile("metad"))
+                self.assertFalse(pidfile.exists())
+
+                pidfile.write_text("5631\n", encoding="utf-8")
+                with patch.object(runtime, "process_comm", side_effect=FileNotFoundError()):
+                    self.assertTrue(runtime.clear_stale_pidfile("metad"))
+                self.assertFalse(pidfile.exists())
+
+                pidfile.write_text("1234\n", encoding="utf-8")
+                with patch.object(runtime, "process_comm", return_value="nebula-metad"):
+                    self.assertFalse(runtime.clear_stale_pidfile("metad"))
+                self.assertTrue(pidfile.exists())
+
+                pidfile.write_text("not-a-pid\n", encoding="utf-8")
+                self.assertFalse(runtime.clear_stale_pidfile("metad"))
+                self.assertTrue(pidfile.exists())
+
+                pidfile.write_text("4511\n", encoding="utf-8")
+                with patch.object(runtime, "process_comm", side_effect=PermissionError()):
+                    self.assertFalse(runtime.clear_stale_pidfile("metad"))
+                self.assertTrue(pidfile.exists())
 
     def test_marker_write_detects_applied_change_and_is_atomic(self):
         value = cfg.settings(parameters())

@@ -3,7 +3,7 @@
   "schema_version": 1,
   "type": "full-release",
   "name": "nebula",
-  "version": "1.0.0.2",
+  "version": "1.0.0.3",
   "description": "NebulaGraph 3.8.0 service extension for Apache Ambari REDOOP 9.2.0 clusters.",
   "artifacts": [
     {
